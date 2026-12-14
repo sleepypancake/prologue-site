@@ -1,31 +1,43 @@
 ---
+import { content } from '../content';
+import type { ContactText } from '../content/types';
+import { href, type Lang, type PageId } from '../i18n';
 import { contacts, instagramHandle, storeUrl } from '../site';
-import type { HomeText } from '../content/types';
 
 interface Props {
-  contact: HomeText['contact'];
+  lang: Lang;
+  contact: ContactText;
 }
 
-const { contact } = Astro.props;
-const channels = [
-  { href: contacts.instagram, label: contact.instagram },
-  { href: contacts.whatsapp, label: contact.whatsapp },
-  { href: contacts.telegram, label: contact.telegram },
-].flatMap(({ href, label }) => (href ? [{ href, label }] : []));
+const { lang, contact } = Astro.props;
+const { common } = content[lang];
+const channels = (['instagram', 'whatsapp', 'telegram'] as const).flatMap((id) => {
+  const url = contacts[id];
+  return url ? [{ url, label: common.channels[id] }] : [];
+});
+const pages: [PageId, string][] = [
+  ['wedding-website', common.nav.service],
+  ['armenian-wedding', common.nav.armenian],
+  ['for-planners', common.nav.planners],
+  ['work', common.nav.work],
+];
 ---
 
 <footer id="contact">
   <div data-reveal>
     <h2>{contact.title}</h2>
     <p>{contact.text}</p>
-    <ul>
-      {channels.map((channel) => <li><a class="channel" href={channel.href}>{channel.label}</a></li>)}
+    <ul class="channels">
+      {channels.map((channel) => <li><a class="channel" href={channel.url}>{channel.label}</a></li>)}
     </ul>
   </div>
+  <ul class="pages">
+    {pages.map(([page, label]) => <li><a href={href(lang, page)}>{label}</a></li>)}
+  </ul>
   <div class="bottom">
     <span>PROLOGUE INVITES</span>
     <span>{instagramHandle}</span>
-    <a href={storeUrl}>{contact.store}</a>
+    <a href={storeUrl}>{common.store}</a>
   </div>
 </footer>
 
@@ -39,7 +51,7 @@ const channels = [
 
   h2 {
     margin: 0 0 18px;
-    font-size: clamp(48px, 7vw, 96px);
+    font-size: clamp(44px, 7vw, 96px);
     line-height: 1.04;
   }
 
@@ -50,11 +62,14 @@ const channels = [
 
   ul {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .channels {
+    flex-direction: column;
+    gap: 12px;
   }
 
   .channel {
@@ -71,11 +86,26 @@ const channels = [
     color: var(--bordo);
   }
 
+  .pages {
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 28px;
+    margin-top: 48px;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+  }
+
+  .pages a {
+    display: inline-block;
+    padding: 10px 0;
+  }
+
   .bottom {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    margin-top: 48px;
+    margin-top: 24px;
     border-top: 1px solid var(--cream);
     padding-top: 18px;
     font-size: 12px;
@@ -91,16 +121,19 @@ const channels = [
       margin-bottom: 36px;
     }
 
-    ul {
+    .channels {
       flex-direction: row;
       justify-content: center;
       gap: 16px;
     }
 
+    .pages {
+      margin-top: 72px;
+    }
+
     .bottom {
       flex-direction: row;
       justify-content: space-between;
-      margin-top: 96px;
       padding-top: 24px;
     }
   }

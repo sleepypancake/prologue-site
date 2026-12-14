@@ -7,3 +7,6 @@ export const contacts: Record<'instagram' | 'whatsapp' | 'telegram', string | nu
 
 export const instagramHandle = '@prologue.invites';
 export const storeUrl = 'https://prologueinvites.store';
+
+/** Переключить на true, когда носитель языка проверит армянские тексты. */
+export const armenianChecked: boolean = false;

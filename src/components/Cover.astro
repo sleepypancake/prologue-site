@@ -3,24 +3,30 @@ import { Image } from 'astro:assets';
 import gallery from '../assets/covers/gallery.jpg';
 import garden from '../assets/covers/garden.jpg';
 import sevan from '../assets/covers/sevan.jpg';
-import type { HomeText } from '../content/types';
+import { content } from '../content';
+import type { Lang } from '../i18n';
+import LangSwitch from './LangSwitch.astro';
 
 interface Props {
-  header: HomeText['header'];
-  cover: HomeText['cover'];
+  lang: Lang;
 }
 
-const { header, cover } = Astro.props;
+const { lang } = Astro.props;
+const { common } = content[lang];
+const { header, cover } = content[lang].home;
 const images = [sevan, garden, gallery];
 ---
 
 <section class="cover" data-slider>
   <header>
     <span>{header.issue}</span>
-    <nav aria-label={header.navLabel}>
-      {header.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    <nav aria-label={common.navLabel}>
+      <a href="#issues">{header.sections.issues}</a>
+      <a href="#process">{header.sections.process}</a>
+      <a href="#planners">{header.sections.planners}</a>
+      <a href="#contact">{header.sections.enquire}</a>
     </nav>
-    <span>{header.languages}</span>
+    <LangSwitch lang={lang} page="home" label={common.languagesLabel} />
   </header>
 
   <h1>
@@ -393,6 +399,7 @@ const images = [sevan, garden, gallery];
       overflow: visible;
       clip-path: none;
       transform: none;
+      white-space: normal;
       color: inherit;
     }
 
@@ -401,6 +408,16 @@ const images = [sevan, garden, gallery];
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.2em;
+    }
+  }
+
+  :global(html:lang(hy)) .tagline {
+    font-size: 30px;
+  }
+
+  @media (min-width: 960px) {
+    :global(html:lang(hy)) .picker button {
+      font-size: 24px;
     }
   }
 </style>

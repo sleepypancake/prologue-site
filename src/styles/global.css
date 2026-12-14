@@ -1,6 +1,8 @@
 @import '@fontsource-variable/cormorant-garamond/wght.css';
 @import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 @import '@fontsource-variable/manrope/wght.css';
+@import '@fontsource-variable/noto-serif-armenian/wght.css';
+@import '@fontsource-variable/noto-sans-armenian/wght.css';
 
 :root {
   --bordo: #622d36;
@@ -10,8 +12,8 @@
   --sky: #c9d6e2;
   --olive: #35402c;
   --frame: #1e1a16;
-  --serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
-  --sans: 'Manrope Variable', Manrope, system-ui, sans-serif;
+  --serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', 'Noto Serif Armenian Variable', Georgia, serif;
+  --sans: 'Manrope Variable', Manrope, 'Noto Sans Armenian Variable', system-ui, sans-serif;
   --pad-x: 20px;
   --pad-y: 48px;
 }
@@ -112,4 +114,15 @@ h3 {
   *::after {
     transition: none !important;
   }
+}
+
+/* На случай слова, которое всё равно не помещается в узкую колонку. */
+:lang(hy) :is(h1, h2, h3, summary) {
+  overflow-wrap: break-word;
+}
+
+/* Без одинокого слова на последней строке заголовка. */
+h1,
+h2 {
+  text-wrap: balance;
 }

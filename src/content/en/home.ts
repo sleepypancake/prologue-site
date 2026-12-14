@@ -8,14 +8,7 @@ export const home = {
   },
   header: {
     issue: 'ISSUE №01',
-    nav: [
-      { label: 'ISSUES', href: '#issues' },
-      { label: 'PROCESS', href: '#process' },
-      { label: 'FOR PLANNERS', href: '#planners' },
-      { label: 'ENQUIRE', href: '#contact' },
-    ],
-    languages: 'EN · RU · HY',
-    navLabel: 'Sections',
+    sections: { issues: 'ISSUES', process: 'PROCESS', planners: 'FOR PLANNERS', enquire: 'ENQUIRE' },
   },
   cover: {
     serviceName: 'Custom wedding invitation websites',
@@ -32,7 +25,6 @@ export const home = {
   manifesto: { first: 'No catalogue.', second: 'No copies.', third: 'Only your story.' },
   sevan: {
     issue: 'ISSUE №01',
-    kind: 'DEMO',
     title: 'An Italian Summer at Lake Sevan',
     text: 'An Italian-style wedding invitation website with watercolour lemons, blue hydrangeas and a monogram made for Anna and Mikhail. Three languages, a countdown, the schedule and guest replies.',
     link: 'OPEN THE INVITATION →',
@@ -40,7 +32,6 @@ export const home = {
   },
   normandy: {
     issue: 'ISSUE №02',
-    kind: 'CONCEPT',
     title: 'One château, two stories',
     text: 'One wedding in Normandy, two digital wedding invitations: a garden drawn line by line, and a gallery of portraits lit by lanterns.',
     link: 'SEE BOTH CONCEPTS →',
@@ -59,12 +50,14 @@ export const home = {
       { number: 'V', title: 'Your guests', text: 'Each family receives its own invitation link in their language.' },
       { number: 'VI', title: 'The replies', text: 'RSVP answers arrive in one place while you plan the rest.' },
     ],
+    more: 'WHAT IS INSIDE A WEDDING WEBSITE →',
   },
   studio: {
     kicker: 'PROLOGUE STUDIO · FOR COUPLES AND PLANNERS',
     title: 'One link for every wedding guest',
     text: 'Guest list, personal invitations, RSVP replies and questions — in one dashboard. Change the time or the address, and every guest sees it.',
     alt: 'Guest replies in Prologue Studio, demo data',
+    more: 'WEDDING INVITATIONS FOR PLANNERS →',
   },
   price: {
     kicker: 'INVESTMENT',
@@ -83,10 +76,5 @@ export const home = {
   contact: {
     title: 'Tell us your story',
     text: 'To order a wedding invitation website, write to us: your names, the date and the place. We answer with the first ideas.',
-    instagram: 'WRITE ON INSTAGRAM',
-    whatsapp: 'WRITE ON WHATSAPP',
-    telegram: 'WRITE ON TELEGRAM',
-    store: 'TEMPLATES → PROLOGUEINVITES.STORE',
   },
-  video: { toggle: 'Pause or play the recording' },
 } satisfies HomeText;

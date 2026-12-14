@@ -1,0 +1,41 @@
+---
+import { builtLangs, href, type Lang, type PageId } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  page: PageId;
+  label: string;
+}
+
+const { lang, page, label } = Astro.props;
+---
+
+<ul aria-label={label}>
+  {
+    builtLangs.map((item) => (
+      <li>
+        <a href={href(item, page)} lang={item} hreflang={item} aria-current={item === lang ? 'true' : undefined}>
+          {item.toUpperCase()}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li::before {
+    content: '·';
+    padding: 0 6px;
+  }
+
+  a[aria-current] {
+    border-bottom: 2px solid var(--champagne);
+  }
+</style>

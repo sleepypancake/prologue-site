@@ -1,0 +1,18 @@
+// ЧЕРНОВИК: армянские тексты не проверены носителем и не публикуются (см. src/site.ts).
+import type { CommonText } from '../types';
+
+export const common = {
+  home: 'ԳԼԽԱՎՈՐ',
+  nav: { work: 'ԱՇԽԱՏԱՆՔՆԵՐ', service: 'ՀԱՐՍԱՆԵԿԱՆ ԿԱՅՔ', armenian: 'ՀԱՅԿԱԿԱՆ ՀԱՐՍԱՆԻՔ', planners: 'ԿԱԶՄԱԿԵՐՊԻՉՆԵՐԻՆ', enquire: 'ԳՐԵԼ ՄԵԶ' },
+  navLabel: 'Բաժիններ',
+  crumbsLabel: 'Էջի ուղին',
+  languagesLabel: 'Լեզու',
+  channels: { instagram: 'ԳՐԵԼ INSTAGRAM-ՈՒՄ', whatsapp: 'ԳՐԵԼ WHATSAPP-ՈՒՄ', telegram: 'ԳՐԵԼ TELEGRAM-ՈՒՄ' },
+  store: 'ՁԵՎԱՆՄՈՒՇՆԵՐ → PROLOGUEINVITES.STORE',
+  videoToggle: 'Կանգնեցնել կամ միացնել տեսագրությունը',
+  demo: 'ԴԵՄՈ',
+  concept: 'ԿՈՆՑԵՊՏ',
+  readStory: 'ԿԱՐԴԱԼ ՊԱՏՄՈՒԹՅՈՒՆԸ →',
+  issue: 'ԹԻՎ',
+  names: { sevan: 'Սևան', garden: 'Այգի', gallery: 'Սրահ' },
+} satisfies CommonText;

@@ -1,0 +1,30 @@
+---
+import HomePage from '../components/pages/HomePage.astro';
+import ProjectPage from '../components/pages/ProjectPage.astro';
+import ServicePage from '../components/pages/ServicePage.astro';
+import WorkPage from '../components/pages/WorkPage.astro';
+import { content } from '../content';
+import { builtLangs, pageIds, routePath, type Lang, type PageId } from '../i18n';
+import Base from '../layouts/Base.astro';
+
+export function getStaticPaths() {
+  return builtLangs.flatMap((lang) =>
+    pageIds.map((page) => ({ params: { path: routePath(lang, page) || undefined }, props: { lang, page } })),
+  );
+}
+
+interface Props {
+  lang: Lang;
+  page: PageId;
+}
+
+const { lang, page } = Astro.props;
+const { meta } = content[lang][page];
+---
+
+<Base lang={lang} title={meta.title} description={meta.description}>
+  {page === 'home' && <HomePage lang={lang} />}
+  {page === 'work' && <WorkPage lang={lang} />}
+  {(page === 'wedding-website' || page === 'armenian-wedding' || page === 'for-planners') && <ServicePage lang={lang} page={page} />}
+  {(page === 'lake-sevan' || page === 'normandy-garden' || page === 'normandy-gallery') && <ProjectPage lang={lang} page={page} />}
+</Base>

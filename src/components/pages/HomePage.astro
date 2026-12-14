@@ -1,20 +1,25 @@
 ---
 import { Image } from 'astro:assets';
-import gallery from '../assets/covers/gallery.jpg';
-import garden from '../assets/covers/garden.jpg';
-import sevan from '../assets/covers/sevan.jpg';
-import studio from '../assets/studio-replies.png';
-import Clip from '../components/Clip.astro';
-import Contact from '../components/Contact.astro';
-import Cover from '../components/Cover.astro';
-import { home } from '../content/en/home';
-import Base from '../layouts/Base.astro';
+import gallery from '../../assets/covers/gallery.jpg';
+import garden from '../../assets/covers/garden.jpg';
+import sevan from '../../assets/covers/sevan.jpg';
+import studio from '../../assets/studio-replies.png';
+import { content } from '../../content';
+import { href, type Lang } from '../../i18n';
+import Clip from '../Clip.astro';
+import Contact from '../Contact.astro';
+import Cover from '../Cover.astro';
 
-const text = home;
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { common } = content[lang];
+const text = content[lang].home;
 ---
 
-<Base lang="en" title={text.meta.title} description={text.meta.description}>
-  <Cover header={text.header} cover={text.cover} />
+<Cover lang={lang} />
 
   <main>
     <section class="manifesto">
@@ -27,30 +32,30 @@ const text = home;
 
     <section id="issues" class="issue sevan">
       <div class="words" data-reveal>
-        <p class="rule kicker"><span>{text.sevan.issue}</span><span>{text.sevan.kind}</span></p>
+        <p class="rule kicker"><span>{text.sevan.issue}</span><span>{common.demo}</span></p>
         <h2>{text.sevan.title}</h2>
         <p class="about">{text.sevan.text}</p>
         <div class="dots" aria-hidden="true">
           <span style="background:#6e8fc0"></span><span style="background:#e8cf6a"></span><span
             style="background:#7f8b66"></span><span style="background:#f5f2ea"></span>
         </div>
-        <a class="more" href="#contact">{text.sevan.link}</a>
+        <a class="more" href={href(lang, 'lake-sevan')}>{text.sevan.link}</a>
       </div>
       <div class="media" data-reveal>
-        <Clip name="sevan" poster={sevan} label={text.sevan.alt} toggle={text.video.toggle} />
+        <Clip name="sevan" poster={sevan} label={text.sevan.alt} toggle={common.videoToggle} />
       </div>
     </section>
 
     <section class="issue normandy">
       <div class="words" data-reveal>
-        <p class="rule kicker"><span>{text.normandy.issue}</span><span>{text.normandy.kind}</span></p>
+        <p class="rule kicker"><span>{text.normandy.issue}</span><span>{common.concept}</span></p>
         <h2>{text.normandy.title}</h2>
         <p class="about">{text.normandy.text}</p>
-        <a class="more" href="#contact">{text.normandy.link}</a>
+        <a class="more" href={href(lang, 'work')}>{text.normandy.link}</a>
       </div>
       <div class="media pair" data-reveal>
-        <Clip name="garden" poster={garden} label={text.normandy.gardenAlt} toggle={text.video.toggle} />
-        <Clip name="gallery" poster={gallery} label={text.normandy.galleryAlt} toggle={text.video.toggle} />
+        <Clip name="garden" poster={garden} label={text.normandy.gardenAlt} toggle={common.videoToggle} />
+        <Clip name="gallery" poster={gallery} label={text.normandy.galleryAlt} toggle={common.videoToggle} />
       </div>
     </section>
 
@@ -80,6 +85,7 @@ const text = home;
           ))
         }
       </ol>
+      <a class="more" href={href(lang, 'wedding-website')}>{text.process.more}</a>
     </section>
 
     <section id="planners" class="studio">
@@ -87,6 +93,7 @@ const text = home;
         <p class="kicker">{text.studio.kicker}</p>
         <h2>{text.studio.title}</h2>
         <p>{text.studio.text}</p>
+        <a class="more" href={href(lang, 'for-planners')}>{text.studio.more}</a>
       </div>
       <div class="shot" data-reveal>
         <Image
@@ -119,8 +126,7 @@ const text = home;
     </section>
   </main>
 
-  <Contact contact={text.contact} />
-</Base>
+  <Contact lang={lang} contact={text.contact} />
 
 <style>
   section {
@@ -505,5 +511,20 @@ const text = home;
     summary {
       font-size: 26px;
     }
+  }
+  .process > .more {
+    margin-top: 24px;
+    color: var(--bordo);
+  }
+
+  :global(html:lang(hy)) .manifesto h2 {
+    font-size: clamp(36px, 7vw, 96px);
+  }
+
+  :global(html:lang(hy)) .issue h2,
+  :global(html:lang(hy)) .yours h2,
+  :global(html:lang(hy)) .process h2,
+  :global(html:lang(hy)) .studio h2 {
+    font-size: clamp(30px, 4vw, 54px);
   }
 </style>

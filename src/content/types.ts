@@ -1,7 +1,51 @@
-/** Тексты главной. Каждый язык обязан заполнить всё, иначе проверка типов уронит сборку. */
+/** Тексты сайта. Каждый язык обязан заполнить всё, иначе проверка типов уронит сборку. */
+export interface Meta {
+  title: string;
+  description: string;
+}
+
+export interface CommonText {
+  home: string;
+  nav: { work: string; service: string; armenian: string; planners: string; enquire: string };
+  navLabel: string;
+  crumbsLabel: string;
+  languagesLabel: string;
+  channels: { instagram: string; whatsapp: string; telegram: string };
+  store: string;
+  videoToggle: string;
+  demo: string;
+  concept: string;
+  readStory: string;
+  issue: string;
+  names: { sevan: string; garden: string; gallery: string };
+}
+
+export interface Issue {
+  issue: string;
+  title: string;
+  text: string;
+  link: string;
+}
+
+export interface Step {
+  number: string;
+  title: string;
+  text: string;
+}
+
+export interface Question {
+  question: string;
+  answer: string;
+}
+
+export interface ContactText {
+  title: string;
+  text: string;
+}
+
 export interface HomeText {
-  meta: { title: string; description: string };
-  header: { issue: string; nav: { label: string; href: string }[]; languages: string; navLabel: string };
+  meta: Meta;
+  header: { issue: string; sections: { issues: string; process: string; planners: string; enquire: string } };
   cover: {
     serviceName: string;
     tagline: string;
@@ -14,25 +58,81 @@ export interface HomeText {
   sevan: Issue & { alt: string };
   normandy: Issue & { gardenAlt: string; galleryAlt: string };
   yours: { issue: string; title: string; cta: string };
-  process: { kicker: string; title: string; steps: { number: string; title: string; text: string }[] };
-  studio: { kicker: string; title: string; text: string; alt: string };
+  process: { kicker: string; title: string; steps: Step[]; more: string };
+  studio: { kicker: string; title: string; text: string; alt: string; more: string };
   price: { kicker: string; value: string; text: string };
-  questions: { kicker: string; items: { question: string; answer: string }[] };
-  contact: {
-    title: string;
-    text: string;
-    instagram: string;
-    whatsapp: string;
-    telegram: string;
-    store: string;
-  };
-  video: { toggle: string };
+  questions: { kicker: string; items: Question[] };
+  contact: ContactText;
 }
 
-export interface Issue {
+export type Screen =
+  | 'sevan-1'
+  | 'sevan-2'
+  | 'sevan-3'
+  | 'sevan-4'
+  | 'sevan-5'
+  | 'sevan-6';
+
+export interface ServiceText {
+  meta: Meta;
+  crumb: string;
+  hero: { title: string; deck: string; lead: string; cta: string; coverAlt: string };
+  facts: { value: string; label: string }[];
+  story?: { kicker: string; title: string; paragraphs: string[] };
+  features: { kicker: string; title: string; items: { title: string; text: string; screen?: Screen }[]; note?: string };
+  studio?: { kicker: string; title: string; text: string; alt: string };
+  steps?: { kicker: string; title: string; items: Step[]; note: string };
+  price: { kicker: string; value: string; text: string; store: string };
+  questions: { kicker: string; items: Question[] };
+  works: { kicker: string; title: string };
+  contact: ContactText;
+}
+
+export interface ProjectText {
+  meta: Meta;
+  crumb: string;
   issue: string;
-  kind: string;
+  title: string;
+  titleAccent: string;
+  intro: string;
+  videoCaption: string;
+  videoAlt: string;
+  story: { kicker: string; title: string; paragraphs: string[] };
+  facts: { label: string; value: string }[];
+  palette: { kicker: string; title: string; colors: [string, string, string, string] };
+  pages: { kicker: string; title: string; captions: [string, string, string, string, string, string] };
+  notes: { title: string; paragraphs: string[] };
+  next: string;
+  contact: ContactText;
+}
+
+export interface WorkCard {
   title: string;
   text: string;
-  link: string;
+  alt: string;
+}
+
+export interface WorkText {
+  meta: Meta;
+  crumb: string;
+  title: string;
+  deck: string;
+  lead: string;
+  sevan: WorkCard & { issue: string };
+  normandy: { issue: string; title: string; garden: WorkCard; gallery: WorkCard };
+  guide: { title: string; paragraphs: string[] };
+  yours: { issue: string; title: string; text: string; cta: string };
+  contact: ContactText;
+}
+
+export interface SiteText {
+  common: CommonText;
+  home: HomeText;
+  'wedding-website': ServiceText;
+  'armenian-wedding': ServiceText;
+  'for-planners': ServiceText;
+  work: WorkText;
+  'lake-sevan': ProjectText;
+  'normandy-garden': ProjectText;
+  'normandy-gallery': ProjectText;
 }
