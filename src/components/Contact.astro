@@ -1,0 +1,107 @@
+---
+import { contacts, instagramHandle, storeUrl } from '../site';
+import type { HomeText } from '../content/types';
+
+interface Props {
+  contact: HomeText['contact'];
+}
+
+const { contact } = Astro.props;
+const channels = [
+  { href: contacts.instagram, label: contact.instagram },
+  { href: contacts.whatsapp, label: contact.whatsapp },
+  { href: contacts.telegram, label: contact.telegram },
+].flatMap(({ href, label }) => (href ? [{ href, label }] : []));
+---
+
+<footer id="contact">
+  <div data-reveal>
+    <h2>{contact.title}</h2>
+    <p>{contact.text}</p>
+    <ul>
+      {channels.map((channel) => <li><a class="channel" href={channel.href}>{channel.label}</a></li>)}
+    </ul>
+  </div>
+  <div class="bottom">
+    <span>PROLOGUE INVITES</span>
+    <span>{instagramHandle}</span>
+    <a href={storeUrl}>{contact.store}</a>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--bordo);
+    color: var(--cream);
+    padding: 64px 20px 32px;
+    text-align: center;
+  }
+
+  h2 {
+    margin: 0 0 18px;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 1.04;
+  }
+
+  p {
+    max-width: 520px;
+    margin: 0 auto 28px;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .channel {
+    display: block;
+    padding: 16px 34px;
+    border: 1px solid var(--cream);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    font-weight: 600;
+  }
+
+  li:first-child .channel {
+    background: var(--cream);
+    color: var(--bordo);
+  }
+
+  .bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 48px;
+    border-top: 1px solid var(--cream);
+    padding-top: 18px;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+  }
+
+  @media (min-width: 960px) {
+    footer {
+      padding: 112px 5% 48px;
+    }
+
+    p {
+      margin-bottom: 36px;
+    }
+
+    ul {
+      flex-direction: row;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      margin-top: 96px;
+      padding-top: 24px;
+    }
+  }
+</style>
