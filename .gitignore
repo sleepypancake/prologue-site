@@ -1,0 +1,19 @@
+# зависимости и сборка
+node_modules/
+dist/
+.astro/
+*.zip
+
+# секреты: не коммитить и не читать агентам
+.env
+.env.*
+*.pem
+*.key
+*.secrets
+
+# оригиналы записей и снимков (тяжёлые, только локально)
+media-src/
+
+# локальное
+.DS_Store
+.claude/settings.local.json
