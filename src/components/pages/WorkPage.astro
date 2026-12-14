@@ -186,15 +186,22 @@ const concepts = [
     }
 
     article {
-      display: flex;
       flex: 1 1 0;
-      align-items: flex-start;
-      gap: 32px;
-      text-align: left;
+      min-width: 0;
     }
 
     article + article {
       margin-top: 72px;
+    }
+  }
+
+  /* Телефон рядом с текстом — только там, где тексту остаётся место. */
+  @media (min-width: 1200px) {
+    article {
+      display: flex;
+      align-items: flex-start;
+      gap: 32px;
+      text-align: left;
     }
 
     article h3 {

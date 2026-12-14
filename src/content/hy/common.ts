@@ -1,4 +1,3 @@
-// ЧЕРНОВИК: армянские тексты не проверены носителем и не публикуются (см. src/site.ts).
 import type { CommonText } from '../types';
 
 export const common = {

@@ -8,8 +8,11 @@ export const contacts: Record<'instagram' | 'whatsapp' | 'telegram', string | nu
 export const instagramHandle = '@prologue.invites';
 export const storeUrl = 'https://prologueinvites.store';
 
-/** Переключить на true, когда носитель языка проверит армянские тексты. */
-export const armenianChecked: boolean = false;
+/**
+ * Армянские тексты проверены носителем языка (подтверждено владелицей 2026-12-15).
+ * Если их перепишут и не проверят, вернуть false: страницы `/hy/` не попадут в сборку.
+ */
+export const armenianChecked: boolean = true;
 
 /** Для разметки поиска. Та же цена написана словами в `src/content/`. */
 export const priceFrom = 250;
