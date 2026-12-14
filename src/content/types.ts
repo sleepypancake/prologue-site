@@ -13,6 +13,7 @@ export interface CommonText {
   channels: { instagram: string; whatsapp: string; telegram: string };
   store: string;
   videoToggle: string;
+  notFound: { title: string; text: string; home: string };
   demo: string;
   concept: string;
   readStory: string;

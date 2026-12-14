@@ -9,6 +9,7 @@ export const common = {
   languagesLabel: 'Լեզու',
   channels: { instagram: 'ԳՐԵԼ INSTAGRAM-ՈՒՄ', whatsapp: 'ԳՐԵԼ WHATSAPP-ՈՒՄ', telegram: 'ԳՐԵԼ TELEGRAM-ՈՒՄ' },
   store: 'ՁԵՎԱՆՄՈՒՇՆԵՐ → PROLOGUEINVITES.STORE',
+  notFound: { title: 'Էջը չի գտնվել', text: 'Այդպիսի էջ մեր թվերում չկա. հնարավոր է՝ հասցեն փոխվել է։', home: 'ԳԼԽԱՎՈՐ ԷՋ' },
   videoToggle: 'Կանգնեցնել կամ միացնել տեսագրությունը',
   demo: 'ԴԵՄՈ',
   concept: 'ԿՈՆՑԵՊՏ',

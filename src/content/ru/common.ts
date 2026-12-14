@@ -8,6 +8,7 @@ export const common = {
   languagesLabel: 'Язык',
   channels: { instagram: 'НАПИСАТЬ В INSTAGRAM', whatsapp: 'НАПИСАТЬ В WHATSAPP', telegram: 'НАПИСАТЬ В TELEGRAM' },
   store: 'ШАБЛОНЫ → PROLOGUEINVITES.STORE',
+  notFound: { title: 'Страница не найдена', text: 'Такой страницы в наших выпусках нет: возможно, адрес изменился.', home: 'НА ГЛАВНУЮ' },
   videoToggle: 'Остановить или запустить запись',
   demo: 'ДЕМО',
   concept: 'КОНЦЕПТ',
