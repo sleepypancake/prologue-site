@@ -6,3 +6,18 @@
 входят: они живут в отдельном репозитории.
 
 План и решения: `docs/plans/marketing-site/`. Правила для агентов: `AGENTS.md`.
+
+## Запуск
+
+Нужны Node.js 24 и pnpm 10.
+
+```bash
+pnpm install
+```
+
+```bash
+pnpm dev
+```
+
+`pnpm check` — проверка типов, `pnpm build` — проверка и сборка в `dist/`,
+`pnpm preview` — посмотреть собранное.
