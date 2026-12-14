@@ -37,4 +37,7 @@ pnpm dev
 - Ссылки на Instagram, WhatsApp, Telegram — `src/site.ts`. Пустая ссылка — кнопки нет.
 - Картинки — `src/assets/`, при сборке превращаются в WebP.
 - Видео — `public/video/`, по 15 секунд без звука из записей в `media-src/` (вне git).
+- Для поиска — `src/seo.ts` (разметка), `src/pages/sitemap.xml.ts` (карта сайта),
+  `public/robots.txt`, картинки для ссылок `public/og/` (1200×630).
+- Таблица для носителя армянского: `pnpm review:hy` → `review/armenian-texts.csv`.
 - Копия одобренных макетов — `design/`.

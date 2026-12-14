@@ -10,3 +10,9 @@ export const storeUrl = 'https://prologueinvites.store';
 
 /** Переключить на true, когда носитель языка проверит армянские тексты. */
 export const armenianChecked: boolean = false;
+
+/** Для разметки поиска. Та же цена написана словами в `src/content/`. */
+export const priceFrom = 250;
+
+/** Дата записи роликов в `public/video/`. */
+export const videosRecorded = '2026-12-15';

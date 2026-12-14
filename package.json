@@ -12,7 +12,8 @@
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro check && ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
-    "build:drafts": "PUBLIC_DRAFTS=1 ASTRO_TELEMETRY_DISABLED=1 astro build"
+    "build:drafts": "PUBLIC_DRAFTS=1 ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "review:hy": "node scripts/review-armenian.ts"
   },
   "dependencies": {
     "@fontsource-variable/cormorant-garamond": "^5.3.1",
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@types/node": "^24.19.5",
     "typescript": "6.0.3"
   }
 }

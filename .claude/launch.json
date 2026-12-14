@@ -6,6 +6,12 @@
       "runtimeExecutable": "bash",
       "runtimeArgs": ["-c", ". \"$HOME/.nvm/nvm.sh\" && nvm use 24 >/dev/null && pnpm preview --port 4321"],
       "port": 4321
+    },
+    {
+      "name": "drafts",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", ". \"$HOME/.nvm/nvm.sh\" && nvm use 24 >/dev/null && pnpm dev --port 4322"],
+      "port": 4322
     }
   ]
 }
