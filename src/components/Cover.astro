@@ -1,0 +1,427 @@
+---
+import { Image } from 'astro:assets';
+import gallery from '../assets/covers/gallery.jpg';
+import garden from '../assets/covers/garden.jpg';
+import sevan from '../assets/covers/sevan.jpg';
+import { content } from '../content';
+import type { Lang } from '../i18n';
+import LangSwitch from './LangSwitch.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { common } = content[lang];
+const { header, cover } = content[lang].home;
+const images = [sevan, garden, gallery];
+---
+
+<section class="cover" data-slider>
+  <header>
+    <span>{header.issue}</span>
+    <nav aria-label={common.navLabel}>
+      <a href="#issues">{header.sections.issues}</a>
+      <a href="#process">{header.sections.process}</a>
+      <a href="#planners">{header.sections.planners}</a>
+      <a href="#contact">{header.sections.enquire}</a>
+    </nav>
+    <LangSwitch lang={lang} page="home" label={common.languagesLabel} />
+  </header>
+
+  <h1>
+    <span class="wordmark">PROLOGUE</span>
+    <span class="service">{cover.serviceName}</span>
+  </h1>
+
+  <div class="columns">
+    <div class="intro">
+      <p class="tagline">{cover.tagline}</p>
+      <p class="lead">{cover.lead}</p>
+      <a class="cta" href="#contact">{cover.cta}</a>
+    </div>
+
+    <div class="phone" data-slider-pause>
+      <div class="screen">
+        <div class="track" data-slider-track>
+          {
+            images.map((image, index) => (
+              <Image
+                src={image}
+                alt={cover.slides[index]?.alt ?? ''}
+                widths={[320, 640]}
+                sizes="300px"
+                format="webp"
+                loading={index === 0 ? 'eager' : 'lazy'}
+                fetchpriority={index === 0 ? 'high' : 'auto'}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="picker" data-slider-pause>
+      <p class="picker-title">{cover.listTitle}</p>
+      {
+        cover.slides.map((slide, index) => (
+          <button type="button" data-slide={index} aria-pressed={index === 0 ? 'true' : 'false'}>
+            <span class="label">{slide.label}</span>
+            <span class="caption">{slide.caption}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .cover {
+    background: var(--bordo);
+    color: var(--cream);
+    padding: 14px 12px 40px;
+    text-align: center;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 2px solid var(--cream);
+    padding-bottom: 8px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+  }
+
+  nav {
+    display: none;
+    gap: 32px;
+  }
+
+  /* Подпись услуги стоит над логотипом: телефон наезжает на низ букв, как в макете. */
+  h1 {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding-top: 10px;
+  }
+
+  .wordmark {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: clamp(56px, 17.4vw, 236px);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+  }
+
+  .service {
+    display: block;
+    order: -1;
+    margin: 4px 0 6px;
+    color: var(--champagne);
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+
+  .columns {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .phone {
+    order: 1;
+    width: 260px;
+    border: 8px solid var(--frame);
+    border-radius: 40px;
+    overflow: hidden;
+    background: var(--frame);
+    transform: rotate(-4deg);
+  }
+
+  .screen {
+    border-radius: 32px;
+    overflow: hidden;
+    aspect-ratio: 1170 / 2532;
+  }
+
+  .track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+
+  .track img {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .picker {
+    order: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 22px;
+  }
+
+  .picker-title {
+    display: none;
+  }
+
+  button {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: #cdaeb2;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  /* Телефон: три чёрточки и название выбранной истории. */
+  .picker button {
+    width: 56px;
+    height: 44px;
+  }
+
+  .picker button::before {
+    content: '';
+    display: block;
+    height: 3px;
+    margin: 0 10px;
+    background: #9a6a72;
+  }
+
+  .picker button[aria-pressed='true']::before {
+    background: var(--champagne);
+  }
+
+  .label,
+  .caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .picker button[aria-pressed='true'] .label {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    order: 1;
+    color: var(--champagne);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+  }
+
+  /* Подпись выбранной истории — отдельной строкой под чёрточками. */
+  .picker {
+    position: relative;
+    padding-bottom: 24px;
+  }
+
+  .picker button[aria-pressed='true'] .label {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .intro {
+    order: 3;
+  }
+
+  .tagline {
+    margin: 24px 0 14px;
+    color: var(--champagne);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 40px;
+    line-height: 1.05;
+  }
+
+  .lead {
+    margin: 0 8px 24px;
+  }
+
+  .intro {
+    align-self: stretch;
+  }
+
+  .cta {
+    display: block;
+    background: var(--champagne);
+    color: var(--ink);
+    padding: 18px 30px;
+    border-radius: 999px;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+  }
+
+  @media (min-width: 960px) {
+    .cover {
+      padding: 20px 3% 0;
+      text-align: left;
+    }
+
+    header {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      padding-bottom: 12px;
+    }
+
+    nav {
+      display: flex;
+    }
+
+    h1 {
+      text-align: center;
+      padding-top: 12px;
+    }
+
+    .wordmark {
+      margin-bottom: 0;
+    }
+
+    .service {
+      margin: 6px 0 0;
+      font-size: 13px;
+      letter-spacing: 0.34em;
+    }
+
+    .columns {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .intro {
+      order: 1;
+      align-self: auto;
+      flex: 1 1 260px;
+      padding-top: 40px;
+    }
+
+    .tagline {
+      margin: 0 0 16px;
+      font-size: 44px;
+    }
+
+    .lead {
+      max-width: 300px;
+      margin: 0 0 24px;
+    }
+
+    .cta {
+      display: inline-block;
+      letter-spacing: 0.14em;
+    }
+
+    .phone {
+      order: 2;
+      flex: 0 0 300px;
+      margin-top: -70px;
+      margin-bottom: -120px;
+      border-width: 9px;
+      border-radius: 46px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .screen {
+      border-radius: 37px;
+    }
+
+    .picker {
+      order: 3;
+      flex: 1 1 260px;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: flex-end;
+      gap: 6px;
+      margin: 0;
+      padding: 40px 0 0;
+      text-align: right;
+    }
+
+    .picker-title {
+      display: block;
+      margin: 0;
+      padding-right: 18px;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      font-weight: 700;
+    }
+
+    .picker button {
+      width: auto;
+      height: auto;
+      border-right: 3px solid transparent;
+      padding: 10px 15px 10px 0;
+      text-align: right;
+      font-family: var(--serif);
+      font-size: 30px;
+      line-height: 1.15;
+    }
+
+    .picker button::before {
+      content: none;
+    }
+
+    .picker button[aria-pressed='true'] {
+      color: var(--cream);
+      border-right-color: var(--champagne);
+    }
+
+    .picker .label,
+    .picker button[aria-pressed='true'] .label,
+    .picker .caption {
+      position: static;
+      display: block;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      transform: none;
+      white-space: normal;
+      color: inherit;
+    }
+
+    .picker .label {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+  }
+
+  :global(html:lang(hy)) .tagline {
+    font-size: 30px;
+  }
+
+  @media (min-width: 960px) {
+    :global(html:lang(hy)) .picker button {
+      font-size: 24px;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/slider';
+</script>

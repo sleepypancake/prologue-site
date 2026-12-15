@@ -1,0 +1,530 @@
+---
+import { Image } from 'astro:assets';
+import gallery from '../../assets/covers/gallery.jpg';
+import garden from '../../assets/covers/garden.jpg';
+import sevan from '../../assets/covers/sevan.jpg';
+import studio from '../../assets/studio-replies.png';
+import { content } from '../../content';
+import { href, type Lang } from '../../i18n';
+import Clip from '../Clip.astro';
+import Contact from '../Contact.astro';
+import Cover from '../Cover.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { common } = content[lang];
+const text = content[lang].home;
+---
+
+<Cover lang={lang} />
+
+  <main>
+    <section class="manifesto">
+      <h2 data-reveal>
+        <span>{text.manifesto.first}</span>
+        <em>{text.manifesto.second}</em>
+        <span class="right">{text.manifesto.third}</span>
+      </h2>
+    </section>
+
+    <section id="issues" class="issue sevan">
+      <div class="words" data-reveal>
+        <p class="rule kicker"><span>{text.sevan.issue}</span><span>{common.demo}</span></p>
+        <h2>{text.sevan.title}</h2>
+        <p class="about">{text.sevan.text}</p>
+        <div class="dots" aria-hidden="true">
+          <span style="background:#6e8fc0"></span><span style="background:#e8cf6a"></span><span
+            style="background:#7f8b66"></span><span style="background:#f5f2ea"></span>
+        </div>
+        <a class="more" href={href(lang, 'lake-sevan')}>{text.sevan.link}</a>
+      </div>
+      <div class="media" data-reveal>
+        <Clip name="sevan" poster={sevan} label={text.sevan.alt} toggle={common.videoToggle} />
+      </div>
+    </section>
+
+    <section class="issue normandy">
+      <div class="words" data-reveal>
+        <p class="rule kicker"><span>{text.normandy.issue}</span><span>{common.concept}</span></p>
+        <h2>{text.normandy.title}</h2>
+        <p class="about">{text.normandy.text}</p>
+        <a class="more" href={href(lang, 'work')}>{text.normandy.link}</a>
+      </div>
+      <div class="media pair" data-reveal>
+        <Clip name="garden" poster={garden} label={text.normandy.gardenAlt} toggle={common.videoToggle} />
+        <Clip name="gallery" poster={gallery} label={text.normandy.galleryAlt} toggle={common.videoToggle} />
+      </div>
+    </section>
+
+    <section class="yours">
+      <div data-reveal>
+        <p class="kicker">{text.yours.issue}</p>
+        <h2>{text.yours.title}</h2>
+        <a href="#contact">{text.yours.cta}</a>
+      </div>
+    </section>
+
+    <section id="process" class="process">
+      <div data-reveal>
+        <p class="kicker">{text.process.kicker}</p>
+        <h2>{text.process.title}</h2>
+      </div>
+      <ol>
+        {
+          text.process.steps.map((step) => (
+            <li data-reveal>
+              <span class="number" aria-hidden="true">{step.number}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <a class="more" href={href(lang, 'wedding-website')}>{text.process.more}</a>
+    </section>
+
+    <section id="planners" class="studio">
+      <div class="words" data-reveal>
+        <p class="kicker">{text.studio.kicker}</p>
+        <h2>{text.studio.title}</h2>
+        <p>{text.studio.text}</p>
+        <a class="more" href={href(lang, 'for-planners')}>{text.studio.more}</a>
+      </div>
+      <div class="shot" data-reveal>
+        <Image
+          src={studio}
+          alt={text.studio.alt}
+          widths={[640, 1280]}
+          sizes="(min-width: 960px) 60vw, 90vw"
+          format="webp"
+        />
+      </div>
+    </section>
+
+    <section class="answers">
+      <div class="price" data-reveal>
+        <p class="kicker">{text.price.kicker}</p>
+        <p class="value">{text.price.value}</p>
+        <p class="note">{text.price.text}</p>
+      </div>
+      <div class="questions" data-reveal>
+        <h2 class="kicker">{text.questions.kicker}</h2>
+        {
+          text.questions.items.map((item) => (
+            <details>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+
+  <Contact lang={lang} contact={text.contact} />
+
+<style>
+  section {
+    padding: var(--pad-y) var(--pad-x);
+  }
+
+  h2 {
+    margin: 0;
+    line-height: 1.06;
+  }
+
+  .manifesto h2 {
+    color: var(--bordo);
+    font-weight: 500;
+    font-size: clamp(52px, 9.4vw, 128px);
+    line-height: 1;
+  }
+
+  .manifesto span,
+  .manifesto em {
+    display: block;
+  }
+
+  .manifesto em {
+    color: var(--ink);
+  }
+
+  .manifesto .right {
+    text-align: right;
+  }
+
+  /* ---------- выпуски ---------- */
+  .issue {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .sevan {
+    background: var(--sky);
+  }
+
+  .normandy {
+    background: var(--olive);
+    color: var(--cream);
+  }
+
+  .rule {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 10px;
+  }
+
+  .normandy .rule {
+    border-color: var(--champagne);
+    color: var(--champagne);
+  }
+
+  .issue h2 {
+    margin: 24px 0;
+    font-size: clamp(42px, 6vw, 80px);
+    line-height: 1.04;
+  }
+
+  .about {
+    max-width: 440px;
+    margin: 0 0 20px;
+  }
+
+  .dots {
+    display: flex;
+    gap: 12px;
+    margin: 0 0 24px;
+  }
+
+  .dots span {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+  }
+
+  .more {
+    display: inline-block;
+    border-bottom: 1px solid currentColor;
+    padding: 8px 0;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    font-weight: 600;
+  }
+
+  .media {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .sevan .media {
+    --clip-width: 250px;
+  }
+
+  .pair {
+    gap: 14px;
+    --clip-width: 150px;
+    --clip-border: 5px;
+    --clip-radius: 26px;
+  }
+
+  .pair > :global(:nth-child(2)) {
+    margin-top: 32px;
+  }
+
+  /* ---------- «это ваш» ---------- */
+  .yours {
+    background: var(--bordo);
+    color: var(--cream);
+    padding-block: 56px;
+    text-align: center;
+  }
+
+  .yours p {
+    margin: 0;
+  }
+
+  .yours h2 {
+    margin: 24px 0;
+    font-style: italic;
+    font-size: clamp(50px, 7vw, 96px);
+  }
+
+  .yours a {
+    display: inline-block;
+    border: 1px solid var(--cream);
+    padding: 16px 34px;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    font-weight: 500;
+  }
+
+  /* ---------- шесть глав ---------- */
+  .process .kicker {
+    margin: 0;
+    color: var(--bordo);
+  }
+
+  .process h2 {
+    margin: 14px 0 28px;
+    color: var(--bordo);
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.1;
+  }
+
+  ol {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    gap: 18px;
+    border-top: 1px solid var(--bordo);
+    padding: 14px 0;
+  }
+
+  .number {
+    flex: none;
+    width: 34px;
+    color: var(--bordo);
+    font-family: var(--serif);
+    font-size: 28px;
+  }
+
+  li h3 {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  li p {
+    margin: 0;
+  }
+
+  /* ---------- кабинет ---------- */
+  .studio {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .studio .kicker {
+    margin: 0;
+    color: var(--champagne);
+  }
+
+  .studio h2 {
+    margin: 18px 0;
+    font-size: clamp(40px, 5vw, 64px);
+  }
+
+  .shot {
+    border: 1px solid var(--champagne);
+    padding: 8px;
+  }
+
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------- стоимость и вопросы ---------- */
+  .answers {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .price {
+    border: 1px solid var(--bordo);
+    padding: 28px;
+    color: var(--bordo);
+    text-align: center;
+  }
+
+  .price p {
+    margin: 0;
+  }
+
+  .price .value {
+    margin: 12px 0;
+    font-family: var(--serif);
+    font-size: 40px;
+  }
+
+  .price .note {
+    color: var(--ink);
+  }
+
+  .questions h2 {
+    color: var(--bordo);
+    font-family: var(--sans);
+    line-height: 1.65;
+  }
+
+  details {
+    border-bottom: 1px solid var(--bordo);
+    padding: 18px 0;
+  }
+
+  summary {
+    cursor: pointer;
+    font-family: var(--serif);
+    font-size: 24px;
+    line-height: 1.25;
+  }
+
+  details p {
+    margin: 12px 0 0;
+  }
+
+  @media (min-width: 960px) {
+    .manifesto {
+      padding-top: 184px;
+      padding-bottom: 112px;
+    }
+
+    .issue {
+      flex-direction: row;
+      align-items: center;
+      gap: 64px;
+    }
+
+    .words {
+      flex: 1 1 420px;
+      min-width: 0;
+    }
+
+    .sevan .media {
+      flex: 1 1 320px;
+    }
+
+    .normandy .media {
+      flex: 1 1 420px;
+    }
+
+    .sevan .media {
+      --clip-width: 300px;
+      --clip-border: 8px;
+      --clip-radius: 44px;
+    }
+
+    .normandy .media {
+      order: -1;
+    }
+
+    .pair {
+      gap: 24px;
+      --clip-width: 220px;
+      --clip-border: 7px;
+      --clip-radius: 34px;
+    }
+
+    .pair > :global(:nth-child(2)) {
+      margin-top: 56px;
+    }
+
+    .yours {
+      padding-block: 120px;
+    }
+
+    .process h2 {
+      margin: 16px 0 56px;
+    }
+
+    ol {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 48px;
+      row-gap: 40px;
+    }
+
+    li {
+      display: block;
+      padding: 16px 0 0;
+    }
+
+    .number {
+      display: block;
+      width: auto;
+      font-size: 40px;
+    }
+
+    li h3 {
+      margin: 8px 0;
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .studio {
+      flex-direction: row;
+      align-items: center;
+      gap: 64px;
+    }
+
+    .studio .words {
+      flex: 1 1 340px;
+    }
+
+    .shot {
+      flex: 2 1 520px;
+      min-width: 0;
+      padding: 12px;
+    }
+
+    .answers {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 64px;
+    }
+
+    .price {
+      flex: 1 1 340px;
+      padding: 48px;
+      text-align: left;
+    }
+
+    .price .value {
+      margin: 20px 0;
+      font-size: 56px;
+    }
+
+    .questions {
+      flex: 1 1 440px;
+      min-width: 0;
+    }
+
+    summary {
+      font-size: 26px;
+    }
+  }
+  .process > .more {
+    margin-top: 24px;
+    color: var(--bordo);
+  }
+
+  :global(html:lang(hy)) .manifesto h2 {
+    font-size: clamp(36px, 7vw, 96px);
+  }
+
+  :global(html:lang(hy)) .issue h2,
+  :global(html:lang(hy)) .yours h2,
+  :global(html:lang(hy)) .process h2,
+  :global(html:lang(hy)) .studio h2 {
+    font-size: clamp(30px, 4vw, 54px);
+  }
+</style>

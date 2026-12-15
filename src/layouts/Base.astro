@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+import { content } from '../content';
+import { builtLangs, href, type Lang, type PageId } from '../i18n';
+import { linkImage, structuredData } from '../seo';
+
+interface Props {
+  lang: Lang;
+  page: PageId;
+}
+
+const { lang, page } = Astro.props;
+const { title, description } = content[lang][page].meta;
+const site = Astro.site!;
+const absolute = (path: string) => new URL(path, site).href;
+const url = absolute(href(lang, page));
+const image = absolute(linkImage(page));
+const locales = { en: 'en_US', ru: 'ru_RU', hy: 'hy_AM' };
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#622d36" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <link rel="canonical" href={url} />
+    {builtLangs.map((item) => <link rel="alternate" hreflang={item} href={absolute(href(item, page))} />)}
+    <link rel="alternate" hreflang="x-default" href={absolute(href('en', page))} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Prologue Invites" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:locale" content={locales[lang]} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData(lang, page, site)).replaceAll('<', '\\u003c')}
+    />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/reveal';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+---
+/** Одна страница «не найдено» на все адреса: на ней все опубликованные языки. */
+import '../styles/global.css';
+import { content } from '../content';
+import { builtLangs, href } from '../i18n';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#622d36" />
+    <title>404 — Prologue Invites</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main>
+      <p class="wordmark">PROLOGUE</p>
+      <p class="code">404</p>
+      {
+        builtLangs.map((lang, index) => {
+          const { notFound } = content[lang].common;
+          const Title = index === 0 ? 'h1' : 'h2';
+          return (
+            <section lang={lang}>
+              <Title>{notFound.title}</Title>
+              <p>{notFound.text}</p>
+              <a href={href(lang, 'home')}>{notFound.home}</a>
+            </section>
+          );
+        })
+      }
+    </main>
+  </body>
+</html>
+
+<style>
+  body {
+    background: var(--bordo);
+    color: var(--cream);
+    text-align: center;
+  }
+
+  main {
+    min-height: 100vh;
+    padding: 32px 20px 64px;
+  }
+
+  .wordmark {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(40px, 8vw, 72px);
+    line-height: 1.2;
+  }
+
+  .code {
+    margin: 0;
+    color: var(--champagne);
+    letter-spacing: 0.3em;
+    font-weight: 700;
+  }
+
+  section {
+    max-width: 520px;
+    margin: 48px auto 0;
+  }
+
+  h1,
+  h2 {
+    margin: 0 0 8px;
+    font-size: clamp(30px, 5vw, 44px);
+    line-height: 1.15;
+  }
+
+  section p {
+    margin: 0 0 16px;
+  }
+
+  a {
+    display: inline-block;
+    border: 1px solid var(--cream);
+    padding: 14px 28px;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    font-weight: 600;
+  }
+</style>

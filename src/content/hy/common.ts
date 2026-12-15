@@ -1,0 +1,18 @@
+import type { CommonText } from '../types';
+
+export const common = {
+  home: 'ԳԼԽԱՎՈՐ',
+  nav: { work: 'ԱՇԽԱՏԱՆՔՆԵՐ', service: 'ՀԱՐՍԱՆԵԿԱՆ ԿԱՅՔ', armenian: 'ՀԱՅԿԱԿԱՆ ՀԱՐՍԱՆԻՔ', planners: 'ԿԱԶՄԱԿԵՐՊԻՉՆԵՐԻՆ', enquire: 'ԳՐԵԼ ՄԵԶ' },
+  navLabel: 'Բաժիններ',
+  crumbsLabel: 'Էջի ուղին',
+  languagesLabel: 'Լեզու',
+  channels: { instagram: 'ԳՐԵԼ INSTAGRAM-ՈՒՄ', whatsapp: 'ԳՐԵԼ WHATSAPP-ՈՒՄ', telegram: 'ԳՐԵԼ TELEGRAM-ՈՒՄ' },
+  store: 'ՁԵՎԱՆՄՈՒՇՆԵՐ → PROLOGUEINVITES.STORE',
+  notFound: { title: 'Էջը չի գտնվել', text: 'Այդպիսի էջ մեր թվերում չկա. հնարավոր է՝ հասցեն փոխվել է։', home: 'ԳԼԽԱՎՈՐ ԷՋ' },
+  videoToggle: 'Կանգնեցնել կամ միացնել տեսագրությունը',
+  demo: 'ԴԵՄՈ',
+  concept: 'ԿՈՆՑԵՊՏ',
+  readStory: 'ԿԱՐԴԱԼ ՊԱՏՄՈՒԹՅՈՒՆԸ →',
+  issue: 'ԹԻՎ',
+  names: { sevan: 'Սևան', garden: 'Այգի', gallery: 'Սրահ' },
+} satisfies CommonText;

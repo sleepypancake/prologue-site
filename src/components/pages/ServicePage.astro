@@ -1,0 +1,477 @@
+---
+import '../../styles/inner.css';
+import { Image } from 'astro:assets';
+import studio from '../../assets/studio-replies.png';
+import { content } from '../../content';
+import { href, type Lang } from '../../i18n';
+import { projectIds, projects } from '../../projects';
+import { storeUrl } from '../../site';
+import Contact from '../Contact.astro';
+import Header from '../Header.astro';
+import Phone from '../Phone.astro';
+
+interface Props {
+  lang: Lang;
+  page: 'wedding-website' | 'armenian-wedding' | 'for-planners';
+}
+
+const { lang, page } = Astro.props;
+const { common } = content[lang];
+const text = content[lang][page];
+---
+
+<div class="top">
+  <Header lang={lang} page={page} crumbs={[{ label: text.crumb }]} />
+  <div class="hero">
+    <div class="words">
+      <h1>{text.hero.title}</h1>
+      <p class="deck">{text.hero.deck}</p>
+      <p class="lead">{text.hero.lead}</p>
+      <a class="pill" href="#contact">{text.hero.cta}</a>
+    </div>
+    <div class="cover"><Phone screen="sevan-1" alt={text.hero.coverAlt} width={260} eager /></div>
+  </div>
+  <ul class="facts">
+    {text.facts.map((fact) => <li><span class="value">{fact.value}</span><span class="label">{fact.label}</span></li>)}
+  </ul>
+</div>
+
+<main>
+  {
+    text.story && (
+      <section class="band sky">
+        <div class="prose" data-reveal>
+          <p class="kicker">{text.story.kicker}</p>
+          <h2 class="bordo-text">{text.story.title}</h2>
+          {text.story.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="band">
+    <div data-reveal>
+      <p class="kicker bordo-text">{text.features.kicker}</p>
+      <h2 class="bordo-text">{text.features.title}</h2>
+    </div>
+    <ul class:list={['features', { screens: text.features.items.some((item) => 'screen' in item && item.screen) }]}>
+      {
+        text.features.items.map((item) => (
+          <li data-reveal>
+            {item.screen && <Phone screen={item.screen} alt={item.title} width={230} />}
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+    {text.features.note && <p class="note">{text.features.note}</p>}
+  </section>
+
+  {
+    text.studio && (
+      <section class="band dark split studio">
+        <div class="words" data-reveal>
+          <p class="kicker">{text.studio.kicker}</p>
+          <h2>{text.studio.title}</h2>
+          <p>{text.studio.text}</p>
+        </div>
+        <div class="shot" data-reveal>
+          <Image src={studio} alt={text.studio.alt} widths={[640, 1280]} sizes="(min-width: 960px) 60vw, 90vw" format="webp" />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    text.steps && (
+      <section class="band">
+        <div data-reveal>
+          <p class="kicker bordo-text">{text.steps.kicker}</p>
+          <h2 class="bordo-text">{text.steps.title}</h2>
+        </div>
+        <ol class="steps">
+          {text.steps.items.map((step) => (
+            <li data-reveal>
+              <span class="number" aria-hidden="true">{step.number}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="after">{text.steps.note}</p>
+      </section>
+    )
+  }
+
+  <section class="band sky split answers">
+    <div class="price" data-reveal>
+      <p class="kicker">{text.price.kicker}</p>
+      <p class="amount">{text.price.value}</p>
+      <p class="ink">{text.price.text}</p>
+      <p class="ink small">{text.price.store} <a href={storeUrl}>prologueinvites.store</a></p>
+    </div>
+    <div class="questions" data-reveal>
+      <h2 class="kicker bordo-text">{text.questions.kicker}</h2>
+      {
+        text.questions.items.map((item) => (
+          <details>
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="band olive works">
+    <div data-reveal>
+      <p class="kicker">{text.works.kicker}</p>
+      <h2>{text.works.title}</h2>
+    </div>
+    <ul data-reveal>
+      {
+        projectIds.map((id) => (
+          <li>
+            <a href={href(lang, id)}>
+              <Phone image={projects[id].cover} alt="" width={220} />
+              <span>{common.names[projects[id].key]}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</main>
+
+<Contact lang={lang} contact={text.contact} />
+
+<style>
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .hero p {
+    margin: 0 0 20px;
+    max-width: 560px;
+  }
+
+  .cover {
+    padding-block: 8px;
+  }
+
+  .cover :global(.phone) {
+    transform: rotate(4deg);
+  }
+
+  .facts {
+    display: flex;
+    flex-direction: column;
+    margin-top: 32px;
+  }
+
+  .facts li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    border-top: 1px solid var(--champagne);
+    padding: 10px 0;
+  }
+
+  .value {
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1.15;
+  }
+
+  .label {
+    color: var(--champagne);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-align: right;
+  }
+
+  .prose {
+    max-width: 760px;
+  }
+
+  .features {
+    display: grid;
+    gap: 32px 16px;
+  }
+
+  .features.screens {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .features li {
+    border-top: 1px solid var(--bordo);
+    padding-top: 16px;
+  }
+
+  .screens li {
+    border: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  h3 {
+    margin: 12px 0 4px;
+    color: var(--bordo);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  .features p {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .note {
+    margin: 32px 0 0;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-align: center;
+  }
+
+  .shot {
+    border: 1px solid var(--champagne);
+    padding: 8px;
+  }
+
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .steps li {
+    display: flex;
+    gap: 18px;
+    border-top: 1px solid var(--bordo);
+    padding: 14px 0;
+  }
+
+  .number {
+    flex: none;
+    width: 34px;
+    color: var(--bordo);
+    font-family: var(--serif);
+    font-size: 28px;
+  }
+
+  .steps h3 {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .steps p {
+    margin: 0;
+  }
+
+  .after {
+    max-width: 640px;
+    margin: 28px 0 0;
+  }
+
+  .price {
+    border: 1px solid var(--bordo);
+    padding: 28px;
+    color: var(--bordo);
+    text-align: center;
+  }
+
+  .price p {
+    margin: 0 0 16px;
+  }
+
+  .price .amount {
+    font-family: var(--serif);
+    font-size: 40px;
+  }
+
+  .ink {
+    color: var(--ink);
+  }
+
+  .small {
+    font-size: 13px;
+  }
+
+  .small a {
+    text-decoration: underline;
+  }
+
+  .questions .kicker {
+    font-family: var(--sans);
+    font-size: 11px;
+    line-height: 1.65;
+  }
+
+  .works {
+    text-align: center;
+  }
+
+  .works ul {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .works li {
+    flex: 0 1 220px;
+    min-width: 0;
+  }
+
+  .works span {
+    display: block;
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-size: 18px;
+  }
+
+  @media (min-width: 960px) {
+    .hero {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 56px;
+      padding-top: 16px;
+    }
+
+    .hero .words {
+      flex: 2 1 0;
+      min-width: 0;
+    }
+
+    .cover {
+      flex: 1 1 0;
+      padding-top: 40px;
+    }
+
+    .facts {
+      flex-direction: row;
+      gap: 32px;
+      margin-top: 56px;
+    }
+
+    .facts li {
+      flex: 1 1 0;
+      display: block;
+    }
+
+    .value {
+      display: block;
+      font-size: 44px;
+    }
+
+    .label {
+      font-size: 12px;
+    }
+
+    .features,
+    .features.screens {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 56px 48px;
+    }
+
+    .features p {
+      max-width: 320px;
+      font-size: 16px;
+    }
+
+    .screens p {
+      margin-inline: auto;
+    }
+
+    h3 {
+      font-size: 28px;
+    }
+
+    .studio {
+      align-items: center;
+    }
+
+    .studio .words {
+      flex: 1 1 340px;
+    }
+
+    .shot {
+      flex: 2 1 520px;
+      min-width: 0;
+      padding: 12px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 40px 48px;
+    }
+
+    .steps li {
+      display: block;
+      padding: 16px 0 0;
+    }
+
+    .number {
+      display: block;
+      width: auto;
+      font-size: 40px;
+    }
+
+    .steps h3 {
+      margin: 8px 0;
+      font-size: 17px;
+    }
+
+    .answers {
+      align-items: flex-start;
+    }
+
+    .price {
+      flex: 1 1 340px;
+      padding: 48px;
+      text-align: left;
+    }
+
+    .price .amount {
+      font-size: 56px;
+    }
+
+    .questions {
+      flex: 1 1 440px;
+      min-width: 0;
+    }
+
+    .works ul {
+      gap: 40px;
+    }
+
+    .works span {
+      font-size: 24px;
+    }
+  }
+
+  :global(html:lang(hy)) .features.screens h3 {
+    font-size: 18px;
+  }
+
+  :global(html:lang(hy)) .works span {
+    font-size: 14px;
+  }
+</style>

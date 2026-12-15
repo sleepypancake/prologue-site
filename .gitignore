@@ -14,6 +14,9 @@ dist/
 # оригиналы записей и снимков (тяжёлые, только локально)
 media-src/
 
+# таблицы на проверку, собираются из src/content
+review/
+
 # локальное
 .DS_Store
 .claude/settings.local.json

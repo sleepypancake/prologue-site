@@ -1,0 +1,215 @@
+---
+import '../../styles/inner.css';
+import { content } from '../../content';
+import { href, type Lang } from '../../i18n';
+import { projects } from '../../projects';
+import Contact from '../Contact.astro';
+import Header from '../Header.astro';
+import Phone from '../Phone.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { common } = content[lang];
+const text = content[lang].work;
+const concepts = [
+  { id: 'normandy-garden', card: text.normandy.garden },
+  { id: 'normandy-gallery', card: text.normandy.gallery },
+] as const;
+---
+
+<div class="top">
+  <Header lang={lang} page="work" crumbs={[{ label: text.crumb }]} />
+  <h1>{text.title}</h1>
+  <div class="opening">
+    <p class="deck">{text.deck}</p>
+    <p class="lead">{text.lead}</p>
+  </div>
+</div>
+
+<main>
+  <section class="band sky split sevan">
+    <div class="media" data-reveal>
+      <a href={href(lang, 'lake-sevan')}><Phone image={projects['lake-sevan'].cover} alt={text.sevan.alt} width={300} eager /></a>
+    </div>
+    <div class="words" data-reveal>
+      <p class="rule kicker"><span>{text.sevan.issue}</span><span>{common.demo}</span></p>
+      <h2>{text.sevan.title}</h2>
+      <p>{text.sevan.text}</p>
+      <div class="dots" aria-hidden="true">
+        {projects['lake-sevan'].palette.map((color) => <span style={`background:${color}`} />)}
+      </div>
+      <a class="under" href={href(lang, 'lake-sevan')}>{common.readStory}</a>
+    </div>
+  </section>
+
+  <section class="band olive">
+    <p class="rule kicker"><span>{text.normandy.issue}</span><span>{common.concept}</span></p>
+    <h2>{text.normandy.title}</h2>
+    <div class="concepts">
+      {
+        concepts.map(({ id, card }) => (
+          <article data-reveal>
+            <a href={href(lang, id)}><Phone image={projects[id].cover} alt={card.alt} width={230} /></a>
+            <div>
+              <h3>{card.title}</h3>
+              <p>{card.text}</p>
+              <a class="under" href={href(lang, id)}>{common.readStory}</a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="band guide">
+    <div data-reveal>
+      <h2 class="bordo-text">{text.guide.title}</h2>
+      {text.guide.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+
+  <section class="band yours">
+    <div data-reveal>
+      <p class="kicker">{text.yours.issue}</p>
+      <h2>{text.yours.title}</h2>
+      <p>{text.yours.text}</p>
+      <a class="outline" href={href(lang, 'wedding-website')}>{text.yours.cta}</a>
+    </div>
+  </section>
+</main>
+
+<Contact lang={lang} contact={text.contact} />
+
+<style>
+  .lead {
+    max-width: 440px;
+    margin: 16px 0 0;
+  }
+
+  .opening .deck {
+    margin: 0;
+  }
+
+  .sevan h2 {
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1.04;
+    margin: 24px 0;
+  }
+
+  .dots {
+    display: flex;
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  .dots span {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+  }
+
+  .olive .rule {
+    color: var(--champagne);
+  }
+
+  .olive h2 {
+    margin-top: 24px;
+  }
+
+  article {
+    text-align: center;
+  }
+
+  article + article {
+    margin-top: 48px;
+  }
+
+  h3 {
+    margin: 18px 0 8px;
+    font-style: italic;
+    font-size: clamp(32px, 3.4vw, 40px);
+    line-height: 1.1;
+  }
+
+  article p {
+    text-align: left;
+  }
+
+  .guide div {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .yours {
+    text-align: center;
+    background: var(--sky);
+  }
+
+  .yours h2 {
+    color: var(--bordo);
+    font-style: italic;
+  }
+
+  .yours p:not(.kicker) {
+    max-width: 520px;
+    margin: 0 auto 28px;
+  }
+
+  @media (min-width: 960px) {
+    .opening {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 48px;
+    }
+
+    .sevan {
+      align-items: center;
+    }
+
+    .media {
+      flex: 1 1 320px;
+      transform: rotate(-4deg);
+    }
+
+    .words {
+      flex: 1 1 440px;
+      min-width: 0;
+    }
+
+    .concepts {
+      display: flex;
+      gap: 64px;
+    }
+
+    article {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    article + article {
+      margin-top: 72px;
+    }
+  }
+
+  /* Телефон рядом с текстом — только там, где тексту остаётся место. */
+  @media (min-width: 1200px) {
+    article {
+      display: flex;
+      align-items: flex-start;
+      gap: 32px;
+      text-align: left;
+    }
+
+    article h3 {
+      margin-top: 0;
+    }
+
+    article > a {
+      flex: none;
+    }
+  }
+</style>
