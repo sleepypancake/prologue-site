@@ -12,7 +12,7 @@ export const weddingWebsite = {
     deck: 'A wedding website designed around two people, never picked from a catalogue',
     lead: 'A digital wedding invitation with RSVP: one link instead of a paper card and a dozen messages. Your wedding guests see your story, the day, the way there and the dress code, and reply on the same page in their own language.',
     cta: 'TELL US YOUR STORY',
-    coverAlt: 'Cover of a demo wedding invitation website with a monogram',
+    coverAlt: 'Cover of a winter wedding invitation website with snowy mountains',
   },
   facts: [
     { value: 'from $250', label: 'INVESTMENT' },

@@ -1,14 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import gallery from '../../assets/covers/gallery.jpg';
-import garden from '../../assets/covers/garden.jpg';
-import sevan from '../../assets/covers/sevan.jpg';
 import studio from '../../assets/studio-replies.png';
 import { content } from '../../content';
 import { href, type Lang } from '../../i18n';
+import { project } from '../../projects';
 import Clip from '../Clip.astro';
 import Contact from '../Contact.astro';
 import Cover from '../Cover.astro';
+import Wide from '../Wide.astro';
 
 interface Props {
   lang: Lang;
@@ -17,6 +16,10 @@ interface Props {
 const { lang } = Astro.props;
 const { common } = content[lang];
 const text = content[lang].home;
+const winter = project('tsaghkadzor-winter');
+const garden = project('normandy-garden');
+const gallery = project('normandy-gallery');
+const sevan = project('lake-sevan');
 ---
 
 <Cover lang={lang} />
@@ -30,19 +33,21 @@ const text = content[lang].home;
       </h2>
     </section>
 
-    <section id="issues" class="issue sevan">
-      <div class="words" data-reveal>
-        <p class="rule kicker"><span>{text.sevan.issue}</span><span>{common.demo}</span></p>
-        <h2>{text.sevan.title}</h2>
-        <p class="about">{text.sevan.text}</p>
-        <div class="dots" aria-hidden="true">
-          <span style="background:#6e8fc0"></span><span style="background:#e8cf6a"></span><span
-            style="background:#7f8b66"></span><span style="background:#f5f2ea"></span>
+    <section id="issues" class="winter">
+      <p class="rule kicker" data-reveal><span>{text.winter.issue}</span><span>{common.concept}</span></p>
+      <div class="spread" data-reveal>
+        <div class="desk"><Wide wide={winter.wide![lang]} label={text.winter.wideAlt} toggle={common.videoToggle} /></div>
+        <div class="hand">
+          <Clip name={winter.video[lang]} poster={winter.cover[lang]} label={text.winter.alt} toggle={common.videoToggle} />
         </div>
-        <a class="more" href={href(lang, 'lake-sevan')}>{text.sevan.link}</a>
       </div>
-      <div class="media" data-reveal>
-        <Clip name="sevan" poster={sevan} label={text.sevan.alt} toggle={common.videoToggle} />
+      <div class="story" data-reveal>
+        <h2>{text.winter.title}</h2>
+        <div>
+          <p>{text.winter.text}</p>
+          <div class="dots" aria-hidden="true">{winter.palette.map((color) => <span style={`background:${color}`} />)}</div>
+          <a class="more" href={href(lang, 'tsaghkadzor-winter')}>{text.winter.link}</a>
+        </div>
       </div>
     </section>
 
@@ -54,8 +59,24 @@ const text = content[lang].home;
         <a class="more" href={href(lang, 'work')}>{text.normandy.link}</a>
       </div>
       <div class="media pair" data-reveal>
-        <Clip name="garden" poster={garden} label={text.normandy.gardenAlt} toggle={common.videoToggle} />
-        <Clip name="gallery" poster={gallery} label={text.normandy.galleryAlt} toggle={common.videoToggle} />
+        <Clip name={garden.video[lang]} poster={garden.cover[lang]} label={text.normandy.gardenAlt} toggle={common.videoToggle} />
+        <Clip name={gallery.video[lang]} poster={gallery.cover[lang]} label={text.normandy.galleryAlt} toggle={common.videoToggle} />
+      </div>
+    </section>
+
+    <section class="issue sevan">
+      <div class="words" data-reveal>
+        <p class="rule kicker"><span>{text.sevan.issue}</span><span>{common.demo}</span></p>
+        <h2>{text.sevan.title}</h2>
+        <p class="about">{text.sevan.text}</p>
+        <div class="dots" aria-hidden="true">
+          <span style="background:#6e8fc0"></span><span style="background:#e8cf6a"></span><span
+            style="background:#7f8b66"></span><span style="background:#f5f2ea"></span>
+        </div>
+        <a class="more" href={href(lang, 'lake-sevan')}>{text.sevan.link}</a>
+      </div>
+      <div class="media" data-reveal>
+        <Clip name={sevan.video[lang]} poster={sevan.cover[lang]} label={text.sevan.alt} toggle={common.videoToggle} />
       </div>
     </section>
 
@@ -167,6 +188,48 @@ const text = content[lang].home;
 
   .sevan {
     background: var(--sky);
+  }
+
+  /* ---------- зимний выпуск ---------- */
+  .winter {
+    background: #1c2e47;
+    color: #eaf2f8;
+  }
+
+  .winter .rule {
+    border-color: #b6d6ea;
+    color: #b6d6ea;
+  }
+
+  .spread {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin: 32px 0;
+  }
+
+  .desk {
+    display: none;
+  }
+
+  .hand {
+    --clip-width: 260px;
+    --clip-border: 8px;
+    --clip-radius: 40px;
+  }
+
+  .story h2 {
+    margin: 0 0 20px;
+    font-size: clamp(42px, 6vw, 80px);
+    line-height: 1.04;
+  }
+
+  .winter .dots span {
+    border: 1px solid #b6d6ea;
+  }
+
+  .story p {
+    margin: 0 0 20px;
   }
 
   .normandy {
@@ -394,6 +457,34 @@ const text = content[lang].home;
   }
 
   @media (min-width: 960px) {
+    .spread {
+      display: block;
+      margin: 48px 0 120px;
+    }
+
+    .desk {
+      display: block;
+      width: 88%;
+    }
+
+    .hand {
+      position: absolute;
+      right: 0;
+      bottom: -72px;
+      --clip-width: 250px;
+    }
+
+    .story {
+      display: flex;
+      gap: 64px;
+      align-items: flex-start;
+    }
+
+    .story > * {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
     .manifesto {
       padding-top: 184px;
       padding-bottom: 112px;
@@ -522,6 +613,7 @@ const text = content[lang].home;
   }
 
   :global(html:lang(hy)) .issue h2,
+  :global(html:lang(hy)) .story h2,
   :global(html:lang(hy)) .yours h2,
   :global(html:lang(hy)) .process h2,
   :global(html:lang(hy)) .studio h2 {

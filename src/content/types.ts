@@ -18,7 +18,7 @@ export interface CommonText {
   concept: string;
   readStory: string;
   issue: string;
-  names: { sevan: string; garden: string; gallery: string };
+  names: { sevan: string; garden: string; gallery: string; mountain: string };
 }
 
 export interface Issue {
@@ -56,6 +56,7 @@ export interface HomeText {
     slides: { label: string; caption: string; alt: string }[];
   };
   manifesto: { first: string; second: string; third: string };
+  winter: Issue & { alt: string; wideAlt: string };
   sevan: Issue & { alt: string };
   normandy: Issue & { gardenAlt: string; galleryAlt: string };
   yours: { issue: string; title: string; cta: string };
@@ -103,6 +104,8 @@ export interface ProjectText {
   palette: { kicker: string; title: string; colors: [string, string, string, string] };
   pages: { kicker: string; title: string; captions: [string, string, string, string, string, string] };
   notes: { title: string; paragraphs: string[] };
+  /** Только у проектов с широкой записью. */
+  desktop?: { kicker: string; title: string; alt: string };
   next: string;
   contact: ContactText;
 }
@@ -119,6 +122,7 @@ export interface WorkText {
   title: string;
   deck: string;
   lead: string;
+  winter: WorkCard & { issue: string; wideAlt: string };
   sevan: WorkCard & { issue: string };
   normandy: { issue: string; title: string; garden: WorkCard; gallery: WorkCard };
   guide: { title: string; paragraphs: string[] };
@@ -133,6 +137,7 @@ export interface SiteText {
   'armenian-wedding': ServiceText;
   'for-planners': ServiceText;
   work: WorkText;
+  'tsaghkadzor-winter': ProjectText;
   'lake-sevan': ProjectText;
   'normandy-garden': ProjectText;
   'normandy-gallery': ProjectText;

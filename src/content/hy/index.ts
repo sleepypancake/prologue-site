@@ -6,6 +6,7 @@ import { home } from './home';
 import { lakeSevan } from './lake-sevan';
 import { normandyGallery } from './normandy-gallery';
 import { normandyGarden } from './normandy-garden';
+import { tsaghkadzorWinter } from './tsaghkadzor-winter';
 import { weddingWebsite } from './wedding-website';
 import { work } from './work';
 
@@ -16,6 +17,7 @@ export const hy = {
   'armenian-wedding': armenianWedding,
   'for-planners': forPlanners,
   work,
+  'tsaghkadzor-winter': tsaghkadzorWinter,
   'lake-sevan': lakeSevan,
   'normandy-garden': normandyGarden,
   'normandy-gallery': normandyGallery,

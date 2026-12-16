@@ -4,12 +4,19 @@ export const work = {
   meta: {
     title: 'Wedding Invitation Website Examples — Prologue Invites',
     description:
-      'Examples of custom digital wedding invitations: an Italian summer at Lake Sevan, a garden invitation with a floral arch and a vintage gallery for Normandy.',
+      'Examples of custom digital wedding invitations: a winter wedding in Tsaghkadzor, an Italian summer at Lake Sevan, a garden invitation with a floral arch and a vintage gallery for Normandy.',
   },
   crumb: 'WORK',
   title: 'Wedding invitation websites',
   deck: 'Every one is an issue of its own',
-  lead: 'Examples of our digital wedding invitations: one demo and two concepts drawn for a single wedding in Normandy, and we say which is which. Your wedding website will not repeat any of them.',
+  lead: 'Examples of our digital wedding invitations: one demo and three concepts, from a winter in Tsaghkadzor to a château in Normandy, and we say which is which. Your wedding website will not repeat any of them.',
+  winter: {
+    issue: 'ISSUE №03 · WINTER IN THE MOUNTAINS',
+    title: 'A winter wedding in Tsaghkadzor',
+    text: 'A winter wedding invitation for a mountain resort: snow on the first screen, a film strip of the couple, chairlift tickets with their story, a map to the venue and the day drawn as a ski trail.',
+    alt: 'Winter mountain wedding invitation concept on a phone',
+    wideAlt: 'Winter mountain wedding invitation concept on a computer',
+  },
   sevan: {
     issue: 'ISSUE №01 · ITALIAN SUMMER',
     title: 'An Italian Summer at Lake Sevan',
@@ -33,14 +40,14 @@ export const work = {
   guide: {
     title: 'How to read these examples',
     paragraphs: [
-      'Look at them as three different answers to the same question: how should the first minute of your wedding feel? The Italian summer is light and open, made for a long evening by water. The garden is quiet and fine-lined, closer to an old botanical book. The gallery is warm and dark, for an autumn wedding in a house with history.',
-      'Every example holds the same useful things underneath: the date and countdown, the story, the place, the dress code and a reply form, in English, Russian and Armenian. The demo is a couple we invented. The two concepts were drawn for one wedding to show how far the design can move while the information stays the same.',
+      'Look at them as four different answers to the same question: how should the first minute of your wedding feel? The winter in the mountains is bright and cold, with hot tea and a warm room at the end of it. The Italian summer is light and open, made for a long evening by water. The garden is quiet and fine-lined, closer to an old botanical book. The gallery is warm and dark, for an autumn wedding in a house with history.',
+      'Every example holds the same useful things underneath: the date and countdown, the story, the place, the dress code and a reply form, in English, Russian and Armenian. The demo is a couple we invented. The winter invitation is a concept of its own. The two Normandy concepts were drawn for one wedding to show how far the design can move while the information stays the same.',
       'Each page tells the idea behind the design, shows the palette, plays a screen recording from a phone and walks through the pages a guest sees. Open them on your own phone: that is where your guests will read yours, between a message from a cousin and the taxi to the church.',
       'You do not have to choose one of these styles. Bring a photograph, a fabric, a city or a song, and the design starts there.',
     ],
   },
   yours: {
-    issue: '✦ ISSUE №03',
+    issue: '✦ ISSUE №04',
     title: 'This one is yours',
     text: 'A custom wedding invitation website from $250, in about two weeks, in English, Russian and Armenian.',
     cta: 'HOW A WEBSITE IS MADE',

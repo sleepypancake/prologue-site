@@ -31,11 +31,14 @@ pnpm dev
 - Тексты — `src/content/<en|ru|hy>/`, по файлу на страницу; общие подписи — `common.ts`.
   Если на каком-то языке чего-то не хватает, сборка не пройдёт.
 - Адреса страниц и языки — `src/i18n.ts`; шаблоны страниц — `src/components/pages/`.
-- Проекты (видео, цвета, палитра) — `src/projects.ts`; снимки экранов —
-  `src/assets/screens/<имя>-1..6.jpg`.
+- Проекты (обложки, видео, палитра; порядок записей — порядок на сайте) —
+  `src/projects.ts`; снимки экранов — `src/assets/screens/<имя>-1..6.jpg`, обложки —
+  `src/assets/covers/`, картинки «как на компьютере» — `src/assets/wide/`.
+  Подписи на обложке главной (`home.ts`, `slides`) идут в том же порядке.
 - Ссылки на Instagram, WhatsApp, Telegram — `src/site.ts`. Пустая ссылка — кнопки нет.
 - Картинки — `src/assets/`, при сборке превращаются в WebP.
-- Видео — `public/video/`, по 15 секунд без звука из записей в `media-src/` (вне git).
+- Видео — `public/video/`, 15–22 секунды без звука из записей в `media-src/` (вне git).
+  Сырые записи в `public/` не клади: всё оттуда уезжает на сайт.
 - Для поиска — `src/seo.ts` (разметка), `src/pages/sitemap.xml.ts` (карта сайта),
   `public/robots.txt`, картинки для ссылок `public/og/` (1200×630).
 - Таблица для носителя армянского: `pnpm review:hy` → `review/armenian-texts.csv`.

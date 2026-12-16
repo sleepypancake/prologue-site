@@ -5,6 +5,7 @@ import ServicePage from '../components/pages/ServicePage.astro';
 import WorkPage from '../components/pages/WorkPage.astro';
 import { builtLangs, pageIds, routePath, type Lang, type PageId } from '../i18n';
 import Base from '../layouts/Base.astro';
+import { isProject } from '../projects';
 
 export function getStaticPaths() {
   return builtLangs.flatMap((lang) =>
@@ -24,5 +25,5 @@ const { lang, page } = Astro.props;
   {page === 'home' && <HomePage lang={lang} />}
   {page === 'work' && <WorkPage lang={lang} />}
   {(page === 'wedding-website' || page === 'armenian-wedding' || page === 'for-planners') && <ServicePage lang={lang} page={page} />}
-  {(page === 'lake-sevan' || page === 'normandy-garden' || page === 'normandy-gallery') && <ProjectPage lang={lang} page={page} />}
+  {isProject(page) && <ProjectPage lang={lang} page={page} />}
 </Base>

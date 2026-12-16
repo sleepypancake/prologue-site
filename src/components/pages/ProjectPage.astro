@@ -2,11 +2,13 @@
 import '../../styles/inner.css';
 import { content } from '../../content';
 import { href, type Lang } from '../../i18n';
-import { projectIds, projects, type ProjectId } from '../../projects';
+import { project as projectOf, projectIds, type ProjectId } from '../../projects';
+import type { ProjectText } from '../../content/types';
 import Clip from '../Clip.astro';
 import Contact from '../Contact.astro';
 import Header from '../Header.astro';
 import Phone from '../Phone.astro';
+import Wide from '../Wide.astro';
 
 interface Props {
   lang: Lang;
@@ -15,9 +17,10 @@ interface Props {
 
 const { lang, page } = Astro.props;
 const { common, work } = content[lang];
-const text = content[lang][page];
-const project = projects[page];
+const text: ProjectText = content[lang][page];
+const project = projectOf(page);
 const titles = {
+  'tsaghkadzor-winter': work.winter.title,
   'lake-sevan': work.sevan.title,
   'normandy-garden': work.normandy.garden.title,
   'normandy-gallery': work.normandy.gallery.title,
@@ -34,7 +37,7 @@ const titles = {
 <main>
   <section class="band split story" style={`background:${project.tint}`}>
     <figure data-reveal>
-      <div class="video"><Clip name={project.video} poster={project.cover} label={text.videoAlt} toggle={common.videoToggle} /></div>
+      <div class="video"><Clip name={project.video[lang]} poster={project.cover[lang]} label={text.videoAlt} toggle={common.videoToggle} /></div>
       <figcaption>{text.videoCaption}</figcaption>
     </figure>
     <div class="words" data-reveal>
@@ -46,6 +49,18 @@ const titles = {
       </dl>
     </div>
   </section>
+
+  {
+    project.wide && text.desktop && (
+      <section class="band desktop">
+        <div data-reveal>
+          <p class="kicker">{text.desktop.kicker}</p>
+          <h2>{text.desktop.title}</h2>
+          <Wide wide={project.wide[lang]} label={text.desktop.alt} toggle={common.videoToggle} />
+        </div>
+      </section>
+    )
+  }
 
   <section class="band">
     <div data-reveal>
@@ -74,7 +89,7 @@ const titles = {
       {
         text.pages.captions.map((caption, index) => (
           <figure data-reveal>
-            <Phone screen={`${project.key}-${index + 1}` as 'sevan-1'} alt={caption} width={260} />
+            <Phone screen={`${project.screens[lang]}-${index + 1}` as 'sevan-1'} alt={caption} width={260} />
             <figcaption>{caption}</figcaption>
           </figure>
         ))
@@ -98,7 +113,7 @@ const titles = {
           .map((id) => (
             <li data-reveal>
               <a href={href(lang, id)}>
-                <Phone image={projects[id].cover} alt="" width={160} />
+                <Phone image={projectOf(id).cover[lang]} alt="" width={160} />
                 <span>{titles[id]} →</span>
               </a>
             </li>
@@ -207,6 +222,15 @@ const titles = {
     background: #e6e2d6;
   }
 
+  .desktop {
+    background: #1c2e47;
+    color: #eaf2f8;
+  }
+
+  .desktop .kicker {
+    color: #b6d6ea;
+  }
+
   .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -313,7 +337,7 @@ const titles = {
 
     .next ul {
       display: flex;
-      gap: 64px;
+      gap: 40px;
       margin-top: 20px;
     }
 
@@ -322,7 +346,7 @@ const titles = {
     }
 
     .next a :global(.phone) {
-      width: 170px;
+      width: 130px;
     }
 
     .next span {
@@ -333,6 +357,14 @@ const titles = {
   .next li,
   .next span {
     min-width: 0;
+  }
+
+  /* Три соседних выпуска в ряд: пока тесно, подпись стоит под телефоном. */
+  @media (min-width: 960px) and (max-width: 1199px) {
+    .next a {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
   :global(html:lang(hy)) .next span {

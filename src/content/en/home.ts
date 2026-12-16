@@ -7,7 +7,7 @@ export const home = {
       'Custom wedding invitation websites designed around one couple, with RSVP and personal guest links, in English, Russian and Armenian. From $250.',
   },
   header: {
-    issue: 'ISSUE №01',
+    issue: 'ISSUE №03 · WINTER',
     sections: { issues: 'ISSUES', process: 'PROCESS', planners: 'FOR PLANNERS', enquire: 'ENQUIRE' },
   },
   cover: {
@@ -17,12 +17,21 @@ export const home = {
     cta: 'TELL US YOUR STORY',
     listTitle: 'ON THE COVER',
     slides: [
-      { label: 'LAKE SEVAN', caption: 'Lemons and hydrangeas', alt: 'Demo wedding invitation: Italian summer at Lake Sevan' },
+      { label: 'TSAGHKADZOR · WINTER', caption: 'Snow and a ski pass for two', alt: 'Winter mountain wedding invitation concept for Tsaghkadzor' },
       { label: 'NORMANDY · GARDEN', caption: 'A garden drawn by line', alt: 'Concept wedding invitation with a floral arch' },
       { label: 'NORMANDY · GALLERY', caption: 'Portraits by lantern light', alt: 'Concept wedding invitation in vintage style' },
+      { label: 'LAKE SEVAN', caption: 'Lemons and hydrangeas', alt: 'Demo wedding invitation: Italian summer at Lake Sevan' },
     ],
   },
   manifesto: { first: 'No catalogue.', second: 'No copies.', third: 'Only your story.' },
+  winter: {
+    issue: 'ISSUE №03 · WINTER',
+    title: 'A winter wedding in Tsaghkadzor',
+    text: 'A mountain wedding invitation website: snowy peaks on the first screen, the story told on chairlift tickets, the day drawn as a ski trail and a ski pass to add the date to the calendar.',
+    link: 'OPEN THE WINTER ISSUE →',
+    alt: 'Screen recording of the winter wedding invitation on a phone',
+    wideAlt: 'The winter wedding invitation on a computer screen',
+  },
   sevan: {
     issue: 'ISSUE №01',
     title: 'An Italian Summer at Lake Sevan',
@@ -38,7 +47,7 @@ export const home = {
     gardenAlt: 'Screen recording of the garden wedding invitation concept',
     galleryAlt: 'Screen recording of the gallery wedding invitation concept',
   },
-  yours: { issue: '✦ ISSUE №03', title: 'This one is yours', cta: 'START YOUR ISSUE' },
+  yours: { issue: '✦ ISSUE №04', title: 'This one is yours', cta: 'START YOUR ISSUE' },
   process: {
     kicker: 'HOW A CUSTOM WEDDING WEBSITE IS MADE',
     title: 'About two weeks, six chapters',

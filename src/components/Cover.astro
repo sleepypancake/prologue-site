@@ -1,10 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-import gallery from '../assets/covers/gallery.jpg';
-import garden from '../assets/covers/garden.jpg';
-import sevan from '../assets/covers/sevan.jpg';
 import { content } from '../content';
 import type { Lang } from '../i18n';
+import { project, projectIds } from '../projects';
 import LangSwitch from './LangSwitch.astro';
 
 interface Props {
@@ -14,7 +12,8 @@ interface Props {
 const { lang } = Astro.props;
 const { common } = content[lang];
 const { header, cover } = content[lang].home;
-const images = [sevan, garden, gallery];
+// Порядок слайдов и подписей к ним — порядок проектов.
+const images = projectIds.map((id) => project(id).cover[lang]);
 ---
 
 <section class="cover" data-slider>
@@ -187,7 +186,7 @@ const images = [sevan, garden, gallery];
 
   /* Телефон: три чёрточки и название выбранной истории. */
   .picker button {
-    width: 56px;
+    width: 52px;
     height: 44px;
   }
 

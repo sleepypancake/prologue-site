@@ -1,4 +1,4 @@
-/** Обложка листает три истории сама, пока человек не выбрал одну из них. */
+/** Обложка листает истории сама, пока человек не выбрал одну из них. */
 const slider = document.querySelector<HTMLElement>('[data-slider]');
 const track = slider?.querySelector<HTMLElement>('[data-slider-track]');
 

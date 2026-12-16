@@ -2,10 +2,12 @@
 import '../../styles/inner.css';
 import { content } from '../../content';
 import { href, type Lang } from '../../i18n';
-import { projects } from '../../projects';
+import { project } from '../../projects';
+import Clip from '../Clip.astro';
 import Contact from '../Contact.astro';
 import Header from '../Header.astro';
 import Phone from '../Phone.astro';
+import Wide from '../Wide.astro';
 
 interface Props {
   lang: Lang;
@@ -14,6 +16,8 @@ interface Props {
 const { lang } = Astro.props;
 const { common } = content[lang];
 const text = content[lang].work;
+const winter = project('tsaghkadzor-winter');
+const sevan = project('lake-sevan');
 const concepts = [
   { id: 'normandy-garden', card: text.normandy.garden },
   { id: 'normandy-gallery', card: text.normandy.gallery },
@@ -30,18 +34,18 @@ const concepts = [
 </div>
 
 <main>
-  <section class="band sky split sevan">
-    <div class="media" data-reveal>
-      <a href={href(lang, 'lake-sevan')}><Phone image={projects['lake-sevan'].cover} alt={text.sevan.alt} width={300} eager /></a>
-    </div>
-    <div class="words" data-reveal>
-      <p class="rule kicker"><span>{text.sevan.issue}</span><span>{common.demo}</span></p>
-      <h2>{text.sevan.title}</h2>
-      <p>{text.sevan.text}</p>
-      <div class="dots" aria-hidden="true">
-        {projects['lake-sevan'].palette.map((color) => <span style={`background:${color}`} />)}
+  <section class="band winter">
+    <p class="rule kicker"><span>{text.winter.issue}</span><span>{common.concept}</span></p>
+    <div class="spread" data-reveal>
+      <div class="desk"><Wide wide={winter.wide![lang]} label={text.winter.wideAlt} toggle={common.videoToggle} /></div>
+      <div class="hand">
+        <Clip name={winter.video[lang]} poster={winter.cover[lang]} label={text.winter.alt} toggle={common.videoToggle} />
       </div>
-      <a class="under" href={href(lang, 'lake-sevan')}>{common.readStory}</a>
+    </div>
+    <div class="about" data-reveal>
+      <h2>{text.winter.title}</h2>
+      <p>{text.winter.text}</p>
+      <a class="under" href={href(lang, 'tsaghkadzor-winter')}>{common.readStory}</a>
     </div>
   </section>
 
@@ -52,7 +56,7 @@ const concepts = [
       {
         concepts.map(({ id, card }) => (
           <article data-reveal>
-            <a href={href(lang, id)}><Phone image={projects[id].cover} alt={card.alt} width={230} /></a>
+            <a href={href(lang, id)}><Phone image={project(id).cover[lang]} alt={card.alt} width={230} /></a>
             <div>
               <h3>{card.title}</h3>
               <p>{card.text}</p>
@@ -61,6 +65,21 @@ const concepts = [
           </article>
         ))
       }
+    </div>
+  </section>
+
+  <section class="band sky split sevan">
+    <div class="media" data-reveal>
+      <a href={href(lang, 'lake-sevan')}><Phone image={sevan.cover[lang]} alt={text.sevan.alt} width={300} /></a>
+    </div>
+    <div class="words" data-reveal>
+      <p class="rule kicker"><span>{text.sevan.issue}</span><span>{common.demo}</span></p>
+      <h2>{text.sevan.title}</h2>
+      <p>{text.sevan.text}</p>
+      <div class="dots" aria-hidden="true">
+        {sevan.palette.map((color) => <span style={`background:${color}`} />)}
+      </div>
+      <a class="under" href={href(lang, 'lake-sevan')}>{common.readStory}</a>
     </div>
   </section>
 
@@ -84,6 +103,55 @@ const concepts = [
 <Contact lang={lang} contact={text.contact} />
 
 <style>
+  .winter {
+    background: #1c2e47;
+    color: #eaf2f8;
+  }
+
+  .winter .rule {
+    border-color: #b6d6ea;
+    color: #b6d6ea;
+  }
+
+  .spread {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin: 28px 0;
+  }
+
+  .desk {
+    display: none;
+  }
+
+  .hand {
+    --clip-width: 250px;
+    --clip-border: 8px;
+    --clip-radius: 40px;
+  }
+
+  .winter .about {
+    max-width: 640px;
+  }
+
+  @media (min-width: 960px) {
+    .spread {
+      display: block;
+      margin: 48px 0 110px;
+    }
+
+    .desk {
+      display: block;
+      width: 88%;
+    }
+
+    .hand {
+      position: absolute;
+      right: 0;
+      bottom: -72px;
+    }
+  }
+
   .lead {
     max-width: 440px;
     margin: 16px 0 0;

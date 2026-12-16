@@ -12,7 +12,7 @@ export const forPlanners = {
     deck: 'One dashboard for the guest list, the invitations and the replies',
     lead: 'Your couple gets a wedding website designed for them. You get a working guest list: who was invited, who answered, what they will eat and who needs the transfer.',
     cta: 'TALK TO US ABOUT A WEDDING',
-    coverAlt: 'Cover of a demo wedding invitation website',
+    coverAlt: 'Cover of a winter wedding invitation website with snowy mountains',
   },
   facts: [
     { value: 'XLSX · CSV', label: 'GUEST LIST IN AND OUT' },
