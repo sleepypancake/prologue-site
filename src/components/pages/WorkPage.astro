@@ -17,6 +17,7 @@ const { lang } = Astro.props;
 const { common } = content[lang];
 const text = content[lang].work;
 const winter = project('tsaghkadzor-winter');
+const dusk = project('garden-collection');
 const sevan = project('lake-sevan');
 const concepts = [
   { id: 'normandy-garden', card: text.normandy.garden },
@@ -46,6 +47,21 @@ const concepts = [
       <h2>{text.winter.title}</h2>
       <p>{text.winter.text}</p>
       <a class="under" href={href(lang, 'tsaghkadzor-winter')}>{common.readStory}</a>
+    </div>
+  </section>
+
+  <section class="band glass">
+    <p class="rule kicker"><span>{text.garden.issue}</span><span>{common.concept}</span></p>
+    <div class="spread" data-reveal>
+      <div class="desk"><Wide wide={dusk.wide![lang]} label={text.garden.wideAlt} toggle={common.videoToggle} /></div>
+      <div class="hand">
+        <Clip name={dusk.video[lang]} poster={dusk.cover[lang]} label={text.garden.alt} toggle={common.videoToggle} />
+      </div>
+    </div>
+    <div class="about" data-reveal>
+      <h2>{text.garden.title}</h2>
+      <p>{text.garden.text}</p>
+      <a class="under" href={href(lang, 'garden-collection')}>{common.readStory}</a>
     </div>
   </section>
 
@@ -130,8 +146,19 @@ const concepts = [
     --clip-radius: 40px;
   }
 
-  .winter .about {
+  .winter .about,
+  .glass .about {
     max-width: 640px;
+  }
+
+  .glass {
+    background: #301921;
+    color: #f3e7e5;
+  }
+
+  .glass .rule {
+    border-color: #d8a7b8;
+    color: #d8a7b8;
   }
 
   @media (min-width: 960px) {
@@ -149,6 +176,15 @@ const concepts = [
       position: absolute;
       right: 0;
       bottom: -72px;
+    }
+
+    .glass .desk {
+      margin-left: auto;
+    }
+
+    .glass .hand {
+      right: auto;
+      left: 0;
     }
   }
 

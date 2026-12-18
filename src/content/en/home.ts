@@ -18,6 +18,7 @@ export const home = {
     listTitle: 'ON THE COVER',
     slides: [
       { label: 'TSAGHKADZOR · WINTER', caption: 'Snow and a ski pass for two', alt: 'Winter mountain wedding invitation concept for Tsaghkadzor' },
+      { label: 'GARDEN · DUSK', caption: 'A garden behind misted glass', alt: 'Garden Dusk wedding invitation concept' },
       { label: 'NORMANDY · GARDEN', caption: 'A garden drawn by line', alt: 'Concept wedding invitation with a floral arch' },
       { label: 'NORMANDY · GALLERY', caption: 'Portraits by lantern light', alt: 'Concept wedding invitation in vintage style' },
       { label: 'LAKE SEVAN', caption: 'Lemons and hydrangeas', alt: 'Demo wedding invitation: Italian summer at Lake Sevan' },
@@ -31,6 +32,14 @@ export const home = {
     link: 'OPEN THE WINTER ISSUE →',
     alt: 'Screen recording of the winter wedding invitation on a phone',
     wideAlt: 'The winter wedding invitation on a computer screen',
+  },
+  garden: {
+    issue: 'ISSUE №04 · GARDEN COLLECTION',
+    title: 'The Garden Collection',
+    text: 'A garden behind misted glass: guests wipe it clean with a finger and the invitation opens. Three moods (Dusk, Mist and Night) with one set of sections, a photo gallery for guests and a dashboard for the couple.',
+    link: 'OPEN THE GARDEN ISSUE →',
+    alt: 'Screen recording of the Garden Dusk wedding invitation on a phone',
+    wideAlt: 'The Garden Dusk wedding invitation on a computer screen',
   },
   sevan: {
     issue: 'ISSUE №01',
@@ -47,7 +56,7 @@ export const home = {
     gardenAlt: 'Screen recording of the garden wedding invitation concept',
     galleryAlt: 'Screen recording of the gallery wedding invitation concept',
   },
-  yours: { issue: '✦ ISSUE №04', title: 'This one is yours', cta: 'START YOUR ISSUE' },
+  yours: { issue: '✦ ISSUE №05', title: 'This one is yours', cta: 'START YOUR ISSUE' },
   process: {
     kicker: 'HOW A CUSTOM WEDDING WEBSITE IS MADE',
     title: 'About two weeks, six chapters',

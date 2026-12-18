@@ -17,6 +17,7 @@ const { lang } = Astro.props;
 const { common } = content[lang];
 const text = content[lang].home;
 const winter = project('tsaghkadzor-winter');
+const dusk = project('garden-collection');
 const garden = project('normandy-garden');
 const gallery = project('normandy-gallery');
 const sevan = project('lake-sevan');
@@ -47,6 +48,24 @@ const sevan = project('lake-sevan');
           <p>{text.winter.text}</p>
           <div class="dots" aria-hidden="true">{winter.palette.map((color) => <span style={`background:${color}`} />)}</div>
           <a class="more" href={href(lang, 'tsaghkadzor-winter')}>{text.winter.link}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass">
+      <p class="rule kicker" data-reveal><span>{text.garden.issue}</span><span>{common.concept}</span></p>
+      <div class="spread" data-reveal>
+        <div class="desk"><Wide wide={dusk.wide![lang]} label={text.garden.wideAlt} toggle={common.videoToggle} /></div>
+        <div class="hand">
+          <Clip name={dusk.video[lang]} poster={dusk.cover[lang]} label={text.garden.alt} toggle={common.videoToggle} />
+        </div>
+      </div>
+      <div class="story" data-reveal>
+        <h2>{text.garden.title}</h2>
+        <div>
+          <p>{text.garden.text}</p>
+          <div class="dots" aria-hidden="true">{dusk.palette.map((color) => <span style={`background:${color}`} />)}</div>
+          <a class="more" href={href(lang, 'garden-collection')}>{text.garden.link}</a>
         </div>
       </div>
     </section>
@@ -226,6 +245,21 @@ const sevan = project('lake-sevan');
 
   .winter .dots span {
     border: 1px solid #b6d6ea;
+  }
+
+  /* ---------- Garden: сумерки ---------- */
+  .glass {
+    background: #301921;
+    color: #f3e7e5;
+  }
+
+  .glass .rule {
+    border-color: #d8a7b8;
+    color: #d8a7b8;
+  }
+
+  .glass .dots span {
+    border: 1px solid #d8a7b8;
   }
 
   .story p {
@@ -472,6 +506,16 @@ const sevan = project('lake-sevan');
       right: 0;
       bottom: -72px;
       --clip-width: 250px;
+    }
+
+    /* Второй тёмный выпуск подряд зеркальный: компьютер справа, телефон слева. */
+    .glass .desk {
+      margin-left: auto;
+    }
+
+    .glass .hand {
+      right: auto;
+      left: 0;
     }
 
     .story {

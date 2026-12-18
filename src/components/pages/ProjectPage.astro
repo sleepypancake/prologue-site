@@ -19,8 +19,11 @@ const { lang, page } = Astro.props;
 const { common, work } = content[lang];
 const text: ProjectText = content[lang][page];
 const project = projectOf(page);
+const dark = project.dark ?? { bg: '#1c2e47', text: '#eaf2f8', accent: '#b6d6ea' };
+const darkStyle = `--dark-bg:${dark.bg};--dark-text:${dark.text};--dark-accent:${dark.accent}`;
 const titles = {
   'tsaghkadzor-winter': work.winter.title,
+  'garden-collection': work.garden.title,
   'lake-sevan': work.sevan.title,
   'normandy-garden': work.normandy.garden.title,
   'normandy-gallery': work.normandy.gallery.title,
@@ -52,12 +55,38 @@ const titles = {
 
   {
     project.wide && text.desktop && (
-      <section class="band desktop">
+      <section class="band desktop" style={darkStyle}>
         <div data-reveal>
           <p class="kicker">{text.desktop.kicker}</p>
           <h2>{text.desktop.title}</h2>
           <Wide wide={project.wide[lang]} label={text.desktop.alt} toggle={common.videoToggle} />
         </div>
+      </section>
+    )
+  }
+
+  {
+    text.moods && project.moods && (
+      <section class="band moods">
+        <div data-reveal>
+          <p class="kicker bordo-text">{text.moods.kicker}</p>
+          <h2 class="bordo-text">{text.moods.title}</h2>
+          <p class="lede">{text.moods.text}</p>
+        </div>
+        <ul class="cards">
+          {
+            text.moods.items.map((mood, index) => (
+              <li class:list={['card', { here: index === 0 }]} style={darkStyle} data-reveal>
+                <span class="chips" aria-hidden="true">
+                  {project.moods![index]!.map((color) => <span style={`background:${color}`} />)}
+                </span>
+                <h3>{mood.name}</h3>
+                <p>{mood.line}</p>
+                <span class="tag">{index === 0 ? text.moods!.here : text.moods!.soon}</span>
+              </li>
+            ))
+          }
+        </ul>
       </section>
     )
   }
@@ -96,6 +125,38 @@ const titles = {
       }
     </div>
   </section>
+
+  {
+    text.photos && project.photos && (
+      <section class="band split story photos" style={`background:${project.tint}`}>
+        <figure data-reveal>
+          <div class="video"><Clip name={project.photos.video} poster={project.photos.poster} label={text.photos.alt} toggle={common.videoToggle} /></div>
+          <figcaption>{text.photos.caption}</figcaption>
+        </figure>
+        <div class="words" data-reveal>
+          <p class="kicker bordo-text">{text.photos.kicker}</p>
+          <h2 class="bordo-text">{text.photos.title}</h2>
+          {text.photos.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          <ul class="ticks">{text.photos.points.map((point) => <li>{point}</li>)}</ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    text.studio && (
+      <section class="band split studio" style={darkStyle}>
+        <div class="words" data-reveal>
+          <p class="kicker">{text.studio.kicker}</p>
+          <h2>{text.studio.title}</h2>
+          {text.studio.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <ul class="points" data-reveal>
+          {text.studio.points.map((point) => <li><strong>{point.title}</strong><span>{point.text}</span></li>)}
+        </ul>
+      </section>
+    )
+  }
 
   <section class="band notes">
     <div data-reveal>
@@ -209,6 +270,8 @@ const titles = {
 
   .name {
     flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-family: var(--serif);
     font-size: 24px;
   }
@@ -222,13 +285,119 @@ const titles = {
     background: #e6e2d6;
   }
 
-  .desktop {
-    background: #1c2e47;
-    color: #eaf2f8;
+  .desktop,
+  .studio {
+    background: var(--dark-bg);
+    color: var(--dark-text);
   }
 
-  .desktop .kicker {
-    color: #b6d6ea;
+  .desktop .kicker,
+  .studio .kicker {
+    color: var(--dark-accent);
+  }
+
+  .lede {
+    max-width: 640px;
+    margin: 0 0 32px;
+  }
+
+  .cards {
+    display: grid;
+    gap: 16px;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px 22px 22px;
+    border: 1px solid var(--dark-bg);
+    border-radius: 22px;
+    background: var(--dark-bg);
+    color: var(--dark-text);
+  }
+
+  .card.here {
+    border-color: var(--dark-accent);
+    box-shadow: 0 0 0 3px var(--dark-bg);
+  }
+
+  .card h3 {
+    margin: 4px 0 0;
+    font-size: 40px;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.05;
+  }
+
+  .card p {
+    margin: 0;
+  }
+
+  .chips {
+    display: flex;
+    gap: 8px;
+  }
+
+  .chips span {
+    width: 26px;
+    height: 26px;
+    border: 1px solid rgb(255 255 255 / 0.55);
+    border-radius: 50%;
+  }
+
+  .tag {
+    margin-top: 8px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    color: var(--dark-accent);
+  }
+
+  .ticks {
+    margin-top: 24px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .ticks li {
+    border-bottom: 1px solid var(--ink);
+    padding: 10px 0 10px 26px;
+    font-size: 14px;
+    position: relative;
+  }
+
+  .ticks li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--bordo);
+  }
+
+  .studio p:not(.kicker) {
+    max-width: 560px;
+  }
+
+  .points {
+    border-top: 1px solid var(--dark-accent);
+  }
+
+  .points li {
+    border-bottom: 1px solid var(--dark-accent);
+    padding: 16px 0;
+  }
+
+  .points strong {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--serif);
+    font-size: 26px;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .points span {
+    font-size: 14px;
   }
 
   .grid {
@@ -335,6 +504,28 @@ const titles = {
       margin-top: 16px;
     }
 
+    .cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .photos {
+      flex-direction: row-reverse;
+    }
+
+    .studio {
+      align-items: flex-start;
+    }
+
+    .studio .words {
+      flex: 1 1 380px;
+    }
+
+    .points {
+      flex: 1 1 460px;
+      min-width: 0;
+    }
+
     .next ul {
       display: flex;
       gap: 40px;
@@ -359,8 +550,8 @@ const titles = {
     min-width: 0;
   }
 
-  /* Три соседних выпуска в ряд: пока тесно, подпись стоит под телефоном. */
-  @media (min-width: 960px) and (max-width: 1199px) {
+  /* Четыре соседних выпуска в ряд: подпись стоит под телефоном. */
+  @media (min-width: 960px) {
     .next a {
       flex-direction: column;
       align-items: flex-start;

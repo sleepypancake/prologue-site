@@ -14,5 +14,5 @@ export const common = {
   concept: 'ԿՈՆՑԵՊՏ',
   readStory: 'ԿԱՐԴԱԼ ՊԱՏՄՈՒԹՅՈՒՆԸ →',
   issue: 'ԹԻՎ',
-  names: { sevan: 'Սևան', garden: 'Այգի', gallery: 'Սրահ', mountain: 'Ծաղկաձոր' },
+  names: { sevan: 'Սևան', garden: 'Այգի', gallery: 'Սրահ', mountain: 'Ծաղկաձոր', dusk: 'Garden հավաքածու' },
 } satisfies CommonText;

@@ -2,6 +2,7 @@ import type { SiteText } from '../types';
 import { armenianWedding } from './armenian-wedding';
 import { common } from './common';
 import { forPlanners } from './for-planners';
+import { gardenCollection } from './garden-collection';
 import { home } from './home';
 import { lakeSevan } from './lake-sevan';
 import { normandyGallery } from './normandy-gallery';
@@ -18,6 +19,7 @@ export const en = {
   'for-planners': forPlanners,
   work,
   'tsaghkadzor-winter': tsaghkadzorWinter,
+  'garden-collection': gardenCollection,
   'lake-sevan': lakeSevan,
   'normandy-garden': normandyGarden,
   'normandy-gallery': normandyGallery,

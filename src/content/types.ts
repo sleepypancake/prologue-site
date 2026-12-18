@@ -18,7 +18,7 @@ export interface CommonText {
   concept: string;
   readStory: string;
   issue: string;
-  names: { sevan: string; garden: string; gallery: string; mountain: string };
+  names: { sevan: string; garden: string; gallery: string; mountain: string; dusk: string };
 }
 
 export interface Issue {
@@ -57,6 +57,7 @@ export interface HomeText {
   };
   manifesto: { first: string; second: string; third: string };
   winter: Issue & { alt: string; wideAlt: string };
+  garden: Issue & { alt: string; wideAlt: string };
   sevan: Issue & { alt: string };
   normandy: Issue & { gardenAlt: string; galleryAlt: string };
   yours: { issue: string; title: string; cta: string };
@@ -90,6 +91,11 @@ export interface ServiceText {
   contact: ContactText;
 }
 
+export interface Mood {
+  name: string;
+  line: string;
+}
+
 export interface ProjectText {
   meta: Meta;
   crumb: string;
@@ -106,6 +112,12 @@ export interface ProjectText {
   notes: { title: string; paragraphs: string[] };
   /** Только у проектов с широкой записью. */
   desktop?: { kicker: string; title: string; alt: string };
+  /** Только у коллекции: настроения одного набора, первое — на этой странице. */
+  moods?: { kicker: string; title: string; text: string; here: string; soon: string; items: Mood[] };
+  /** Только у проектов с фотогалереей. */
+  photos?: { kicker: string; title: string; paragraphs: string[]; points: string[]; caption: string; alt: string };
+  /** Только у проектов, где рассказано про панель пары. */
+  studio?: { kicker: string; title: string; paragraphs: string[]; points: { title: string; text: string }[] };
   next: string;
   contact: ContactText;
 }
@@ -123,6 +135,7 @@ export interface WorkText {
   deck: string;
   lead: string;
   winter: WorkCard & { issue: string; wideAlt: string };
+  garden: WorkCard & { issue: string; wideAlt: string };
   sevan: WorkCard & { issue: string };
   normandy: { issue: string; title: string; garden: WorkCard; gallery: WorkCard };
   guide: { title: string; paragraphs: string[] };
@@ -138,6 +151,7 @@ export interface SiteText {
   'for-planners': ServiceText;
   work: WorkText;
   'tsaghkadzor-winter': ProjectText;
+  'garden-collection': ProjectText;
   'lake-sevan': ProjectText;
   'normandy-garden': ProjectText;
   'normandy-gallery': ProjectText;
