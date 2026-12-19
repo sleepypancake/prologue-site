@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import studio from '../../assets/studio-replies.png';
 import { content } from '../../content';
 import { href, type Lang } from '../../i18n';
-import { projectIds, projects } from '../../projects';
+import { project, projectIds } from '../../projects';
 import { storeUrl } from '../../site';
 import Contact from '../Contact.astro';
 import Header from '../Header.astro';
@@ -29,7 +29,7 @@ const text = content[lang][page];
       <p class="lead">{text.hero.lead}</p>
       <a class="pill" href="#contact">{text.hero.cta}</a>
     </div>
-    <div class="cover"><Phone screen="sevan-1" alt={text.hero.coverAlt} width={260} eager /></div>
+    <div class="cover"><Phone image={project('tsaghkadzor-winter').cover[lang]} alt={text.hero.coverAlt} width={260} eager /></div>
   </div>
   <ul class="facts">
     {text.facts.map((fact) => <li><span class="value">{fact.value}</span><span class="label">{fact.label}</span></li>)}
@@ -136,8 +136,8 @@ const text = content[lang][page];
         projectIds.map((id) => (
           <li>
             <a href={href(lang, id)}>
-              <Phone image={projects[id].cover} alt="" width={220} />
-              <span>{common.names[projects[id].key]}</span>
+              <Phone image={project(id).cover[lang]} alt="" width={220} />
+              <span>{common.names[project(id).key]}</span>
             </a>
           </li>
         ))
@@ -329,13 +329,13 @@ const text = content[lang][page];
   }
 
   .works ul {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 220px));
     justify-content: center;
-    gap: 10px;
+    gap: 24px 10px;
   }
 
   .works li {
-    flex: 0 1 220px;
     min-width: 0;
   }
 
@@ -459,6 +459,7 @@ const text = content[lang][page];
     }
 
     .works ul {
+      grid-template-columns: repeat(4, minmax(0, 220px));
       gap: 40px;
     }
 

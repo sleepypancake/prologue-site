@@ -10,6 +10,8 @@ export const slugs = {
   'armenian-wedding': 'armenian-wedding',
   'for-planners': 'for-planners',
   work: 'work',
+  'tsaghkadzor-winter': 'work/tsaghkadzor-winter',
+  'garden-collection': 'work/garden-collection',
   'lake-sevan': 'work/lake-sevan',
   'normandy-garden': 'work/normandy-garden',
   'normandy-gallery': 'work/normandy-gallery',

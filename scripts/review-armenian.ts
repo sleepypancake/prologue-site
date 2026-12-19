@@ -12,6 +12,8 @@ const files: Record<string, string> = {
   'armenian-wedding': 'Армянская свадьба',
   'for-planners': 'Организаторам',
   work: 'Работы',
+  'tsaghkadzor-winter': 'Проект «Цахкадзор, зима»',
+  'garden-collection': 'Проект «Коллекция Garden»',
   'lake-sevan': 'Проект «Севан»',
   'normandy-garden': 'Проект «Сад»',
   'normandy-gallery': 'Проект «Галерея»',

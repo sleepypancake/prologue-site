@@ -12,7 +12,7 @@ export const armenianWedding = {
     deck: 'One link in Armenian, Russian and English',
     lead: 'For a wedding in Armenia with guests flying in, and for Armenian families far from home. Every guest opens the same invitation and reads it in the language they think in.',
     cta: 'TELL US ABOUT YOUR WEDDING',
-    coverAlt: 'Cover of a demo wedding invitation for a wedding at Lake Sevan',
+    coverAlt: 'Cover of a winter wedding invitation website with snowy mountains',
   },
   facts: [
     { value: 'Հ · Р · E', label: 'ARMENIAN, RUSSIAN, ENGLISH' },
