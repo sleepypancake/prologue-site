@@ -34,25 +34,7 @@ const sevan = project('lake-sevan');
       </h2>
     </section>
 
-    <section id="issues" class="winter">
-      <p class="rule kicker" data-reveal><span>{text.winter.issue}</span><span>{common.concept}</span></p>
-      <div class="spread" data-reveal>
-        <div class="desk"><Wide wide={winter.wide![lang]} label={text.winter.wideAlt} toggle={common.videoToggle} /></div>
-        <div class="hand">
-          <Clip name={winter.video[lang]} poster={winter.cover[lang]} label={text.winter.alt} toggle={common.videoToggle} />
-        </div>
-      </div>
-      <div class="story" data-reveal>
-        <h2>{text.winter.title}</h2>
-        <div>
-          <p>{text.winter.text}</p>
-          <div class="dots" aria-hidden="true">{winter.palette.map((color) => <span style={`background:${color}`} />)}</div>
-          <a class="more" href={href(lang, 'tsaghkadzor-winter')}>{text.winter.link}</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="glass">
+    <section id="issues" class="glass">
       <p class="rule kicker" data-reveal><span>{text.garden.issue}</span><span>{common.concept}</span></p>
       <div class="spread" data-reveal>
         <div class="desk"><Wide wide={dusk.wide![lang]} label={text.garden.wideAlt} toggle={common.videoToggle} /></div>
@@ -66,6 +48,24 @@ const sevan = project('lake-sevan');
           <p>{text.garden.text}</p>
           <div class="dots" aria-hidden="true">{dusk.palette.map((color) => <span style={`background:${color}`} />)}</div>
           <a class="more" href={href(lang, 'garden-collection')}>{text.garden.link}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="winter">
+      <p class="rule kicker" data-reveal><span>{text.winter.issue}</span><span>{common.concept}</span></p>
+      <div class="spread" data-reveal>
+        <div class="desk"><Wide wide={winter.wide![lang]} label={text.winter.wideAlt} toggle={common.videoToggle} /></div>
+        <div class="hand">
+          <Clip name={winter.video[lang]} poster={winter.cover[lang]} label={text.winter.alt} toggle={common.videoToggle} />
+        </div>
+      </div>
+      <div class="story" data-reveal>
+        <h2>{text.winter.title}</h2>
+        <div>
+          <p>{text.winter.text}</p>
+          <div class="dots" aria-hidden="true">{winter.palette.map((color) => <span style={`background:${color}`} />)}</div>
+          <a class="more" href={href(lang, 'tsaghkadzor-winter')}>{text.winter.link}</a>
         </div>
       </div>
     </section>

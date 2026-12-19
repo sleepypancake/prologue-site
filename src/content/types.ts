@@ -18,7 +18,7 @@ export interface CommonText {
   concept: string;
   readStory: string;
   issue: string;
-  names: { sevan: string; garden: string; gallery: string; mountain: string; dusk: string };
+  names: { sevan: string; garden: string; gallery: string; mountain: string; dusk: string; mist: string; night: string };
 }
 
 export interface Issue {
@@ -112,8 +112,8 @@ export interface ProjectText {
   notes: { title: string; paragraphs: string[] };
   /** Только у проектов с широкой записью. */
   desktop?: { kicker: string; title: string; alt: string };
-  /** Только у коллекции: настроения одного набора, первое — на этой странице. */
-  moods?: { kicker: string; title: string; text: string; here: string; soon: string; items: Mood[] };
+  /** Только у коллекции Garden: три настроения (Dusk, Mist, Night), текст общий для их страниц. */
+  moods?: { kicker: string; title: string; text: string; here: string; open: string; items: Mood[] };
   /** Только у проектов с фотогалереей. */
   photos?: { kicker: string; title: string; paragraphs: string[]; points: string[]; caption: string; alt: string };
   /** Только у проектов, где рассказано про панель пары. */
@@ -152,6 +152,8 @@ export interface SiteText {
   work: WorkText;
   'tsaghkadzor-winter': ProjectText;
   'garden-collection': ProjectText;
+  'garden-mist': ProjectText;
+  'garden-night': ProjectText;
   'lake-sevan': ProjectText;
   'normandy-garden': ProjectText;
   'normandy-gallery': ProjectText;

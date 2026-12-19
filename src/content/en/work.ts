@@ -20,7 +20,7 @@ export const work = {
   garden: {
     issue: 'ISSUE №04 · THE GARDEN COLLECTION',
     title: 'A garden behind misted glass',
-    text: 'A wedding invitation that opens on fogged glass: guests wipe a garden clear with a finger, then find the map, the day, the dress code and the reply. Three moods, Dusk first, with a photo gallery for guests and a dashboard for the couple.',
+    text: 'A wedding invitation that opens on fogged glass: guests wipe a garden clear with a finger, then find the map, the day, the dress code and the reply. Three moods (Dusk, Mist and Night), with a photo gallery for guests and a dashboard for the couple.',
     alt: 'Garden Dusk wedding invitation concept on a phone',
     wideAlt: 'Garden Dusk wedding invitation concept on a computer',
   },

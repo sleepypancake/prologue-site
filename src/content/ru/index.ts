@@ -3,6 +3,8 @@ import { armenianWedding } from './armenian-wedding';
 import { common } from './common';
 import { forPlanners } from './for-planners';
 import { gardenCollection } from './garden-collection';
+import { gardenMist } from './garden-mist';
+import { gardenNight } from './garden-night';
 import { home } from './home';
 import { lakeSevan } from './lake-sevan';
 import { normandyGallery } from './normandy-gallery';
@@ -20,6 +22,8 @@ export const ru = {
   work,
   'tsaghkadzor-winter': tsaghkadzorWinter,
   'garden-collection': gardenCollection,
+  'garden-mist': gardenMist,
+  'garden-night': gardenNight,
   'lake-sevan': lakeSevan,
   'normandy-garden': normandyGarden,
   'normandy-gallery': normandyGallery,
