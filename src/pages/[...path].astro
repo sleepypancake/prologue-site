@@ -7,8 +7,9 @@ import Base from '../layouts/Base.astro';
 import { isProject } from '../projects';
 
 /** Страницы прежнего дизайна. Перенесённые в новый лежат своими файлами: `prices.astro`, `[lang]/prices.astro`. */
-const moved: PageId[] = ['home', 'prices'];
 export function getStaticPaths() {
+  // Astro выносит эту функцию отдельно, поэтому список должен быть внутри
+  const moved: PageId[] = ['home', 'prices'];
   return builtLangs.flatMap((lang) =>
     pageIds.filter((page) => !moved.includes(page)).map((page) => ({ params: { path: routePath(lang, page) }, props: { lang, page } })),
   );
