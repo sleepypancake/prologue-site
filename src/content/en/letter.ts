@@ -18,6 +18,7 @@ export const letter = {
   busy: 'sending…',
   instagram: 'or write us on Instagram',
   keep: 'We use this only to answer you, and keep it for 12 months.',
+  agree: ['By sending, you give', 'consent to the use of your data', 'privacy policy'],
   failed: 'The letter did not go through. Nothing you wrote is lost: try once more, or write us on Instagram.',
   must: 'only the email\nis a must',
   quick: 'two minutes,\nno account needed',

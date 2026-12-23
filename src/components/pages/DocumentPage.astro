@@ -1,0 +1,78 @@
+---
+/** Данные, согласие, условия: один лист с тремя вкладками, внизу письмо-форма. */
+import { documentThreads, type DocumentId } from '../../archive/document-threads';
+import { content } from '../../content';
+import { href, type Lang } from '../../i18n';
+import { documentsUpdated } from '../../site';
+import At from '../archive/At.astro';
+import Clip from '../archive/Clip.astro';
+import Contact from '../archive/Contact.astro';
+import Head from '../archive/Head.astro';
+import Stage from '../archive/Stage.astro';
+import Text from '../archive/Text.astro';
+import Thread from '../archive/Thread.astro';
+
+interface Props { lang: Lang; page: DocumentId }
+const { lang, page } = Astro.props;
+const { documents: shared, [page]: text } = content[lang];
+const { h, mh, desktop, phone } = documentThreads(page, lang);
+const tabs = ['privacy', 'consent', 'terms'] as const;
+const muted = 'color:var(--muted)';
+const red = 'color:var(--red)';
+const blue = 'color:var(--blue-ink)';
+const date = new Date(`${documentsUpdated}T00:00:00Z`).toLocaleDateString({ en: 'en-GB', ru: 'ru-RU', hy: 'hy-AM' }[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<main>
+  <Stage d={h} m={mh} auto={0.01}>
+    <Thread d={desktop.top} m={phone.top} />
+    <Head lang={lang} page={page} />
+    <At d={[150, 150, 1000]} m={[18, 142, 354]}>
+      <nav class="tabs typed" aria-label={shared.plain}>
+        {tabs.map((id) => <a class="paper-texture" href={href(lang, id)} aria-current={id === page ? 'page' : undefined}>{content[lang][id].crumb}</a>)}
+      </nav>
+      <article class="document paper-texture">
+        <div class="lead">
+          <Text look="book" as="h1" size={42} msize={31} text={text.title} style="line-height:1.12;margin-bottom:1.4rem" />
+          <Text look="book" size={21} msize={18.5} text={text.lead} style={`${muted};margin-bottom:1.2rem`} />
+        </div>
+        <div class="date"><Text look="typed" size={14} msize={13} text={`${shared.updated}: ${date}`} style={muted} /><Text look="typed" size={14} msize={13} text={shared.plain} style={blue} /></div>
+        {text.sections.map(([title, paragraphs, note], i) => (
+          <section>
+            <Text look="typed" size={14} msize={13} text={String(i + 1)} style={`${red};padding-top:.6rem`} />
+            <div>
+              <Text look="book" as="h2" size={27} msize={24} text={title} style="line-height:1.2;margin-bottom:.8rem" />
+              {paragraphs.map((paragraph) => <Text look="book" size={20.5} msize={18.5} text={paragraph} style="line-height:1.42;margin-bottom:1rem" />)}
+            </div>
+            {note && <div class="note-beside"><Text look="hand" size={22} msize={20} turn={-3} text={note} style={`${blue};transform-origin:0 50%`} /></div>}
+          </section>
+        ))}
+      </article>
+    </At>
+    <At d={[1070, 176]} m={[345, 164]}><Clip turn={8} /></At>
+  </Stage>
+</main>
+
+<Contact lang={lang} d={desktop.contact} m={phone.contact} title={text.end} paragraphs={[]} words={90} />
+
+<style>
+  .tabs { display: flex; padding-left: 2.6rem; font-size: 1.5rem; }
+  .tabs a { position: relative; box-sizing: border-box; width: 19rem; height: 5.4rem; margin-right: -0.6rem; padding: 1.8rem 1rem 0; border-radius: 1.2rem 1.2rem 0 0; background-color: #dccfb9; box-shadow: 0 -0.4rem 0.8rem -0.3rem rgba(60, 40, 20, 0.22); color: var(--muted); text-align: center; }
+  .tabs a[aria-current] { z-index: 3; background-color: #fbf7ee; color: var(--red); }
+  .document { position: relative; z-index: 2; box-sizing: border-box; padding: 5.4rem 6.4rem 3rem; border-radius: 1rem; background-color: #fbf7ee; box-shadow: 0 1px 2px rgba(60, 40, 20, 0.25), 0 1.6rem 3.6rem rgba(60, 40, 20, 0.16); }
+  .lead { width: 66rem; }
+  .date { display: flex; justify-content: space-between; padding: 0.6rem 0 2.6rem; }
+  section { display: grid; grid-template-columns: 4.4rem 56rem 1fr; border-top: 1px solid rgba(38, 32, 27, 0.2); padding: 2.4rem 0 1.6rem; }
+  .note-beside { padding: 3rem 0 0 2.6rem; }
+  :lang(hy) .tabs { font-size: 1.3rem; }
+  @media (max-width: 899px) {
+    .tabs { padding: 0 0.8rem; font-size: 1.3rem; }
+    .tabs a { flex: 1 1 0; width: auto; height: 5rem; margin-right: -0.3rem; padding: 1.7rem 0.2rem 0; }
+    :lang(hy) .tabs { font-size: 1.05rem; }
+    .document { padding: 3.2rem 2.2rem 1.6rem; }
+    .lead { width: auto; }
+    .date { display: block; padding-bottom: 1.8rem; }
+    section { grid-template-columns: 2.6rem 1fr; padding: 1.8rem 0 1.2rem; }
+    .note-beside { grid-column: 2; padding: 0.4rem 0 0.6rem; }
+  }
+</style>

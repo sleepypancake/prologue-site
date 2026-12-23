@@ -10,7 +10,7 @@ export const common = {
   footer: { service: 'Հարսանեկան կայք', armenian: 'Հայկական հարսանիք', planners: 'Կազմակերպիչներին', studio: 'Prologue Studio', stories: 'Բոլոր պատմությունները', prices: 'Գներ' },
   menu: { stories: 'Պատմություններ', ready: 'Ready to wear', prices: 'Գներ', write: 'Գրել' },
   store: 'ՁԵՎԱՆՄՈՒՇՆԵՐ → PROLOGUEINVITES.STORE',
-  notFound: { title: 'Էջը չի գտնվել', text: 'Այդպիսի էջ մեր թվերում չկա. հնարավոր է՝ հասցեն փոխվել է։', home: 'ԳԼԽԱՎՈՐ ԷՋ' },
+  notFound: { title: 'Էջը չի գտնվել', text: 'Հնարավոր է՝ հասցեն փոխվել է։ Մնացածն իր տեղում է։', home: 'գլխավոր էջ', note: 'կորցրինք թելը', folder: 'դատարկ է' },
   videoToggle: 'Կանգնեցնել կամ միացնել տեսագրությունը',
   demo: 'ԴԵՄՈ',
   concept: 'ԿՈՆՑԵՊՏ',

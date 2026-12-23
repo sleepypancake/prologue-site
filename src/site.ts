@@ -25,5 +25,8 @@ export const priceFrom = 250;
 /** Три пакета в том же порядке, что на странице цен. */
 export const prices = [100, 250, 1000] as const;
 
+/** Когда менялись страницы о данных, согласии и условиях. */
+export const documentsUpdated = '2026-12-23';
+
 /** Дата записи роликов в `public/video/`. */
 export const videosRecorded = '2026-12-15';

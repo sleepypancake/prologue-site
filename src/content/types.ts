@@ -17,7 +17,7 @@ export interface CommonText {
   menu: { stories: string; ready: string; prices: string; write: string };
   store: string;
   videoToggle: string;
-  notFound: { title: string; text: string; home: string };
+  notFound: { title: string; text: string; home: string; note: string; folder: string };
   demo: string;
   concept: string;
   readStory: string;
@@ -321,12 +321,33 @@ export interface LetterText {
   busy: string;
   instagram: string;
   keep: string;
+  /** «Отправляя, вы даёте», ссылка на согласие, ссылка на страницу о данных. */
+  agree: [by: string, consent: string, privacy: string];
   failed: string;
   must: string;
   quick: string;
   /** Карточка агентства: своя форма на странице организаторов. */
   partner: { kind: string; studio: string; city: string; are: string; kinds: [string, string, string, string, string]; season: string; seasons: Three<string>; mail: string; note: string; send: string; thanks: string; next: string };
   sent: { stamp: string; to: string; from: string; date: string; you: string; later: string; thanks: string; reply: string; fix: string; steps: Three<string>; order: Three<string>; stories: string };
+}
+
+export interface DocumentText {
+  meta: Meta;
+  crumb: string;
+  title: string;
+  lead: string;
+  /** Вопрос под листом, рядом ссылка на форму. */
+  end: string;
+  /** Пустая заметка: место остаётся чистым. */
+  sections: [title: string, paragraphs: string[], note: string][];
+}
+
+/** Данные, согласие, условия. В `index.ts` каждый документ становится своей страницей. */
+export interface DocumentsText {
+  shared: { updated: string; plain: string };
+  privacy: DocumentText;
+  consent: DocumentText;
+  terms: DocumentText;
 }
 
 export interface SiteText {
@@ -340,6 +361,10 @@ export interface SiteText {
   'armenian-wedding': ArmenianText;
   'for-planners': PlannersText;
   'prologue-studio': StudioText;
+  documents: DocumentsText['shared'];
+  privacy: DocumentText;
+  consent: DocumentText;
+  terms: DocumentText;
   stories: StoriesShared;
   work: WorkText;
   'tsaghkadzor-winter': StoryText;
