@@ -1,18 +1,25 @@
 ---
-/** Отпечаток: выгоревший, по наведению или нажатию показывает настоящие цвета. */
+/**
+ * Отпечаток. На главной выгоревший, по наведению или нажатию показывает настоящие цвета;
+ * на остальных страницах сразу цветной.
+ */
 import { getImage } from 'astro:assets';
 import { print } from '../../archive/images';
 import { vars } from '../../archive/geometry';
+import Photo from './Photo.astro';
 interface Props { name: string; alt: string; d: readonly [number, number]; m?: readonly [number, number]; border?: number }
 const { name, alt, d, m = d, border = 7 } = Astro.props;
 const { faded, now } = print(name);
+const aged = /^\/(ru\/|hy\/)?$/.test(Astro.url.pathname);
 const full = await getImage({ src: now, format: 'webp', quality: 82 });
 const inset = `${((border / d[1]) * 100).toFixed(2)}% ${((border / d[0]) * 100).toFixed(2)}%`;
 ---
-<div class="print size" tabindex="0" style={vars({ w: [d[0], m[0]], h: [d[1], m[1]] })}>
-  <img src={faded.src} width={faded.width} height={faded.height} alt={alt} loading="lazy" decoding="async" />
-  <span class="now" style={`inset:${inset}`}><img data-now={full.src} alt="" /></span>
-</div>
+{aged ? (
+  <div class="print size" tabindex="0" style={vars({ w: [d[0], m[0]], h: [d[1], m[1]] })}>
+    <img src={faded.src} width={faded.width} height={faded.height} alt={alt} loading="lazy" decoding="async" />
+    <span class="now" style={`inset:${inset}`}><img data-now={full.src} alt="" /></span>
+  </div>
+) : <Photo image={now} alt={alt} d={d} m={m} border={border} />}
 <style>
   .print{position:relative;border-radius:.8rem;box-shadow:0 .8rem 1.8rem rgba(50,28,16,.24)}
   .print:focus{outline:none}

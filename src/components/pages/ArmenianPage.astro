@@ -21,7 +21,7 @@ import Hello from '../archive/Hello.astro';
 import Item from '../archive/Item.astro';
 import Kraft from '../archive/Kraft.astro';
 import Leaf from '../archive/Leaf.astro';
-import Pale from '../archive/Pale.astro';
+import Photo from '../archive/Photo.astro';
 import Pin from '../archive/Pin.astro';
 import Pop from '../archive/Pop.astro';
 import Postage from '../archive/Postage.astro';
@@ -116,7 +116,7 @@ const hung = [
       return (
         <Pop d={d} m={m}>
           <Sway d={d} m={m} turn={turn} swing={4}>
-            <At d={[-95, -3]} m={[-78, -3]}><Pale image={image} alt={title} d={[190, 400]} m={[156, 330]} /></At>
+            <At d={[-95, -3]} m={[-78, -3]}><Photo image={image} alt={title} d={[190, 400]} m={[156, 330]} /></At>
             <At d={[-8, -50]} m={[-8, -50]}><Pin /></At>
           </Sway>
           <At d={[d[0] - 95, d[1] + 416, 206]} m={[m[0] - 78, m[1] + 344, 158]}><Item title={title} text={words} size={[24, 21]} line={[18, 17]} muted /></At>
@@ -128,7 +128,7 @@ const hung = [
 
   <Stage d={1010} m={1370}>
     <Thread d={desktop.questions} m={phone.questions} />
-    <At d={[150, 56, 460]} m={[30, 40, 320]}><Text look="book" as="h2" size={36} msize={30} text={questions.title} style="line-height:1.15" /></At>
+    <At d={[150, 56, 520]} m={[30, 40, 320]}><Text look="book" as="h2" size={36} msize={30} text={questions.title} style="line-height:1.15" /></At>
     <At d={[388, 108]}><Text look="hand" size={23} turn={-4} text={questions.note} style={red} /></At>
     <Pop d={[66, 240]} m={[9, 340]}>
       <At d={[118, 172]} m={[24, 150]}>
@@ -142,7 +142,7 @@ const hung = [
     </Pop>
     <Pop d={[690, 96]} m={[180, 404]}>
       <At d={[716, 128]} m={[20, 442]}><Slip w={[372, 232]} h={[226, 232]} color="#f4ebd7" turn={0.9} pad="3.2rem 5.6rem 2.4rem 3.2rem" mpad="2.6rem 1.8rem 2rem 2.2rem"><Ask question={two[0]} answer={two[1]} /></Slip></At>
-      <At d={[1046, 92]} m={[258, 424]} turn={4.5}><Pale image={reply} alt={questions.alt} d={[132, 276]} m={[108, 226]} border={5} /></At>
+      <At d={[1046, 92]} m={[258, 424]} turn={4.5}><Photo image={reply} alt={questions.alt} d={[132, 276]} m={[108, 226]} border={5} /></At>
       <At d={[1106, 62]} m={[294, 398]}><Clip turn={9} /></At>
       <At d={[742, 384]}><Text look="hand" size={23} turn={-4} text={questions.tap} /></At>
     </Pop>
@@ -155,7 +155,7 @@ const hung = [
 </main>
 
 <footer>
-  <Contact lang={lang} d={desktop.contact} m={phone.contact} title={contact.title} paragraphs={contact.paragraphs} words={lang === 'hy' ? 240 : 220}>
+  <Contact lang={lang} d={desktop.contact} m={phone.contact} title={contact.title} paragraphs={contact.paragraphs} words={{ en: 246, ru: 220, hy: 240 }[lang]}>
     <a class="line-link" href={href(lang, 'prices')}>{website.hero.prices}</a>
   </Contact>
 </footer>

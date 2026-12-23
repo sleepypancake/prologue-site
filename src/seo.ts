@@ -2,14 +2,14 @@
 import { content } from './content';
 import { href, type Lang, type PageId } from './i18n';
 import { isGarden, isProject, project } from './projects';
-import { contacts, priceFrom, prices, videosRecorded } from './site';
+import { contacts, prices, videosRecorded } from './site';
 
 /** «ARMENIAN WEDDING» в крошках на экране — «Armenian wedding» в результатах поиска. */
 const sentence = (text: string, lang: Lang): string =>
   text === text.toLocaleUpperCase(lang) ? text.charAt(0) + text.slice(1).toLocaleLowerCase(lang) : text;
 
-/** Картинка для ссылки в мессенджерах и соцсетях, 1200×630. */
-export const linkImage = (page: PageId): string => `/og/${isProject(page) ? project(page).key : 'home'}.jpg`;
+/** Картинка для ссылки в мессенджерах и соцсетях, 1200×630. Новая картинка — новый номер: старую мессенджеры помнят по имени. */
+export const linkImage = (page: PageId): string => `/og/${isProject(page) ? project(page).key : 'home'}-2.jpg`;
 
 export function structuredData(lang: Lang, page: PageId, site: URL) {
   const { common } = content[lang];
@@ -41,7 +41,7 @@ export function structuredData(lang: Lang, page: PageId, site: URL) {
       provider: organization,
       offers: {
         '@type': 'Offer',
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: priceFrom, priceCurrency: 'USD' },
+        priceSpecification: { '@type': 'PriceSpecification', minPrice: page === 'home' || page === 'prologue-studio' ? prices[0] : prices[1], priceCurrency: 'USD' },
       },
     });
   }

@@ -4,7 +4,7 @@ export const home = {
   meta: {
     title: 'Custom Wedding Invitation Websites — Prologue Invites',
     description:
-      'Custom wedding invitation websites designed around one couple, with RSVP and personal guest links, in English, Russian and Armenian. From $250.',
+      'Custom wedding invitation websites, drawn from your story or chosen ready to wear, with RSVP and personal guest links. English, Russian, Armenian. From $100.',
   },
   cover: {
     service: 'Custom wedding invitation websites',

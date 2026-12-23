@@ -1,20 +1,20 @@
 ---
-/** PROLOGUE старой лентой. `typing`: печатается при открытии и ещё раз по нажатию. */
+/** PROLOGUE старой лентой. `typing`: печатается при открытии, `again` — и ещё раз по нажатию (внутри ссылки нельзя). */
 import { getImage } from 'astro:assets';
 import { letters } from '../../archive/images';
 import { vars } from '../../archive/geometry';
-interface Props { cell: number; step: number; mcell?: number; mstep?: number; typing?: boolean; as?: 'h1' | 'div'; service?: string; red?: boolean }
-const { cell, step, mcell = cell, mstep = step, typing = false, as: Tag = 'div', service, red = false } = Astro.props;
+interface Props { cell: number; step: number; mcell?: number; mstep?: number; typing?: boolean; again?: boolean; as?: 'h1' | 'div'; service?: string; red?: boolean }
+const { cell, step, mcell = cell, mstep = step, typing = false, again = false, as: Tag = 'div', service, red = false } = Astro.props;
 const images = await Promise.all(
   letters[red ? 'red' : 'black'].map((letter) => getImage({ src: letter, width: Math.min(330, Math.round(cell * 2.5)), format: 'webp', quality: 86 })),
 );
 const delay = [0.5, 0.74, 0.9, 1.18, 1.34, 1.62, 1.76, 2.02];
 const tall = 460 / 330;
 const box = vars({ w: [7 * step + cell, 7 * mstep + mcell], h: [cell * tall, mcell * tall], c: [cell, mcell], s: [step, mstep] });
-const Inner = typing ? 'button' : 'span';
+const Inner = again ? 'button' : 'span';
 ---
 <Tag class:list={['wordmark', typing && 'typing']} style={box}>
-  <Inner type={typing ? 'button' : undefined} class="size keys">
+  <Inner type={again ? 'button' : undefined} class="size keys">
     {images.map((letter, i) => <img src={letter.src} {...letter.attributes} alt="" style={`--i:${i};animation-delay:${delay[i]}s`} />)}
     <span class="sr">PROLOGUE{service && <>. {service}</>}</span>
   </Inner>

@@ -1,5 +1,5 @@
 ---
-/** Снимок в светлой рамке: выгорает стилем, по наведению настоящие цвета. */
+/** Снимок в светлой рамке, в настоящих цветах. */
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { u, vars } from '../../archive/geometry';
@@ -7,4 +7,4 @@ interface Props { image: ImageMetadata; alt: string; d: readonly [number, number
 const { image, alt, d, m = d, border = 7 } = Astro.props;
 const small = await getImage({ src: image, width: Math.min(image.width, Math.round(Math.max(d[0], m[0]) * 2.2)), format: 'webp', quality: 80 });
 ---
-<div class="pale size" tabindex="0" style={`${vars({ w: [d[0], m[0]], h: [d[1], m[1]] })};padding:${u(border)}`}><img src={small.src} width={small.attributes.width} height={small.attributes.height} alt={alt} loading="lazy" decoding="async" /></div>
+<div class="photo size" style={`${vars({ w: [d[0], m[0]], h: [d[1], m[1]] })};padding:${u(border)}`}><img src={small.src} width={small.attributes.width} height={small.attributes.height} alt={alt} loading="lazy" decoding="async" /></div>

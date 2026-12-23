@@ -15,7 +15,7 @@ import Chips from '../archive/Chips.astro';
 import Contacts from '../archive/Contacts.astro';
 import Head from '../archive/Head.astro';
 import Mood from '../archive/Mood.astro';
-import Pale from '../archive/Pale.astro';
+import Photo from '../archive/Photo.astro';
 import Pop from '../archive/Pop.astro';
 import Reel from '../archive/Reel.astro';
 import Stage from '../archive/Stage.astro';
@@ -100,7 +100,7 @@ const hung = whole
 
   <Stage d={640} m={960}>
     <Thread d={d.idea} m={m.idea} />
-    <Chips colors={project.palette} names={text.palette.colors} d={[100, 90]} m={[26, 60]} />
+    <Chips colors={project.palette} names={text.palette.colors} d={[100, 90]} m={[26, 60]} garden />
     <At d={[112, 330, 360]} m={[30, 246, 320]}><Text look="typed" size={13} msize={12.5} text={text.palette.title} style={muted} /></At>
     <At d={[560, 70, 500]} m={[30, 300, 322]}>
       <Text look="book" as="h2" size={36} msize={30} text={text.story.title} style={h2} />
@@ -125,7 +125,7 @@ const hung = whole
       <At d={[250, 40]} m={[34, 50]} turn={-2}>
         {'video' in gallery
           ? <Reel video={gallery.video} poster={gallery.poster} alt={text.photos.alt} toggle={common.videoToggle} d={[224, 480]} m={[176, 376]} />
-          : <Pale image={gallery.image[lang]} alt={text.photos.alt} d={[224, 480]} m={[176, 376]} />}
+          : <Photo image={gallery.image[lang]} alt={text.photos.alt} d={[224, 480]} m={[176, 376]} />}
       </At>
       <At d={[262, 548, 260]} m={[34, 444, 200]}><Text look="typed" size={13} msize={12.5} text={shared.placeholders} style={muted} /></At>
       <At d={[70, 250]} m={[232, 150]}><Text look="hand" size={26} msize={24} turn={-6} text={shared.theirs} /></At>

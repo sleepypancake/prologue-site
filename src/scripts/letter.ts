@@ -25,6 +25,10 @@ function start(mail: HTMLElement, form: HTMLFormElement): void {
   undecided?.addEventListener('change', settle);
   // браузер сам восстанавливает галочку, когда на страницу возвращаются
   settle();
+  const blank = (): void => { date?.classList.toggle('blank', !date.value); };
+  for (const name of ['input', 'change', 'blur']) date?.addEventListener(name, blank);
+  addEventListener('pageshow', blank);
+  blank();
 
   const judge = (wrong: boolean): void => {
     email.setAttribute('aria-invalid', String(wrong));

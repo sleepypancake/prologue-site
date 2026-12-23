@@ -106,10 +106,10 @@ const steps = [
   <Stage d={730} m={1260}>
     <Thread d={desktop.six} m={phone.six} />
     <At d={[110, 60, 600]} m={[30, 86, 320]}><Text look="book" as="h2" size={36} msize={30} text={six.title} style="line-height:1.15" /></At>
-    {cards.map(({ d, turn }, i) => {
+    <div class={`cards ${lang}`}>{cards.map(({ d, turn }, i) => {
       const [title, words] = six.items[i]!;
-      return <At d={d} m={[20 + (i % 2) * 34, 180 + i * 172]}><Slip w={[322, 316]} h={[200, 156]} turn={turn} pad="2.2rem 2.6rem 1.8rem" mpad="1.6rem 2.2rem 1.4rem"><Item number={String(i + 1)} title={title} text={words} size={[25, 23]} line={[18, 18]} /></Slip></At>;
-    })}
+      return <At d={d} m={[(i % 2) * 34, 0]}><Slip w={[322, 316]} h={[200, lang === 'hy' ? 148 : 156]} turn={turn} pad="2.2rem 2.6rem 1.8rem" mpad={lang === 'hy' ? '1.3rem 2.2rem 1rem' : '1.6rem 2.2rem 1.4rem'}><Item number={String(i + 1)} title={title} text={words} size={[25, 23]} line={[18, 18]} /></Slip></At>;
+    })}</div>
   </Stage>
 
   <Stage d={520} m={780}>
@@ -140,5 +140,9 @@ const steps = [
   @media (max-width: 899px) {
     .ledger li { grid-template-columns: 1fr 2.2rem 2.6rem 9.2rem; height: 4.4rem; }
     .questions { grid-template-columns: 1fr; gap: 2.6rem; }
+    /* листки друг под другом: длинный перевод сдвигает следующие, а не прячется под ними */
+    .cards { position: absolute; left: 2rem; top: 18rem; display: grid; gap: 1.3rem; }
+    .cards.hy { top: 19.4rem; gap: 1.1rem; }
+    .cards > :global(.at) { position: relative; }
   }
 </style>

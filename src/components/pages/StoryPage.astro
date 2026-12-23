@@ -17,7 +17,7 @@ import Contacts from '../archive/Contacts.astro';
 import Folder from '../archive/Folder.astro';
 import Footer from '../archive/Footer.astro';
 import Head from '../archive/Head.astro';
-import Pale from '../archive/Pale.astro';
+import Photo from '../archive/Photo.astro';
 import LetterForm from '../archive/LetterForm.astro';
 import Pop from '../archive/Pop.astro';
 import Print from '../archive/Print.astro';
@@ -108,7 +108,7 @@ const msuits = page === 'normandy-gallery' ? 364 : 420;
           <At d={[560, 40]} m={[20, 232]} turn={0.8}>
             {project.wide![lang].video
               ? <Reel video={project.wide![lang].video!} poster={project.wide![lang].poster} alt={text.wideAlt!} toggle={common.videoToggle} d={[640, 320]} m={[346, 173]} border={6} />
-              : <Pale image={project.wide![lang].poster} alt={text.wideAlt!} d={[640, 320]} m={[346, 173]} border={6} />}
+              : <Photo image={project.wide![lang].poster} alt={text.wideAlt!} d={[640, 320]} m={[346, 173]} border={6} />}
           </At>
           <At d={[940, 250]} m={[178, 346]} turn={-1.6} mturn={1.4}><Reel video={project.video[lang]} poster={project.cover[lang]} alt={text.alt} toggle={common.videoToggle} d={[250, 536]} m={[174, 372]} /></At>
           <At d={[600, 416]} m={[24, 484]}><Text look="hand" size={24} turn={-5} text={text.note} style={red} /></At>
@@ -117,8 +117,8 @@ const msuits = page === 'normandy-gallery' ? 364 : 420;
         </>
       ) : (
         <>
-          <At d={[1010, 70]} m={[22, 372]} turn={1.6} mturn={-1.4}><Pale image={screens[sideways[0]]!} alt={text.captions[sideways[0]]} d={[196, 422]} m={[150, 323]} /></At>
-          <At d={[812, 170]}><Pale image={screens[sideways[1]]!} alt={text.captions[sideways[1]]} d={[212, 456]} /></At>
+          <At d={[1010, 70]} m={[22, 372]} turn={1.6} mturn={-1.4}><Photo image={screens[sideways[0]]!} alt={text.captions[sideways[0]]} d={[196, 422]} m={[150, 323]} /></At>
+          <At d={[812, 170]}><Photo image={screens[sideways[1]]!} alt={text.captions[sideways[1]]} d={[212, 456]} /></At>
           <At d={[546, 20]} m={[180, 310]} turn={-1.2} mturn={1}><Reel video={project.video[lang]} poster={project.cover[lang]} alt={text.alt} toggle={common.videoToggle} d={[250, 541]} m={[186, 402]} /></At>
           <At d={[574, 590]} m={[24, 234]}><Text look="hand" size={24} msize={21} turn={-4} text={text.note} style={normandy ? '' : red} /></At>
         </>
@@ -146,7 +146,7 @@ const msuits = page === 'normandy-gallery' ? 364 : 420;
 
   <Stage d={d.palette.height} m={m.palette.height}>
     <Thread d={d.palette} m={m.palette} />
-    {winter ? <Pop d={[610, 170]} m={[12, 140]}>{strips.map((strip) => <Strip {...strip} />)}</Pop> : <Chips colors={project.palette} names={text.palette.colors} d={[150, 110]} m={[18, 66]} step={92} mstep={84} />}
+    {winter ? <Pop d={[610, 170]} m={[12, 140]}>{strips.map((strip) => <Strip {...strip} />)}</Pop> : <Chips colors={project.palette} names={text.palette.colors} d={[150, 110]} m={[18, 66]} step={92} mstep={84} garden={page === 'normandy-garden'} />}
     <At d={[700, 110, 420]} m={[30, winter ? 410 : 270, 320]}>
       <Text look="book" as="h2" size={36} msize={30} text={text.palette.title} style={h2} />
       <Text look="book" size={21} msize={19} text={text.palette.text} style="line-height:1.42" />
@@ -167,7 +167,7 @@ const msuits = page === 'normandy-gallery' ? 364 : 420;
       <At d={[page === 'normandy-gallery' ? 800 : 860, 130]} m={[70, 84]} turn={2} mturn={-1.6}>
         {winter ? <Print name={`winter-pass-${lang}`} alt={stories.winter.passAlt} d={[236, 400]} m={[176, 298]} />
           : last === undefined ? <Print name="dance" alt={content[lang].home.photos.coupleAlt} d={[360, 288]} m={[260, 208]} border={12} />
-          : <Pale image={screens[last]!} alt={text.captions[last]!} d={[212, 456]} m={[144, 310]} />}
+          : <Photo image={screens[last]!} alt={text.captions[last]!} d={[212, 456]} m={[144, 310]} />}
       </At>
       {winter && <At d={[1046, 102]} m={[196, 56]}><Clip turn={10} /></At>}
     </Pop>
@@ -194,7 +194,7 @@ const msuits = page === 'normandy-gallery' ? 364 : 420;
 </main>
 
 <footer>
-  <Stage d={170} m={lang === 'hy' ? 310 : 250}><Footer lang={lang} d={54} m={30} /></Stage>
+  <Stage d={170} m={lang === 'hy' ? 360 : 296}><Footer lang={lang} d={54} m={30} /></Stage>
 </footer>
 
 <style>

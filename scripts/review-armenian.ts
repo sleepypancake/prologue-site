@@ -16,6 +16,7 @@ const files: Record<string, string> = {
   'armenian-wedding': 'Армянская свадьба',
   'for-planners': 'Организаторам',
   'prologue-studio': 'Prologue Studio',
+  documents: 'Данные, согласие, условия',
   stories: 'Истории, общие надписи',
   work: 'Все истории',
   'tsaghkadzor-winter': 'Проект «Цахкадзор, зима»',

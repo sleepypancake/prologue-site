@@ -1,6 +1,7 @@
 import type { SiteText } from '../types';
 import { armenianWedding } from './armenian-wedding';
 import { common } from './common';
+import { documents } from './documents';
 import { forPlanners } from './for-planners';
 import { garden } from './garden';
 import { gardenCollection } from './garden-collection';
@@ -30,6 +31,10 @@ export const en = {
   'armenian-wedding': armenianWedding,
   'for-planners': forPlanners,
   'prologue-studio': prologueStudio,
+  documents: documents.shared,
+  privacy: documents.privacy,
+  consent: documents.consent,
+  terms: documents.terms,
   stories,
   work,
   'tsaghkadzor-winter': tsaghkadzorWinter,

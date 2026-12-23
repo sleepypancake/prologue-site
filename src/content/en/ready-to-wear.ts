@@ -25,7 +25,7 @@ export const readyToWear = {
   rail: {
     title: 'On the rail now',
     text: 'Three designs from the Garden Collection. The sections are the same, only the light changes.',
-    caption: 'The couple is invented. Point at a print to see its real colours.',
+    caption: 'The couple is invented.',
   },
   goods: [
     {

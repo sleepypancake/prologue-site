@@ -49,7 +49,7 @@ ssh_options=(-o ControlMaster=auto -o "ControlPath=$work/ssh" -o ControlPersist=
 trap 'ssh "${ssh_options[@]}" -O exit "$server" >/dev/null 2>&1 || true; rm -rf "$work"' EXIT
 remote() { ssh "${ssh_options[@]}" "$server" "$1"; }
 
-(cd dist && find . -type f | sed 's|^\./||' | LC_ALL=C sort) >"$work/files"
+(cd dist && find . -type f ! -name .DS_Store | sed 's|^\./||' | LC_ALL=C sort) >"$work/files"
 
 echo
 echo "Подключаюсь к $server (пароль спросит ssh)."

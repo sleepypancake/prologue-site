@@ -22,23 +22,26 @@ pnpm dev
 `pnpm check` — проверка типов, `pnpm build` — проверка и сборка в `dist/`,
 `pnpm preview` — посмотреть собранное.
 
-Армянские тексты проверены носителем и входят в сборку. Если переписать их заново,
-до новой проверки поставь `armenianChecked = false` в `src/site.ts`: страницы `/hy/`
-пропадут из сборки, а посмотреть их можно будет в `pnpm dev`.
+Армянские тексты дизайна «Архив» одобрены владелицей, носитель языка перечитает их после
+выкладки. С `armenianChecked = false` в `src/site.ts` страницы `/hy/` пропадают из сборки,
+а посмотреть их можно в `pnpm dev`.
 
 ## Где что лежит
 
 - Тексты — `src/content/<en|ru|hy>/`, по файлу на страницу; общие подписи — `common.ts`.
   Если на каком-то языке чего-то не хватает, сборка не пройдёт.
 - Адреса страниц и языки — `src/i18n.ts`; шаблоны страниц — `src/components/pages/`.
-- Проекты (обложки, видео, палитра; порядок записей — порядок на сайте) —
-  `src/projects.ts`; снимки экранов — `src/assets/screens/<имя>-1..6.jpg`, обложки —
-  `src/assets/covers/`, картинки «как на компьютере» — `src/assets/wide/`.
-  Подписи на обложке главной (`home.ts`, `slides`) идут в том же порядке.
-  У коллекции Garden ещё запись фотогалереи (`photos`) и цвета настроений (`moods`).
-  Настроения Mist и Night — свои записи в `projects.ts` с `moodOf: 'garden-collection'`
-  (их нет на обложке и в «Работах», они открываются из карточек коллекции).
-- Ссылки на Instagram, WhatsApp, Telegram — `src/site.ts`. Пустая ссылка — кнопки нет.
+- Дизайн «Архив» — `src/components/archive/`, стили и шрифты — `src/styles/archive.css`,
+  красная нить и геометрия — `src/archive/`. Как устроено: `docs/plans/archive-redesign/`.
+- Проекты (видео, цвета, порядок) — `src/projects.ts`; снимки экранов —
+  `src/assets/screens/<имя>-1..6.jpg`, обложки — `src/assets/covers/`, записи с компьютера —
+  `src/assets/wide/`. Настроения Mist и Night — записи с
+  `moodOf: 'garden-collection'`.
+- Данные, согласие и условия — `documents.ts` в каждом языке. После правок обнови
+  `documentsUpdated` в `src/site.ts` и высоту листов в `src/archive/document-threads.ts`.
+- Ссылка на Instagram, адрес приёма писем и цены для поиска — `src/site.ts`.
+- Приём писем с форм в Telegram — `letters/`, работает на Railway (`letters/README.md`).
+- Проверка раскладки — `scripts/check-layout.js`, вставляется в консоль страницы.
 - Картинки — `src/assets/`, при сборке превращаются в WebP.
 - Видео — `public/video/`, 15–22 секунды без звука из записей в `media-src/` (вне git).
   Сырые записи в `public/` не клади: всё оттуда уезжает на сайт.

@@ -1,18 +1,18 @@
 ---
-/** Четыре цвета, разложенные карточками. `d`, `m` — левый верхний угол первой. */
-import type { Point } from '../../archive/geometry';
+/** Четыре цвета, разложенные карточками с образцами ткани. `d`, `m` — левый верхний угол первой. */
+import { cloths, gardenCloths, type Point } from '../../archive/geometry';
 import At from './At.astro';
 import Text from './Text.astro';
-interface Props { colors: readonly string[]; names: readonly string[]; d: Point; m: Point; step?: number; mstep?: number }
-const { colors, names, d, m, step = 78, mstep = 74 } = Astro.props;
+interface Props { colors: readonly string[]; names: readonly string[]; d: Point; m: Point; step?: number; mstep?: number; garden?: boolean }
+const { colors, names, d, m, step = 78, mstep = 74, garden = false } = Astro.props;
 ---
 {colors.map((color, i) => (
   <At d={[d[0] + i * step, d[1] + [0, 26, 8, 34][i]!]} m={[m[0] + i * mstep, m[1] + [0, 20, 6, 26][i]!]} turn={[-5, 2, -2, 5][i]}>
-    <div class="chip"><div class="paper-texture" style={`background-color:${color}`} /><Text look="typed" size={13} msize={12} text={names[i]!} style="padding:.9rem 0 0;line-height:1.15" /></div>
+    <div class="chip"><div class={`cloth ${(garden ? gardenCloths : cloths)[i]}`} style={`background-color:${color}`} /><Text look="typed" size={13} msize={12} text={names[i]!} style="padding:.9rem 0 0;line-height:1.15" /></div>
   </At>
 ))}
 <style>
   .chip{box-sizing:border-box;width:11.2rem;height:16.8rem;padding:.7rem;border-radius:.7rem;background:#f8f3e8;box-shadow:0 1px 2px rgba(60,40,20,.25),0 1.2rem 2.6rem rgba(60,40,20,.15)}
-  .chip div{height:11.6rem;border-radius:.3rem;background-blend-mode:multiply}
+  .chip div{height:11.6rem;border-radius:.3rem}
   @media (max-width:899px){.chip{width:9.6rem;height:14rem}.chip div{height:9.2rem}}
 </style>

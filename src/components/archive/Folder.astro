@@ -2,6 +2,7 @@
 /**
  * Папка: вкладка с прорезью, сверху лежит на предыдущей. Открывается нажатием.
  * С `href` закрыта и ведёт на другую страницу, `fixed` всегда открыта.
+ * Надпись на вкладке можно заменить: `slot="tab"`.
  */
 import { tabShape, vars } from '../../archive/geometry';
 import Cut from './Cut.astro';
@@ -24,7 +25,7 @@ const Cover = href ? 'span' : fixed ? 'div' : 'summary';
     <span class="tab">
       {layouts.map(({ w, only }) => <span class={only}><Cut id={`${id}-${w}`} shape={tabShape(w, 62)} w={w} h={62} color={color} /></span>)}
     </span>
-    <span class="name"><Text as="span" look="hand" size={25} msize={22} turn={0} text={name} /></span>
+    <span class="name"><slot name="tab"><Text as="span" look="hand" size={25} msize={21} turn={0} text={name} /></slot></span>
     <span class="number typed">{number}</span><span class="count typed">{count}</span>
   </Cover>
   {!href && <div class="inside paper-texture"><div class="content"><slot /></div></div>}
@@ -56,12 +57,14 @@ const Cover = href ? 'span' : fixed ? 'div' : 'summary';
   .fold::details-content{height:0;clip-path:inset(-4rem 0 0 0);transition:height .85s cubic-bezier(.45,.05,.2,1),content-visibility .85s allow-discrete}
   .fold[open]::details-content{height:calc(var(--h) - 1px)}
   .last[open]::details-content{height:calc(var(--h) - 2.4rem)}
+  .fold:global(.closing)::details-content{content-visibility:visible}
+  .fold:global(.snap)::details-content{transition:none}
   .fold[open] .content{animation:unfold .8s cubic-bezier(.2,.7,.2,1) .16s backwards}
   @keyframes unfold{from{opacity:0;transform:translateY(2.6rem)}}
   @media (max-width:899px){
     .fold{--closed:10rem}
     .last{--closed:13rem}
-    .tab{left:var(--ml)}.name{left:calc(var(--ml) + 3.6rem);top:1.5rem}
+    .tab{left:var(--ml)}.name{left:calc(var(--ml) + 3.1rem);top:1.5rem}
     .number{left:2rem}.count{right:2rem}
     .inside{height:var(--mh)}
     .fold[open]::details-content{height:calc(var(--mh) - 1px)}

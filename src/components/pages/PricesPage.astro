@@ -31,7 +31,7 @@ const muted = 'color:var(--muted)';
 const red = 'color:var(--red)';
 /** Бирка вырезана по контуру, поэтому её высота задана; листы растут сами. */
 const tall = { en: 712, ru: 738, hy: 776 }[lang];
-const tags = [{ w: 300, h: tall, only: 'only-d' }, { w: 310, h: tall, only: 'only-m' }];
+const tags = [{ w: 300, h: lang === 'hy' ? tall + 24 : tall, only: 'only-d' }, { w: 310, h: tall, only: 'only-m' }];
 const tabs = [{ w: 230, only: 'only-d' }, { w: 250, only: 'only-m' }];
 ---
 

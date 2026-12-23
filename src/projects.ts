@@ -47,7 +47,7 @@ export interface Wide {
 }
 
 export interface Project {
-  /** Короткое имя: названия в `common.names`, картинка для ссылок `public/og/<key>.jpg`. */
+  /** Короткое имя: названия в `common.names`, картинка для ссылок `public/og/<key>-2.jpg`. */
   key: 'sevan' | 'garden' | 'gallery' | 'mountain' | 'dusk' | 'mist' | 'night';
   /** Имена файлов в `public/video/` и начало имён кадров. */
   video: Record<Lang, string>;

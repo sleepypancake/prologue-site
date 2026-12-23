@@ -77,7 +77,7 @@ const steps = kind === 'order' ? sent.order : sent.steps;
           <span class="under" id="letter-hint" aria-live="polite" data-error={text.mail.error} data-hint={text.mail.hint}>{text.mail.hint}</span>
         </label>
         <div class="when">
-          <label class="calendar"><span class="leaflet paper-texture" style={`clip-path:${deckle(186, 112, 18, 0.5, 6)}`}><span class="month typed">{text.date.label}</span><input class="day" name="date" type="date" /></span></label>
+          <label class="calendar"><span class="leaflet paper-texture" style={`clip-path:${deckle(186, 112, 18, 0.5, 6)}`}><span class="month typed">{text.date.label}</span><input class="day" name="date" type="date" /><span class="mask typed" aria-hidden="true">{text.date.mask}</span></span></label>
           <label class="tick"><input type="checkbox" name="undecided" /><i aria-hidden="true" /><span class="typed">{text.date.undecided}</span></label>
         </div>
       </div>}
@@ -95,7 +95,7 @@ const steps = kind === 'order' ? sent.order : sent.steps;
         <a class="line-link" href={contacts.instagram!}>{text.instagram}</a>
       </div>
       <p class="failed typed" role="alert" data-text={text.failed}></p>
-      <Text look="typed" size={13} text={text.keep} style={`${muted};line-height:1.5;margin-top:1.4rem`} />
+      <p class="fine typed">{text.keep} {text.agree[0]} <a href={href(lang, 'consent')}>{text.agree[1]}</a>. <a href={href(lang, 'privacy')}>{text.agree[2]}</a></p>
     </form>
 
     <div class="sent" role="status" tabindex="-1">
@@ -175,7 +175,16 @@ const steps = kind === 'order' ? sent.order : sent.steps;
   .month::before{left:9%}.month::after{right:9%}
   .day{display:block;box-sizing:border-box;width:100%;height:7rem;margin:0;padding:.4rem 1.2rem 0;border:0;border-radius:0;outline:none;background:none;color:var(--blue-ink);font:400 max(1.7rem,16px)/1.3 var(--type);text-align:center;appearance:none}
   .day:focus{box-shadow:inset 0 -3px var(--red)}
-  .day:disabled{opacity:.35}
+  .day:disabled,.day:disabled + .mask{opacity:.35}
+  /* пустая дата: iPhone не показывает ничего, а компьютер свою подсказку, поэтому пишем одну на всех */
+  .mask{display:none;position:absolute;left:0;right:0;top:3.8rem;height:7rem;color:#75695a;font-size:max(1.7rem,16px);line-height:7.4rem;text-align:center;pointer-events:none}
+  .day:global(.blank) + .mask{display:block}
+  .day:global(.blank)::-webkit-datetime-edit{color:transparent}
+  .day::-webkit-date-and-time-value{text-align:center}
+  @media (hover:hover){
+    .day:global(.blank):focus + .mask{display:none}
+    .day:global(.blank):focus::-webkit-datetime-edit{color:inherit}
+  }
   .day::-webkit-calendar-picker-indicator{margin-left:.4rem;opacity:.6;cursor:pointer}
   .tick{display:flex;position:relative;gap:.9rem;align-items:center;padding:1.2rem 0 .4rem;color:var(--muted);font-size:1.3rem;cursor:pointer}
   .tick i{position:relative;flex:none;box-sizing:border-box;width:2rem;height:2rem;border:1.5px solid var(--muted);border-radius:.3rem}
@@ -221,11 +230,10 @@ const steps = kind === 'order' ? sent.order : sent.steps;
   .fix{margin-left:.6rem;padding:.8rem 0 .3rem;border:0;border-bottom:1px solid;background:none;color:var(--red);font:400 1.3rem/1.4 var(--type);cursor:pointer}
   .sent li{display:grid;grid-template-columns:3.4rem 1fr;align-items:baseline;padding:.9rem 0 .6rem;border-top:1px solid rgba(38,32,27,.2);line-height:1.3}
 
-  :lang(hy) .ink{font-size:max(1.8rem,16px)}
-  :lang(hy) textarea{font-size:max(1.7rem,16px)}
-  :lang(hy) .under.wrong{font-size:1.5rem;font-style:oblique 12deg}
+  .fine{margin:1.4rem 0 0;color:var(--muted);font-size:1.3rem;line-height:1.5}
+  .fine a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3rem}
+  :lang(hy) .fine{font-size:1.2rem}
   :lang(hy) .month{font-size:1.3rem}
-  :lang(hy) dd{font-size:1.6rem}
   :lang(hy) .reply{font-size:1.8rem}
   @media (max-width:899px){
     .mail,.last{--pad:2.4rem;width:34.2rem}

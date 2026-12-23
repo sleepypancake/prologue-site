@@ -11,7 +11,7 @@ check() { # название, ожидаемое, полученное
 status() { curl -sS -o /dev/null -m 20 -w '%{http_code}' "$1"; }
 header() { curl -sSI -m 20 "$1" | tr -d '\r' | awk -v name="$2" -F': ' 'tolower($1) == name { print $2 }' | tail -1; }
 
-for path in / /ru/ /wedding-website/ /ru/work/lake-sevan/ /work/tsaghkadzor-winter/ /work/garden-collection/ /work/garden-mist/ /work/garden-night/ /sitemap.xml /robots.txt; do
+for path in / /ru/ /wedding-website/ /ru/work/lake-sevan/ /work/tsaghkadzor-winter/ /work/garden-collection/ /work/garden-mist/ /work/garden-night/ /hy/ /prices/ /ready-to-wear/ /prologue-studio/ /privacy/ /ru/consent/ /hy/terms/ /sitemap.xml /robots.txt; do
   check "открывается $path" 200 "$(status "$site$path")"
 done
 check "это наш сайт, а не заглушка" '*PROLOGUE*' "$(curl -sS -m 20 "$site/")"
@@ -20,5 +20,8 @@ check "на ней наш текст" '*PROLOGUE*' "$(curl -sS -m 20 "$site/net-
 check "http ведёт на https" "https://$host/*" "$(header "http://$host/" location)"
 check "www ведёт на адрес без www" "https://$host/*" "$(header "https://www.$host/" location)"
 check "видео отдаётся как видео" 'video/mp4*' "$(header "$site/video/sevan.mp4" content-type)"
+
+letters=$(sed -n "s|.*lettersUrl: string . null = '\(.*\)/letter'.*|\1|p" "$(dirname "$0")/../src/site.ts")
+check "сервис писем отвечает" '*ok*' "$(curl -sS -m 20 "$letters/health")"
 
 exit $failed
