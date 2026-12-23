@@ -12,6 +12,8 @@ export const slugs = {
   work: 'work',
   'tsaghkadzor-winter': 'work/tsaghkadzor-winter',
   'garden-collection': 'work/garden-collection',
+  'garden-mist': 'work/garden-mist',
+  'garden-night': 'work/garden-night',
   'lake-sevan': 'work/lake-sevan',
   'normandy-garden': 'work/normandy-garden',
   'normandy-gallery': 'work/normandy-gallery',

@@ -48,9 +48,9 @@ export const gardenCollection = {
   moods: {
     kicker: 'THREE MOODS',
     title: 'One garden, three times of day',
-    text: 'The collection has three designs with the same sections and the same features. Only the light changes. Dusk is the first one on record; the other two follow.',
+    text: 'The collection has three designs with the same sections and the same features. Only the light changes. Open any of them to see it on a phone and on a computer.',
     here: 'ON THIS PAGE',
-    soon: 'RECORDING SOON',
+    open: 'SEE THE DESIGN',
     items: [
       { name: 'Dusk', line: 'Plum glass and rose flowers, a summer evening' },
       { name: 'Mist', line: 'Pale green glass, a garden in the morning fog' },
@@ -93,7 +93,7 @@ export const gardenCollection = {
     title: 'Who the Garden suits',
     paragraphs: [
       'A wedding where guests spend the evening outdoors or among greenery: a garden, a courtyard, a house with a terrace, a restaurant under old trees. The sections stay quiet, so the glass and the flowers do the talking.',
-      'Dusk is warm and a little theatrical, made for a ceremony late in the afternoon and a dinner that runs past dark. Mist and Night keep the same sections, so you can choose by the light you imagine, not by the features.',
+      'Dusk is warm and a little theatrical, made for a ceremony late in the afternoon and a dinner that runs past dark. Mist is light and calm, for a morning or a lunch in the garden. Night is deep and quiet, for an evening that turns into night. You choose by the light you imagine, not by the features.',
       'This is a concept: the couple, the date and the venue are examples. In your invitation the names, the places and the photographs are yours.',
     ],
   },

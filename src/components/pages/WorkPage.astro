@@ -35,21 +35,6 @@ const concepts = [
 </div>
 
 <main>
-  <section class="band winter">
-    <p class="rule kicker"><span>{text.winter.issue}</span><span>{common.concept}</span></p>
-    <div class="spread" data-reveal>
-      <div class="desk"><Wide wide={winter.wide![lang]} label={text.winter.wideAlt} toggle={common.videoToggle} /></div>
-      <div class="hand">
-        <Clip name={winter.video[lang]} poster={winter.cover[lang]} label={text.winter.alt} toggle={common.videoToggle} />
-      </div>
-    </div>
-    <div class="about" data-reveal>
-      <h2>{text.winter.title}</h2>
-      <p>{text.winter.text}</p>
-      <a class="under" href={href(lang, 'tsaghkadzor-winter')}>{common.readStory}</a>
-    </div>
-  </section>
-
   <section class="band glass">
     <p class="rule kicker"><span>{text.garden.issue}</span><span>{common.concept}</span></p>
     <div class="spread" data-reveal>
@@ -62,6 +47,21 @@ const concepts = [
       <h2>{text.garden.title}</h2>
       <p>{text.garden.text}</p>
       <a class="under" href={href(lang, 'garden-collection')}>{common.readStory}</a>
+    </div>
+  </section>
+
+  <section class="band winter">
+    <p class="rule kicker"><span>{text.winter.issue}</span><span>{common.concept}</span></p>
+    <div class="spread" data-reveal>
+      <div class="desk"><Wide wide={winter.wide![lang]} label={text.winter.wideAlt} toggle={common.videoToggle} /></div>
+      <div class="hand">
+        <Clip name={winter.video[lang]} poster={winter.cover[lang]} label={text.winter.alt} toggle={common.videoToggle} />
+      </div>
+    </div>
+    <div class="about" data-reveal>
+      <h2>{text.winter.title}</h2>
+      <p>{text.winter.text}</p>
+      <a class="under" href={href(lang, 'tsaghkadzor-winter')}>{common.readStory}</a>
     </div>
   </section>
 

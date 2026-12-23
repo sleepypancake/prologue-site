@@ -35,8 +35,9 @@ pnpm dev
   `src/projects.ts`; снимки экранов — `src/assets/screens/<имя>-1..6.jpg`, обложки —
   `src/assets/covers/`, картинки «как на компьютере» — `src/assets/wide/`.
   Подписи на обложке главной (`home.ts`, `slides`) идут в том же порядке.
-  У коллекции Garden ещё запись фотогалереи (`photos`) и цвета настроений (`moods`);
-  Mist и Night добавляются в тексты (`moods.items`) и в `projects.ts`, когда будут записи.
+  У коллекции Garden ещё запись фотогалереи (`photos`) и цвета настроений (`moods`).
+  Настроения Mist и Night — свои записи в `projects.ts` с `moodOf: 'garden-collection'`
+  (их нет на обложке и в «Работах», они открываются из карточек коллекции).
 - Ссылки на Instagram, WhatsApp, Telegram — `src/site.ts`. Пустая ссылка — кнопки нет.
 - Картинки — `src/assets/`, при сборке превращаются в WebP.
 - Видео — `public/video/`, 15–22 секунды без звука из записей в `media-src/` (вне git).

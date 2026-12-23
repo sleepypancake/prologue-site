@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import studio from '../../assets/studio-replies.png';
 import { content } from '../../content';
 import { href, type Lang } from '../../i18n';
-import { project, projectIds } from '../../projects';
+import { listedIds, project } from '../../projects';
 import { storeUrl } from '../../site';
 import Contact from '../Contact.astro';
 import Header from '../Header.astro';
@@ -133,7 +133,7 @@ const text = content[lang][page];
     </div>
     <ul data-reveal>
       {
-        projectIds.map((id) => (
+        listedIds.map((id) => (
           <li>
             <a href={href(lang, id)}>
               <Phone image={project(id).cover[lang]} alt="" width={220} />

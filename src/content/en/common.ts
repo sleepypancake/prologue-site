@@ -14,5 +14,5 @@ export const common = {
   concept: 'CONCEPT',
   readStory: 'READ THE STORY →',
   issue: 'ISSUE',
-  names: { sevan: 'Lake Sevan', garden: 'Garden', gallery: 'Gallery', mountain: 'Tsaghkadzor', dusk: 'Garden Collection' },
+  names: { sevan: 'Lake Sevan', garden: 'Garden', gallery: 'Gallery', mountain: 'Tsaghkadzor', dusk: 'Garden Collection', mist: 'Garden Mist', night: 'Garden Night' },
 } satisfies CommonText;

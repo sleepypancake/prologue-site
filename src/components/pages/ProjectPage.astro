@@ -24,10 +24,25 @@ const darkStyle = `--dark-bg:${dark.bg};--dark-text:${dark.text};--dark-accent:$
 const titles = {
   'tsaghkadzor-winter': work.winter.title,
   'garden-collection': work.garden.title,
+  'garden-mist': common.names.mist,
+  'garden-night': common.names.night,
   'lake-sevan': work.sevan.title,
   'normandy-garden': work.normandy.garden.title,
   'normandy-gallery': work.normandy.gallery.title,
 };
+// Три настроения коллекции Garden: тексты и цвета лежат у коллекции, страницы настроений их повторяют.
+const moodPages = ['garden-collection', 'garden-mist', 'garden-night'] as const;
+const inGarden = page === 'garden-collection' || project.moodOf === 'garden-collection';
+const moodsText = inGarden ? content[lang]['garden-collection'].moods : undefined;
+const moodChips = projectOf('garden-collection').moods;
+const darkOf = (id: ProjectId): string => {
+  const colors = projectOf(id).dark!;
+  return `--dark-bg:${colors.bg};--dark-text:${colors.text};--dark-accent:${colors.accent}`;
+};
+// Следующие выпуски: настроения Garden показываются только внутри самой коллекции.
+const more = projectIds
+  .filter((id) => id !== page && (inGarden || !projectOf(id).moodOf))
+  .slice(0, 4);
 ---
 
 <div class="top">
@@ -66,25 +81,35 @@ const titles = {
   }
 
   {
-    text.moods && project.moods && (
+    moodsText && moodChips && (
       <section class="band moods">
         <div data-reveal>
-          <p class="kicker bordo-text">{text.moods.kicker}</p>
-          <h2 class="bordo-text">{text.moods.title}</h2>
-          <p class="lede">{text.moods.text}</p>
+          <p class="kicker bordo-text">{moodsText.kicker}</p>
+          <h2 class="bordo-text">{moodsText.title}</h2>
+          <p class="lede">{moodsText.text}</p>
         </div>
         <ul class="cards">
           {
-            text.moods.items.map((mood, index) => (
-              <li class:list={['card', { here: index === 0 }]} style={darkStyle} data-reveal>
-                <span class="chips" aria-hidden="true">
-                  {project.moods![index]!.map((color) => <span style={`background:${color}`} />)}
-                </span>
-                <h3>{mood.name}</h3>
-                <p>{mood.line}</p>
-                <span class="tag">{index === 0 ? text.moods!.here : text.moods!.soon}</span>
-              </li>
-            ))
+            moodsText.items.map((mood, index) => {
+              const id = moodPages[index]!;
+              const here = id === page;
+              const inner = (
+                <>
+                  <Phone image={projectOf(id).cover[lang]} alt="" width={96} />
+                  <span class="chips" aria-hidden="true">
+                    {moodChips[index]!.map((color) => <span style={`background:${color}`} />)}
+                  </span>
+                  <h3>{mood.name}</h3>
+                  <p>{mood.line}</p>
+                  <span class="tag">{here ? moodsText.here : moodsText.open}</span>
+                </>
+              );
+              return (
+                <li class:list={['card', { here }]} style={darkOf(id)} data-reveal>
+                  {here ? <div class="in">{inner}</div> : <a class="in" href={href(lang, id)}>{inner}</a>}
+                </li>
+              );
+            })
           }
         </ul>
       </section>
@@ -130,7 +155,15 @@ const titles = {
     text.photos && project.photos && (
       <section class="band split story photos" style={`background:${project.tint}`}>
         <figure data-reveal>
-          <div class="video"><Clip name={project.photos.video} poster={project.photos.poster} label={text.photos.alt} toggle={common.videoToggle} /></div>
+          <div class="video">
+            {
+              'video' in project.photos ? (
+                <Clip name={project.photos.video} poster={project.photos.poster} label={text.photos.alt} toggle={common.videoToggle} />
+              ) : (
+                <Phone image={project.photos.image[lang]} alt={text.photos.alt} width={270} />
+              )
+            }
+          </div>
           <figcaption>{text.photos.caption}</figcaption>
         </figure>
         <div class="words" data-reveal>
@@ -169,16 +202,14 @@ const titles = {
     <p class="kicker">{text.next}</p>
     <ul>
       {
-        projectIds
-          .filter((id) => id !== page)
-          .map((id) => (
-            <li data-reveal>
-              <a href={href(lang, id)}>
-                <Phone image={projectOf(id).cover[lang]} alt="" width={160} />
-                <span>{titles[id]} →</span>
-              </a>
-            </li>
-          ))
+        more.map((id) => (
+          <li data-reveal>
+            <a href={href(lang, id)}>
+              <Phone image={projectOf(id).cover[lang]} alt="" width={160} />
+              <span>{titles[id]} →</span>
+            </a>
+          </li>
+        ))
       }
     </ul>
   </section>
@@ -308,14 +339,38 @@ const titles = {
 
   .card {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 24px 22px 22px;
     border: 1px solid var(--dark-bg);
     border-radius: 22px;
     background: var(--dark-bg);
     color: var(--dark-text);
+  }
+
+  .card .in {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    height: 100%;
+    padding: 24px 22px 22px;
+    border-radius: 22px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .card :global(.phone) {
+    width: 96px;
+    margin-bottom: 4px;
+  }
+
+  a.in:hover .tag,
+  a.in:focus-visible .tag {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  a.in:focus-visible {
+    outline: 2px solid var(--dark-accent);
+    outline-offset: 3px;
   }
 
   .card.here {

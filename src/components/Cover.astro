@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { content } from '../content';
 import type { Lang } from '../i18n';
-import { project, projectIds } from '../projects';
+import { listedIds, project } from '../projects';
 import LangSwitch from './LangSwitch.astro';
 
 interface Props {
@@ -13,7 +13,7 @@ const { lang } = Astro.props;
 const { common } = content[lang];
 const { header, cover } = content[lang].home;
 // Порядок слайдов и подписей к ним — порядок проектов.
-const images = projectIds.map((id) => project(id).cover[lang]);
+const images = listedIds.map((id) => project(id).cover[lang]);
 ---
 
 <section class="cover" data-slider>

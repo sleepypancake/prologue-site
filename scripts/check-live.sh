@@ -11,7 +11,7 @@ check() { # название, ожидаемое, полученное
 status() { curl -sS -o /dev/null -m 20 -w '%{http_code}' "$1"; }
 header() { curl -sSI -m 20 "$1" | tr -d '\r' | awk -v name="$2" -F': ' 'tolower($1) == name { print $2 }' | tail -1; }
 
-for path in / /ru/ /wedding-website/ /ru/work/lake-sevan/ /work/tsaghkadzor-winter/ /work/garden-collection/ /sitemap.xml /robots.txt; do
+for path in / /ru/ /wedding-website/ /ru/work/lake-sevan/ /work/tsaghkadzor-winter/ /work/garden-collection/ /work/garden-mist/ /work/garden-night/ /sitemap.xml /robots.txt; do
   check "открывается $path" 200 "$(status "$site$path")"
 done
 check "это наш сайт, а не заглушка" '*PROLOGUE*' "$(curl -sS -m 20 "$site/")"

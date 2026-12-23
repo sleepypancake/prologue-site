@@ -7,7 +7,7 @@ export const home = {
       'Custom wedding invitation websites designed around one couple, with RSVP and personal guest links, in English, Russian and Armenian. From $250.',
   },
   header: {
-    issue: 'ISSUE №03 · WINTER',
+    issue: 'ISSUE №04 · GARDEN',
     sections: { issues: 'ISSUES', process: 'PROCESS', planners: 'FOR PLANNERS', enquire: 'ENQUIRE' },
   },
   cover: {
@@ -17,8 +17,8 @@ export const home = {
     cta: 'TELL US YOUR STORY',
     listTitle: 'ON THE COVER',
     slides: [
-      { label: 'TSAGHKADZOR · WINTER', caption: 'Snow and a ski pass for two', alt: 'Winter mountain wedding invitation concept for Tsaghkadzor' },
       { label: 'GARDEN · DUSK', caption: 'A garden behind misted glass', alt: 'Garden Dusk wedding invitation concept' },
+      { label: 'TSAGHKADZOR · WINTER', caption: 'Snow and a ski pass for two', alt: 'Winter mountain wedding invitation concept for Tsaghkadzor' },
       { label: 'NORMANDY · GARDEN', caption: 'A garden drawn by line', alt: 'Concept wedding invitation with a floral arch' },
       { label: 'NORMANDY · GALLERY', caption: 'Portraits by lantern light', alt: 'Concept wedding invitation in vintage style' },
       { label: 'LAKE SEVAN', caption: 'Lemons and hydrangeas', alt: 'Demo wedding invitation: Italian summer at Lake Sevan' },

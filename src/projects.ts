@@ -13,13 +13,28 @@ import garden from './assets/covers/garden.jpg';
 import mountainEn from './assets/covers/mountain-en.jpg';
 import mountainHy from './assets/covers/mountain-hy.jpg';
 import mountainRu from './assets/covers/mountain-ru.jpg';
+import mistEn from './assets/covers/mist-en.jpg';
+import mistGalleryEn from './assets/covers/mist-gallery-en.png';
+import mistGalleryHy from './assets/covers/mist-gallery-hy.png';
+import mistGalleryRu from './assets/covers/mist-gallery-ru.png';
+import mistHy from './assets/covers/mist-hy.jpg';
+import mistRu from './assets/covers/mist-ru.jpg';
+import nightEn from './assets/covers/night-en.jpg';
+import nightHy from './assets/covers/night-hy.jpg';
+import nightRu from './assets/covers/night-ru.jpg';
 import sevan from './assets/covers/sevan.jpg';
 import duskWideEn from './assets/wide/dusk-en.jpg';
 import duskWideHy from './assets/wide/dusk-hy.jpg';
 import duskWideRu from './assets/wide/dusk-ru.jpg';
+import mistWideEn from './assets/wide/mist-en.jpg';
+import mistWideHy from './assets/wide/mist-hy.jpg';
+import mistWideRu from './assets/wide/mist-ru.jpg';
 import wideEn from './assets/wide/mountain-en.jpg';
 import wideHy from './assets/wide/mountain-hy.jpg';
 import wideRu from './assets/wide/mountain-ru.jpg';
+import nightWideEn from './assets/wide/night-en.jpg';
+import nightWideHy from './assets/wide/night-hy.jpg';
+import nightWideRu from './assets/wide/night-ru.jpg';
 import type { Lang } from './i18n';
 
 /** Одинаково на всех языках. */
@@ -33,7 +48,7 @@ export interface Wide {
 
 export interface Project {
   /** Короткое имя: названия в `common.names`, картинка для ссылок `public/og/<key>.jpg`. */
-  key: 'sevan' | 'garden' | 'gallery' | 'mountain' | 'dusk';
+  key: 'sevan' | 'garden' | 'gallery' | 'mountain' | 'dusk' | 'mist' | 'night';
   /** Имена файлов в `public/video/` и начало имён кадров. */
   video: Record<Lang, string>;
   screens: Record<Lang, string>;
@@ -43,8 +58,10 @@ export interface Project {
   dark?: { bg: string; text: string; accent: string };
   /** Цвета настроений коллекции, по порядку из текста. */
   moods?: [string, string][];
-  /** Запись гостевой галереи, если она есть у проекта. */
-  photos?: { video: string; poster: ImageMetadata };
+  /** Настроение коллекции: страница показывается внутри неё, а не отдельным выпуском. */
+  moodOf?: 'garden-collection';
+  /** Гостевая галерея: запись (одна на все языки) или картинка на каждый язык. */
+  photos?: { video: string; poster: ImageMetadata } | { image: Record<Lang, ImageMetadata> };
   seconds: number;
   kind: 'demo' | 'concept';
   tint: string;
@@ -52,23 +69,6 @@ export interface Project {
 }
 
 export const projects = {
-  'tsaghkadzor-winter': {
-    key: 'mountain',
-    video: { en: 'mountain-en', ru: 'mountain-ru', hy: 'mountain-hy' },
-    screens: { en: 'mountain-en', ru: 'mountain-ru', hy: 'mountain-hy' },
-    cover: { en: mountainEn, ru: mountainRu, hy: mountainHy },
-    wide: {
-      en: { poster: wideEn, video: 'mountain-wide-en' },
-      // Полной русской записи с компьютера нет: пока картинка.
-      ru: { poster: wideRu, video: null },
-      hy: { poster: wideHy, video: 'mountain-wide-hy' },
-    },
-    dark: { bg: '#1c2e47', text: '#eaf2f8', accent: '#b6d6ea' },
-    seconds: 22,
-    kind: 'concept',
-    tint: '#dbe6ee',
-    palette: ['#cdd3d8', '#b6d6ea', '#5f7f9f', '#243b54'],
-  },
   'garden-collection': {
     key: 'dusk',
     video: { en: 'garden-dusk-en', ru: 'garden-dusk-ru', hy: 'garden-dusk-hy' },
@@ -91,6 +91,58 @@ export const projects = {
     kind: 'concept',
     tint: '#e3d3d6',
     palette: ['#301921', '#916574', '#5a6030', '#d3c3a9'],
+  },
+  'garden-mist': {
+    key: 'mist',
+    video: { en: 'garden-mist-en', ru: 'garden-mist-ru', hy: 'garden-mist-hy' },
+    screens: { en: 'mist-en', ru: 'mist-ru', hy: 'mist-hy' },
+    cover: { en: mistEn, ru: mistRu, hy: mistHy },
+    wide: {
+      en: { poster: mistWideEn, video: 'garden-mist-wide-en' },
+      ru: { poster: mistWideRu, video: 'garden-mist-wide-ru' },
+      hy: { poster: mistWideHy, video: 'garden-mist-wide-hy' },
+    },
+    photos: { image: { en: mistGalleryEn, ru: mistGalleryRu, hy: mistGalleryHy } },
+    dark: { bg: '#2f4a3a', text: '#eef4ee', accent: '#bcd9bf' },
+    moodOf: 'garden-collection',
+    seconds: 26,
+    kind: 'concept',
+    tint: '#dbe6dc',
+    palette: ['#d1ddd3', '#4f6148', '#a1735b', '#d99ab4'],
+  },
+  'garden-night': {
+    key: 'night',
+    video: { en: 'garden-night-en', ru: 'garden-night-ru', hy: 'garden-night-hy' },
+    screens: { en: 'night-en', ru: 'night-ru', hy: 'night-hy' },
+    cover: { en: nightEn, ru: nightRu, hy: nightHy },
+    wide: {
+      en: { poster: nightWideEn, video: 'garden-night-wide-en' },
+      ru: { poster: nightWideRu, video: 'garden-night-wide-ru' },
+      hy: { poster: nightWideHy, video: 'garden-night-wide-hy' },
+    },
+    dark: { bg: '#14221a', text: '#e9efe7', accent: '#a9c7a9' },
+    moodOf: 'garden-collection',
+    seconds: 26,
+    kind: 'concept',
+    tint: '#ccd6cc',
+    palette: ['#1c2a1d', '#799677', '#8a1f3a', '#d8cdb0'],
+  },
+  'tsaghkadzor-winter': {
+    key: 'mountain',
+    video: { en: 'mountain-en', ru: 'mountain-ru', hy: 'mountain-hy' },
+    screens: { en: 'mountain-en', ru: 'mountain-ru', hy: 'mountain-hy' },
+    cover: { en: mountainEn, ru: mountainRu, hy: mountainHy },
+    wide: {
+      en: { poster: wideEn, video: 'mountain-wide-en' },
+      // Полной русской записи с компьютера нет: пока картинка.
+      ru: { poster: wideRu, video: null },
+      hy: { poster: wideHy, video: 'mountain-wide-hy' },
+    },
+    dark: { bg: '#1c2e47', text: '#eaf2f8', accent: '#b6d6ea' },
+    seconds: 22,
+    kind: 'concept',
+    tint: '#dbe6ee',
+    palette: ['#cdd3d8', '#b6d6ea', '#5f7f9f', '#243b54'],
   },
   'normandy-garden': {
     key: 'garden',
@@ -127,4 +179,6 @@ export const projects = {
 export type ProjectId = keyof typeof projects;
 export const projectIds = Object.keys(projects) as ProjectId[];
 export const project = (id: ProjectId): Project => projects[id];
+/** Выпуски без настроений коллекции: обложка, «Работы», список на странице услуг. */
+export const listedIds = projectIds.filter((id) => !project(id).moodOf);
 export const isProject = (page: string): page is ProjectId => page in projects;
