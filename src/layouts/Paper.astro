@@ -3,6 +3,7 @@
 import '../styles/archive.css';
 import type { Lang, PageId } from '../i18n';
 import Head from './Head.astro';
+import Icons from './Icons.astro';
 
 interface Props {
   lang: Lang;
@@ -22,7 +23,7 @@ const { lang, page } = Astro.props;
         <meta name="robots" content="noindex" />
         <meta name="theme-color" content="#ede6d9" />
         <title>404 — Prologue Invites</title>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <Icons />
       </>
     )}
     <script is:inline>

@@ -1,5 +1,6 @@
 ---
 /** Содержимое `<head>` у страниц со своим адресом. */
+import Icons from './Icons.astro';
 import { content } from '../content';
 import { builtLangs, href, type Lang, type PageId } from '../i18n';
 import { linkImage, structuredData } from '../seo';
@@ -24,7 +25,7 @@ const locales = { en: 'en_US', ru: 'ru_RU', hy: 'hy_AM' };
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="theme-color" content={color} />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<Icons />
 
 <link rel="canonical" href={url} />
 {builtLangs.map((item) => <link rel="alternate" hreflang={item} href={absolute(href(item, page))} />)}
