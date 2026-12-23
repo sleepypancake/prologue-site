@@ -9,7 +9,7 @@ export const letter = {
   names: ['We are', 'your names'],
   place: ['We are getting married in', 'city or venue'],
   mail: { label: 'Your email', example: 'name@example.com', hint: 'we will write back here', error: 'There is a slip in the address. Have a look?' },
-  date: { label: 'Wedding date', undecided: 'not decided yet' },
+  date: { label: 'Wedding date', mask: 'dd.mm.yyyy', undecided: 'not decided yet' },
   wishes: { label: 'Your wishes', example: 'the place, the mood, a song you both love' },
   circle: 'circle one',
   design: { title: 'Which one?', items: ['Dusk', 'Mist', 'Night', 'help us choose'] },

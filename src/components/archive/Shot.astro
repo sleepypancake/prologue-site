@@ -8,7 +8,7 @@ interface Props { image: ImageMetadata; phone: ImageMetadata; alt: string; d: Pa
 const { image, phone, alt, d, m, at = '0 0', mat = '0 0', turn = 0, hung = false } = Astro.props;
 const [wide, narrow] = await Promise.all([getImage({ src: image, format: 'webp', quality: 80 }), getImage({ src: phone, format: 'webp', quality: 80 })]);
 ---
-<div class:list={['pale', 'shot', { hung }]} tabindex="0" style={`${vars({ w: [d[0], m[0]], h: [d[1], m[1]] })};--at:${at};--mat:${mat};rotate:${turn}deg`}>
+<div class:list={['photo', 'shot', { hung }]} style={`${vars({ w: [d[0], m[0]], h: [d[1], m[1]] })};--at:${at};--mat:${mat};rotate:${turn}deg`}>
   <picture><source media="(max-width:899px)" srcset={narrow.src} width={phone.width} height={phone.height} /><img src={wide.src} width={image.width} height={image.height} alt={alt} loading="lazy" decoding="async" /></picture>
 </div>
 <style>

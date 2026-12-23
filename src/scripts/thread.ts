@@ -54,7 +54,6 @@ function live(root: HTMLElement): void {
   let current = 0, goal = 0, speed = 0, armed = false, moved = false, last = 0, frame = 0;
   let born = performance.now();
   const typing = root.querySelector('.stage .typing') ? 2400 : 700;
-  let held: { element: Element; y: number; to: number; since: number } | null = null;
 
   const paint = (): void => {
     for (const { path, length, base } of lines) {
@@ -111,13 +110,6 @@ function live(root: HTMLElement): void {
     const time = Math.min(0.04, (now - last) / 1000 || 0.016);
     last = now;
     let again = false;
-    if (held) {
-      held.y += (held.to - held.y) * (calm.matches ? 1 : 1 - Math.exp(-time * 5));
-      const shift = held.element.getBoundingClientRect().top - held.y;
-      if (Math.abs(shift) > 0.5) scrollBy({ top: shift, behavior: 'instant' });
-      if (now - held.since < 1500) again = true;
-      else held = null;
-    }
     if (armed) {
       aim();
       const left = goal - current;
@@ -163,7 +155,6 @@ function live(root: HTMLElement): void {
     wake();
   });
   calm.addEventListener('change', start);
-  for (const name of ['wheel', 'touchmove']) addEventListener(name, () => { held = null; }, { passive: true });
 
   for (const thing of hanging) {
     const push = (force: number): void => {
@@ -176,15 +167,30 @@ function live(root: HTMLElement): void {
     thing.element.addEventListener('pointerdown', () => push(thing.reach * 3));
   }
 
-  // пока соседняя папка закрывается, открываемая не прыгает, а плавно встаёт в экран
-  for (const summary of all<HTMLElement>('.fold > summary')) summary.addEventListener('click', () => {
-    const fold = summary.parentElement as HTMLDetailsElement;
-    const inside = parseFloat(getComputedStyle(fold).getPropertyValue(phone.matches ? '--mh' : '--h')) * parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const y = summary.getBoundingClientRect().top;
-    const height = summary.offsetHeight + inside;
-    held = { element: summary, y, to: fold.open ? y : Math.min(y, Math.max(16, innerHeight - height - 24)), since: performance.now() };
-    wake();
-  });
+  // Открываемая папка плавно встаёт в экран. Прокрутка одна и родная: поправки на каждом кадре в Safari дрожат.
+  const folds = all<HTMLDetailsElement>('details.fold');
+  for (const fold of folds) {
+    const summary = fold.querySelector<HTMLElement>(':scope > summary')!;
+    summary.addEventListener('click', () => {
+      const y = summary.getBoundingClientRect().top;
+      for (const other of folds) if (other.open) {
+        // Safari прячет содержимое в начале закрытия, а не в конце: держим его видимым, пока папка едет
+        other.classList.add('closing');
+        setTimeout(() => other.classList.remove('closing'), 900);
+        // папка выше закрывается сразу, иначе нажатая уедет из-под пальца
+        if (other.compareDocumentPosition(fold) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          other.classList.add('snap');
+          other.open = false;
+          scrollBy({ top: summary.getBoundingClientRect().top - y, behavior: 'instant' });
+          requestAnimationFrame(() => other.classList.remove('snap'));
+        }
+      }
+      if (fold.open) return;
+      const inside = parseFloat(getComputedStyle(fold).getPropertyValue(phone.matches ? '--mh' : '--h')) * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const top = Math.min(y, Math.max(16, innerHeight - summary.offsetHeight - inside - 24));
+      if (y - top > 1) scrollBy({ top: y - top, behavior: calm.matches ? 'instant' : 'smooth' });
+    });
+  }
 
   // цветная картинка грузится, только когда на отпечаток посмотрели
   for (const print of all<HTMLElement>('.print')) {

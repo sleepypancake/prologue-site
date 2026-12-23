@@ -9,7 +9,7 @@ export const letter = {
   names: ['Մենք', 'ձեր անունները'],
   place: ['Մեր հարսանիքը կլինի', 'քաղաքը կամ վայրը'],
   mail: { label: 'Ձեր էլ. հասցեն', example: 'name@example.com', hint: 'այստեղ կպատասխանենք', error: 'Կարծես հասցեում վրիպակ կա։ Կնայե՞ք։' },
-  date: { label: 'Հարսանիքի օրը', undecided: 'դեռ չենք որոշել' },
+  date: { label: 'Հարսանիքի օրը', mask: 'օօ.աա.տտտտ', undecided: 'դեռ չենք որոշել' },
   wishes: { label: 'Ձեր ցանկությունները', example: 'վայրը, տրամադրությունը, սիրելի երգը' },
   circle: 'ընտրեք մեկը',
   design: { title: 'Ո՞րը', items: ['Dusk', 'Mist', 'Night', 'օգնեք ընտրել'] },

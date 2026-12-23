@@ -9,7 +9,7 @@ export const letter = {
   names: ['Мы', 'ваши имена'],
   place: ['Свадьба будет здесь:', 'город или площадка'],
   mail: { label: 'Ваша почта', example: 'name@example.com', hint: 'сюда мы ответим', error: 'Кажется, в адресе опечатка. Посмотрите?' },
-  date: { label: 'Дата свадьбы', undecided: 'ещё не решили' },
+  date: { label: 'Дата свадьбы', mask: 'дд.мм.гггг', undecided: 'ещё не решили' },
   wishes: { label: 'Ваши пожелания', example: 'место, настроение, любимая песня' },
   circle: 'обведите',
   design: { title: 'Какой?', items: ['Dusk', 'Mist', 'Night', 'помогите выбрать'] },

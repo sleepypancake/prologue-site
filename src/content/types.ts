@@ -292,7 +292,8 @@ export interface LetterText {
   names: Pair;
   place: Pair;
   mail: { label: string; example: string; hint: string; error: string };
-  date: { label: string; undecided: string };
+  /** `mask` — подсказка в пустом поле даты. */
+  date: { label: string; mask: string; undecided: string };
   wishes: { label: string; example: string };
   circle: string;
   /** Dusk, Mist, Night, помочь выбрать. */

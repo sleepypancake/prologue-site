@@ -2,7 +2,7 @@
 /** Магазин ready to wear: большая бирка, дизайны на верёвке, чек, вопросы, карточка заказа. */
 import clip from '../../assets/archive/bits/peony.webp';
 import foxglove from '../../assets/archive/bits/foxglove.webp';
-import { nameShape, vars } from '../../archive/geometry';
+import { gardenCloths, nameShape, vars } from '../../archive/geometry';
 import { letterHeight } from '../../archive/letter';
 import { desktop, phone } from '../../archive/store-threads';
 import { content } from '../../content';
@@ -45,9 +45,9 @@ const h2 = 'line-height:1.15;margin-bottom:1.4rem';
 const [tall, mtall] = letterHeight.order[lang];
 
 const goods = [
-  { name: 'Dusk', key: 'dusk', page: 'garden-collection', time: '18:00', silk: ['#5c2c3c', '#af8888', '#5c4b42', '#d3c3a9'], d: [218, 298], m: [110, 222], turn: -0.8 },
-  { name: 'Mist', key: 'mist', page: 'garden-mist', time: '07:00', silk: ['#c7d4c0', '#819479', '#737b69', '#f0eee2'], d: [614, 284], m: [280, 684], turn: 0.7 },
-  { name: 'Night', key: 'night', page: 'garden-night', time: '23:00', silk: ['#2c381f', '#5a7454', '#7e8f75', '#c1c2b0'], d: [1010, 284], m: [110, 1146], turn: -0.6 },
+  { name: 'Dusk', key: 'dusk', page: 'garden-collection', time: '18:00', silk: ['#5c2c3c', '#af8888', '#5c4b42', '#d3c3a9'], d: [218, 298], m: [110, 222], turn: -0.8, tilt: 5 },
+  { name: 'Mist', key: 'mist', page: 'garden-mist', time: '07:00', silk: ['#c7d4c0', '#819479', '#737b69', '#f0eee2'], d: [614, 284], m: [280, 684], turn: 0.7, tilt: 3 },
+  { name: 'Night', key: 'night', page: 'garden-night', time: '23:00', silk: ['#2c381f', '#5a7454', '#7e8f75', '#c1c2b0'], d: [1010, 284], m: [110, 1146], turn: -0.6, tilt: 6 },
 ] as const;
 const nametags = [{ w: 196, h: 78, only: 'only-d' }, { w: 156, h: 66, only: 'only-m' }];
 const [one, two, three, four] = questions.items;
@@ -90,7 +90,7 @@ const free = [{ d: [760, 90], m: [300, 64], turn: 1.2, text: next.free }, { d: [
       <Text look="book" size={21} msize={19} text={rail.text} style={muted} />
     </At>
     <At d={[900, 96, 270]}><Text look="typed" size={13} text={rail.caption} style={muted} /></At>
-    {goods.map(({ name, key, page, time, silk, d, m, turn }, i) => {
+    {goods.map(({ name, key, page, time, silk, d, m, turn, tilt }, i) => {
       const right = m[0] > 195;
       const { line, alt } = text.goods[i]!;
       return (
@@ -98,8 +98,8 @@ const free = [{ d: [760, 90], m: [300, 64], turn: 1.2, text: next.free }, { d: [
           <Sway d={d} m={m} turn={turn} swing={3}>
             <At d={[-103, -3]} m={[-75, -3]}><Print name={`${key}-${lang}`} alt={alt} d={[206, 425]} m={[150, 310]} /></At>
             <At d={[-8, -52]} m={[-8, -50]}><Pin edge={49} /></At>
-            <At d={[14, 322]} m={[right ? -80 : -40, 236]} turn={-5}>
-              <svg class="string" aria-hidden="true" viewBox="0 0 10 10"><path d="M0 0 C-20 -8 -34 -26 -30 -46 C-24 -60 -8 -34 0 0" fill="none" stroke="#982c25" stroke-width="1.6" /></svg>
+            <At d={[-80, 330]} m={[-52, 232]} turn={tilt}>
+              <svg class="string" aria-hidden="true" viewBox="0 0 10 10"><path d="M0 0 C-14 -2 -30 -8 -39 -20" /></svg>
               {nametags.map(({ w, h, only }) => (
                 <div class={`nametag ${only}`}>
                   <Cut id={`name-${key}-${only}`} shape={nameShape(w, h)} w={w} h={h} color="#fbf7ee" style={`padding:${h > 70 ? '1rem 1rem 0 3rem' : '.8rem .8rem 0 2.8rem'}`}>
@@ -109,10 +109,11 @@ const free = [{ d: [760, 90], m: [300, 64], turn: 1.2, text: next.free }, { d: [
                   </Cut>
                 </div>
               ))}
+              <svg class="string" aria-hidden="true" viewBox="0 0 10 10"><path d="M0 1 C-7 -8 -26 -20 -39 -37" /><circle r="2.2" /></svg>
             </At>
           </Sway>
           <At d={[d[0] - 103, d[1] + 450, 290]} m={[right ? 24 : 206, m[1] + 18, 162]}>
-            <div class="light"><Text look="typed" size={22} msize={21} text={time} style="line-height:1.2" /><span class="silk" aria-hidden="true">{silk.map((color) => <span class="paper-texture" style={`background-color:${color}`} />)}</span></div>
+            <div class="light"><Text look="typed" size={22} msize={21} text={time} style="line-height:1.2" /><span class="silk" aria-hidden="true">{silk.map((color, k) => <span class={`cloth ${gardenCloths[k]}`} style={`background-color:${color}`} />)}</span></div>
             <Text look="book" as="h3" size={28} msize={24} text={`Garden ${name}`} style="line-height:1.2;margin:.4rem 0 .6rem" />
             <Text look="book" size={19} msize={17.5} text={line} style={`${muted};line-height:1.35`} />
           </At>
@@ -122,7 +123,7 @@ const free = [{ d: [760, 90], m: [300, 64], turn: 1.2, text: next.free }, { d: [
         </Pop>
       );
     })}
-    <At m={[190, 1572, 170]}><Text look="typed" size={12.5} text={rail.caption.split('. ')[0]!.replace(/[.։]?$/, lang === 'hy' ? '։' : '.')} style={muted} /></At>
+    <At m={[190, 1572, 170]}><Text look="typed" size={12.5} text={rail.caption} style={muted} /></At>
   </Stage>
 
   <Stage d={540} m={640}>
@@ -219,14 +220,18 @@ const free = [{ d: [760, 90], m: [300, 64], turn: 1.2, text: next.free }, { d: [
   dl, dd { margin: 0; }
   .care div { display: grid; grid-template-columns: 9.6rem 1fr; align-items: baseline; padding: 1rem 0 0.7rem; border-top: 1px solid rgba(38, 32, 27, 0.28); line-height: 1.25; }
   .flower { display: block; width: 10rem; height: auto; filter: saturate(0.8) drop-shadow(1px 3px 2px rgba(50, 28, 16, 0.25)); }
-  .string { position: absolute; left: 1.5rem; top: 3.9rem; width: 1rem; height: 1rem; overflow: visible; }
+  /* нитка продета в дырочку и обёрнута вокруг края снимка: одна прядь под биркой, другая сверху */
+  .string { position: absolute; left: 1.6rem; top: 3.9rem; width: 1rem; height: 1rem; overflow: visible; pointer-events: none; }
+  .string path { fill: none; stroke: var(--red); stroke-width: 1.6; filter: drop-shadow(0 1px 1px rgba(50, 28, 16, 0.4)); }
+  .string circle { fill: var(--red); }
   .nametag { filter: drop-shadow(0 1px 1px rgba(60, 40, 20, 0.3)) drop-shadow(0 7px 8px rgba(60, 40, 20, 0.24)); }
   .hole { position: absolute; left: 1rem; top: 50%; width: 1rem; height: 1rem; margin-top: -0.6rem; border: 1px solid #9a8d7c; border-radius: 50%; background: #cdbfa9; }
   .label { display: block; color: var(--red); font-size: 1.15rem; line-height: 1.3; }
   .out { display: block; overflow: hidden; color: var(--blue-ink); font-size: calc(2.1rem * var(--fit, 1)); line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; rotate: none; }
+  .out:global(.two) { height: 4.6rem; line-height: 1.2; white-space: normal; text-wrap: balance; }
   .light { display: flex; justify-content: space-between; align-items: center; }
   .silk { display: flex; padding-right: 0.6rem; }
-  .silk span { width: 2.6rem; height: 2.6rem; margin-right: -0.6rem; border-radius: 50%; background-blend-mode: multiply; box-shadow: 0 1px 2px rgba(60, 40, 20, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
+  .silk span { width: 2.6rem; height: 2.6rem; margin-right: -0.6rem; border-radius: 50%; box-shadow: 0 1px 2px rgba(60, 40, 20, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
   .buy { display: flex; align-items: center; gap: 2.2rem; }
   .buy .button { padding: 1.5rem 2rem 1.2rem; font-size: 1.4rem; }
   .buy > :global(.t) { margin-left: auto; }
@@ -246,6 +251,7 @@ const free = [{ d: [760, 90], m: [300, 64], turn: 1.2, text: next.free }, { d: [
     .care div { grid-template-columns: 7.4rem 1fr; padding: 0.8rem 0 0.5rem; }
     .string { top: 3.3rem; }
     .out { font-size: calc(1.7rem * var(--fit, 1)); }
+    .out:global(.two) { height: 3.7rem; }
     .label { font-size: 1.1rem; }
     .light { display: block; }
     .silk { margin-top: 0.8rem; }

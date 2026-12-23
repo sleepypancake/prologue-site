@@ -157,5 +157,10 @@ export function deckle(w: number, h: number, seed: number, jag = 1.4, torn = 0):
 }
 
 /** Именная бирка сбоку: слева клин с дырочкой. */
+/** Ткани образцов по порядку: глянцевые чередуются с матовыми. */
+type Cloth = 'satin' | 'satin-soft' | 'matte' | 'linen';
+export const cloths: readonly Cloth[] = ['satin', 'matte', 'satin-soft', 'matte'];
+/** Саду к лицу лён. */
+export const gardenCloths: readonly Cloth[] = ['satin', 'linen', 'satin-soft', 'matte'];
 export const nameShape = (w: number, h: number): string =>
   `M22 0 H${w - 6} Q${w} 0 ${w} 6 V${h - 6} Q${w} ${h} ${w - 6} ${h} H22 L0 ${h - 20} V20 Z`;
