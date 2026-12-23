@@ -93,7 +93,6 @@ export const prices = {
   contact: {
     title: 'Not sure which one?',
     text: 'A date and a place are enough to begin. We will suggest, and say so if the smaller one is enough.',
-    cta: 'write to us',
     planners: 'Do you plan weddings for others?',
     plannersLink: 'There is a separate page for agencies and studios',
   },

@@ -1,5 +1,6 @@
 /** Красная нить страницы «Все истории». */
 import { threads } from './geometry';
+import { letterThread } from './letter';
 
 export const desktop = threads(
   {
@@ -9,7 +10,7 @@ export const desktop = threads(
     normandy: { height: 720, points: [[1040, 0], [1140, 70], [1200, 200], [1190, 460], [1080, 650], [840, 676], [650, 664], [600, 720]] },
     sevan: { height: 660, points: [[600, 0], [650, 70], [662, 280], [640, 470], [520, 590], [280, 610], [140, 660]] },
     guide: { height: 500, points: [[140, 0], [90, 80], [72, 230], [84, 380], [110, 500]] },
-    contact: { height: 620, bow: { x: 330, y: 270, size: 1 }, points: [[110, 0], [128, 90], [170, 220]] },
+    contact: letterThread(110, 12).d,
   },
   101,
 );
@@ -22,7 +23,7 @@ export const phone = threads(
     normandy: { height: 1160, points: [[200, 0], [60, 56], [10, 180], [12, 440], [8, 780], [20, 1060], [200, 1160]] },
     sevan: { height: 1060, points: [[200, 0], [330, 60], [380, 180], [376, 480], [381, 780], [330, 990], [200, 1060]] },
     guide: { height: 900, points: [[200, 0], [60, 30], [10, 140], [8, 460], [10, 760], [12, 900]] },
-    contact: { height: 760, bow: { x: 150, y: 84, size: 0.8 }, points: [[12, 0], [14, 50], [28, 110]] },
+    contact: letterThread(110, 12).m,
   },
   201,
 );

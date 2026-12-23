@@ -4,12 +4,11 @@ import { desktop, phone } from '../../archive/work-threads';
 import { content } from '../../content';
 import { href, type Lang } from '../../i18n';
 import { project } from '../../projects';
-import { contacts } from '../../site';
 import Arrow from '../archive/Arrow.astro';
 import At from '../archive/At.astro';
 import Card from '../archive/Card.astro';
 import Clip from '../archive/Clip.astro';
-import Footer from '../archive/Footer.astro';
+import Contact from '../archive/Contact.astro';
 import Head from '../archive/Head.astro';
 import Pop from '../archive/Pop.astro';
 import Print from '../archive/Print.astro';
@@ -119,15 +118,7 @@ const labels = text.rows.map(([number, , kind]) => ({ number, kind }));
 </main>
 
 <footer>
-  <Stage id="contact" d={620} m={lang === 'hy' ? 700 : 640}>
-    <Thread d={desktop.contact} m={phone.contact} />
-    <At d={[600, 90, 500]} m={[30, 180, 322]}>
-      <Text look="book" as="h2" size={36} msize={30} text={contact.title} style="line-height:1.15;margin-bottom:1.4rem" />
-      <Text look="book" size={21} msize={19} text={contact.text} style="line-height:1.42;margin-bottom:2.6rem" />
-      <a class="button" href={contacts.instagram!}>{contact.cta}</a>
-    </At>
-    <Footer lang={lang} d={504} m={420} />
-  </Stage>
+  <Contact lang={lang} d={desktop.contact} m={phone.contact} title={contact.title} paragraphs={[contact.text]} words={{ en: 168, ru: 142, hy: 212 }[lang]} />
 </footer>
 
 <style>

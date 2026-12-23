@@ -8,6 +8,7 @@ import { gardenMist } from './garden-mist';
 import { gardenNight } from './garden-night';
 import { home } from './home';
 import { lakeSevan } from './lake-sevan';
+import { letter } from './letter';
 import { normandyGallery } from './normandy-gallery';
 import { normandyGarden } from './normandy-garden';
 import { prices } from './prices';
@@ -19,6 +20,7 @@ import { work } from './work';
 
 export const hy = {
   common,
+  letter,
   home,
   prices,
   garden,

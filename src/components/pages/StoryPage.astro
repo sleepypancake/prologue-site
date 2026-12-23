@@ -4,11 +4,11 @@ import type { ImageMetadata } from 'astro';
 import map from '../../assets/archive/bits/map.svg';
 import { vars } from '../../archive/geometry';
 import { storyThreads } from '../../archive/story-threads';
+import { letterHeight } from '../../archive/letter';
 import { content } from '../../content';
 import type { StoryText } from '../../content/types';
 import { href, type Lang } from '../../i18n';
 import { project as projectOf, type StoryId } from '../../projects';
-import { contacts } from '../../site';
 import Arrow from '../archive/Arrow.astro';
 import At from '../archive/At.astro';
 import Chips from '../archive/Chips.astro';
@@ -18,6 +18,7 @@ import Folder from '../archive/Folder.astro';
 import Footer from '../archive/Footer.astro';
 import Head from '../archive/Head.astro';
 import Pale from '../archive/Pale.astro';
+import LetterForm from '../archive/LetterForm.astro';
 import Pop from '../archive/Pop.astro';
 import Print from '../archive/Print.astro';
 import Reel from '../archive/Reel.astro';
@@ -33,7 +34,7 @@ interface Props {
 }
 
 const { lang, page } = Astro.props;
-const { common, stories: shared, home: { stories }, prices } = content[lang];
+const { common, stories: shared, home: { stories }, prices, letter } = content[lang];
 const text: StoryText = content[lang][page];
 const project = projectOf(page);
 const { d, m } = storyThreads(page);
@@ -46,8 +47,7 @@ const h2 = 'line-height:1.15;margin-bottom:1.4rem';
 const CREAM = '#e6dcc8';
 const WINE = '#7f241f';
 const RED = '#982c25';
-/** Пока нет форм, кнопки ведут в Instagram. */
-const write = contacts.instagram!;
+const [tall, mtall] = letterHeight.folder[lang];
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/screens/*.jpg', { eager: true });
 const screens = text.captions.map((_, i) => files[`../../assets/screens/${project.screens[lang]}-${i + 1}.jpg`]!.default);
@@ -182,11 +182,12 @@ const msuits = page === 'normandy-gallery' ? 364 : 420;
   <section aria-label={common.footer.stories}>
     {shelf.map(({ to, id, ...folder }) => <Folder id={`shelf-${id}`} {...folder} href={to} />)}
     <div id="contact">
-      <Folder id="yours" name={stories.yours.tab} number={labels.next} count={labels.empty} left={800} mleft={176} h={230} mh={260} color={RED} under={CREAM} light last fixed>
-        <At d={[56, -6, 560]} m={[20, 0, 330]}>
-          <Text look="book" as="h2" size={30} msize={24} text={text.yours} style="line-height:1.25;margin-bottom:2.2rem" />
-          <a class="button cream" href={write}>{shared.write}</a>
+      <Folder id="yours" name={stories.yours.tab} number={labels.next} count={labels.empty} left={800} mleft={176} h={tall + 60} mh={mtall + 190} color={RED} under={CREAM} light last fixed>
+        <At d={[56, -6, 440]} m={[20, 0, 330]}>
+          <Text look="book" as="h2" size={34} msize={24} text={text.yours} style="line-height:1.25" />
+          <div class="must only-d"><Text look="hand" size={24} turn={-5} text={letter.must} /><Arrow path="M2 10 C26 24 54 26 88 14 M74 4 L89 14 L78 28" w={96} h={40} cream /></div>
         </At>
+        <At d={[630, -40]} m={[24, 124]}><LetterForm lang={lang} /></At>
       </Folder>
     </div>
   </section>
@@ -208,6 +209,6 @@ const msuits = page === 'normandy-gallery' ? 364 : 420;
   .swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 2rem; width: 32rem; margin: 2.4rem 0 0; padding: 0; list-style: none; }
   .swatches li { display: flex; align-items: center; gap: 1rem; }
   .swatches li > span:first-child { flex: none; width: 4.4rem; height: 4.4rem; border-radius: 0.6rem; }
-  .cream { background: var(--cream); color: var(--ink); }
+  .must { display: flex; gap: 2.4rem; align-items: center; margin: 6rem 0 0 5rem; }
   @media (max-width: 899px) { .swatches { width: 30rem; gap: 1.2rem 1.4rem; margin-top: 1.8rem; } }
 </style>

@@ -42,6 +42,5 @@ export const garden = {
   placeholders: 'вместо фото заглушки',
   theirs: 'ваши\nи гостей',
   replies: { alt: 'Ответы гостей в Prologue Studio, демо-данные', caption: 'Prologue Studio, демо-данные' },
-  write: 'написать нам',
   prices: 'сравнить цены',
 } satisfies GardenShared;

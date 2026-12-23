@@ -1,29 +1,24 @@
 /**
- * Магазин: имена с большой бирки пишутся на бирках дизайнов и в карточке заказа,
- * туда же попадает выбранный дизайн. Всё остаётся на странице: ничего не отправляется
- * и не запоминается.
+ * Магазин: имена с большой бирки пишутся на бирках дизайнов и в карточке заказа, и обратно.
+ * Остаётся на странице, пока пара сама не отправит письмо.
  */
-const input = document.querySelector<HTMLInputElement>('[data-names]');
+const inputs = [...document.querySelectorAll<HTMLInputElement>('[data-names]')];
 const outs = [...document.querySelectorAll<HTMLElement>('[data-nameout]')].map((element) => ({ element, usual: element.textContent ?? '' }));
+const labels = [...document.querySelectorAll<HTMLElement>('[data-named]')].map((element) => ({ element, usual: element.textContent ?? '' }));
 
-const write = (): void => {
-  const names = input?.value.trim() ?? '';
+const write = (names: string): void => {
   for (const { element, usual } of outs) {
     element.textContent = names || usual;
-    element.classList.toggle('filled', names !== '');
     // длинные имена пишутся мельче, чтобы поместились на бирку
     element.style.setProperty('--fit', String(Math.min(1, Math.max(0.6, 14 / (names || usual).length))));
   }
+  for (const { element, usual } of labels) element.textContent = (names && element.dataset['named']) || usual;
 };
-input?.addEventListener('input', write);
-write();
-
-const chosen = document.querySelector<HTMLElement>('[data-pickout]');
-for (const link of document.querySelectorAll<HTMLElement>('[data-pick]'))
-  link.addEventListener('click', () => {
-    if (!chosen) return;
-    chosen.textContent = link.dataset['pick'] ?? '';
-    chosen.classList.add('filled');
+for (const input of inputs)
+  input.addEventListener('input', () => {
+    for (const other of inputs) if (other !== input) other.value = input.value;
+    write(input.value.trim());
   });
+write(inputs.find(({ value }) => value)?.value.trim() ?? '');
 
 export {};

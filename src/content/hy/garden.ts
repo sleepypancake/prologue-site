@@ -42,6 +42,5 @@ export const garden = {
   placeholders: 'լուսանկարների փոխարեն պայմանական նկարներ',
   theirs: 'ձերը\nև հյուրերինը',
   replies: { alt: 'Հյուրերի պատասխանները Prologue Studio-ում, դեմո տվյալներ', caption: 'Prologue Studio, դեմո տվյալներ' },
-  write: 'գրել մեզ',
   prices: 'համեմատել գները',
 } satisfies GardenShared;

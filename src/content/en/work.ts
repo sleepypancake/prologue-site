@@ -51,7 +51,6 @@ export const work = {
   },
   contact: {
     title: 'Tell us your story',
-    text: 'To order a wedding invitation website, write to us: your names, the date and the place.',
-    cta: 'write to us',
+    text: 'To order a wedding invitation website, leave your email and a few words about the day.',
   },
 } satisfies WorkText;

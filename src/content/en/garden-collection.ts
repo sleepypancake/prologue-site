@@ -44,7 +44,7 @@ export const gardenCollection = {
     title: 'Dreaming of a garden?',
     paragraphs: [
       'It suits a wedding outdoors or among greenery: a courtyard, a house with a terrace, a restaurant under old trees.',
-      'Tell us your names, the date and the place, and we will show you which mood suits your day.',
+      'Tell us about your day, and we will show you which mood suits it.',
     ],
   },
 } satisfies GardenText;

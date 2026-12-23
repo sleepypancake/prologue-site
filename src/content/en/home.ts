@@ -138,9 +138,7 @@ export const home = {
   prices: { title: 'Three ways to begin', line: 'ready to wear, made to measure, full editorial', link: 'see prices' },
   last: {
     page: 'Last page',
-    rows: [['From', 'the two of you'], ['When', 'one day in June'], ['Where', 'anywhere in the world']],
     title: 'Tell us your story',
-    text: 'To order a wedding invitation website, write to us: your names, the date and the place. We answer with the first ideas.',
-    cta: 'write to us',
+    text: 'To order a wedding invitation website, leave your email and a few words about the day. We answer with the first ideas.',
   },
 } satisfies HomeText;

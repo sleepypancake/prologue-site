@@ -1,5 +1,6 @@
 /** Красная нить страниц Garden: у коллекции и у каждого настроения свой набор блоков. */
 import { threads, type DrawnSegment, type Segment } from './geometry';
+import { letterThread } from './letter';
 
 const top = {
   d: { height: 800, dots: [[480, 214]], points: [[480, 214], [540, 166], [680, 152], [850, 176], [1050, 150], [1200, 190], [1232, 340], [1200, 560], [1060, 690], [900, 800]] },
@@ -18,12 +19,6 @@ const idea = (from: number, mfrom: number) =>
     d: { height: 640, points: [[from, 0], [1090, 60], [1180, 200], [1176, 420], [1070, 580], [900, 640]] },
     m: { height: 960, points: [[mfrom, 0], [372, 60], [380, 260], [374, 520], [380, 840], [300, 960]] },
   }) satisfies Record<string, Segment>;
-const contact = (from: number, mfrom: number) =>
-  ({
-    d: { height: 700, bow: { x: 330, y: 250, size: 1 }, points: [[from, 0], [150, 60], [120, 150]] },
-    m: { height: 800, bow: { x: 150, y: 84, size: 0.8 }, points: [[mfrom, 0], [36, 26], [24, 100]] },
-  }) satisfies Record<string, Segment>;
-
 type Part = 'top' | 'moods' | 'idea' | 'guests' | 'photos' | 'studio' | 'others' | 'contact';
 const draw = (parts: Partial<Record<Part, Segment>>, seed: number): Partial<Record<Part, DrawnSegment>> => threads(parts as Record<Part, Segment>, seed);
 
@@ -42,7 +37,7 @@ const collection = (side: 'd' | 'm') =>
         side === 'd'
           ? { height: 600, points: [[580, 0], [540, 70], [552, 260], [530, 460], [400, 560], [240, 600]] }
           : { height: 780, points: [[300, 0], [60, 24], [8, 84], [8, 400], [8, 680], [60, 780]] },
-      contact: contact(240, 60)[side],
+      contact: letterThread(240, 60)[side],
     },
     side === 'd' ? 111 : 211,
   );
@@ -59,7 +54,7 @@ const mood = (side: 'd' | 'm', album: boolean) =>
         side === 'd'
           ? { height: 800, points: [album ? [580, 0] : [1100, 0], album ? [600, 50] : [900, 34], [700, 110], [840, 124], [1000, 100], [1150, 140], [1216, 300], [1200, 580], [1080, 728], [800, 762], [420, 754], [240, 800]] }
           : { height: 990, points: [album ? [300, 0] : [200, 0], [360, 24], [376, 130], [280, 196], [110, 210], [14, 290], [10, 460], [130, 576], [290, 590], [376, 660], [380, 860], [200, 990]] },
-      contact: contact(240, 200)[side],
+      contact: letterThread(240, 200)[side],
     },
     side === 'd' ? 121 : 221,
   );

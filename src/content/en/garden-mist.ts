@@ -40,7 +40,7 @@ export const gardenMist = {
     title: 'Dreaming of a garden in the fog?',
     paragraphs: [
       'A morning ceremony, a lunch in the garden, a wedding in spring or early summer: anywhere the light is soft and the day is open. The pale glass keeps the page airy, so the flowers and the names do the talking.',
-      'Tell us your names, the date and the place, and we will show you which mood suits your day.',
+      'Tell us about your day, and we will show you which mood suits it.',
     ],
   },
 } satisfies GardenText;

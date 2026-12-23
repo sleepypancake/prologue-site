@@ -5,6 +5,12 @@ export const contacts: Record<'instagram' | 'whatsapp' | 'telegram', string | nu
   telegram: null, // нужно имя от владелицы
 };
 
+/**
+ * Куда уходят письма с формы: адрес сервиса из `letters/`, например
+ * 'https://….up.railway.app/letter'. Пока здесь `null`, выкладка останавливается.
+ */
+export const lettersUrl: string | null = null;
+
 export const instagramHandle = '@prologue.invites';
 export const storeUrl = 'https://prologueinvites.store';
 

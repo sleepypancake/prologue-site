@@ -30,7 +30,7 @@ export const gardenNight = {
     title: 'Dreaming of a garden at night?',
     paragraphs: [
       'An evening wedding, a dinner under string lights, a late party in a garden or a courtyard: anywhere the day turns into night. On the dark arches the white script glows, so the invitation feels like a lantern in the garden.',
-      'Tell us your names, the date and the place, and we will show you which mood suits your day.',
+      'Tell us about your day, and we will show you which mood suits it.',
     ],
   },
 } satisfies GardenText;

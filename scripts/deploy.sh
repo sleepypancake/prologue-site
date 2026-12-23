@@ -36,6 +36,11 @@ if ! printf '%s' "$folder" | grep -Eq '^[A-Za-z0-9_./-]+$' || [ "$folder" = / ] 
 fi
 
 cd "$(dirname "$0")/.."
+# Без адреса сервиса письма с формы не доходят: такой сайт не выкладываем (letters/README.md).
+if [ "$check_only" = 0 ] && ! grep -Eq "lettersUrl: string \| null = 'https://" src/site.ts; then
+  echo "В src/site.ts не указан lettersUrl: письма с сайта некуда отправлять. Выкладка остановлена." >&2
+  exit 1
+fi
 pnpm build
 
 work=$(mktemp -d)

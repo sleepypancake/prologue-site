@@ -21,7 +21,7 @@ export const readyToWear = {
     ],
     note: 'write your names here\nand look at the tags below',
   },
-  demo: 'Ani & David',
+  wear: { label: 'wear it', when: ['to dinner', 'barefoot', 'until dawn'] },
   rail: {
     title: 'On the rail now',
     text: 'Three designs from the Garden Collection. The sections are the same, only the light changes.',
@@ -89,9 +89,7 @@ export const readyToWear = {
   order: {
     card: 'Order card',
     title: 'Make it yours',
-    text: 'Send us these three lines. We will write back with what else we need and how to pay. Nothing is charged here.',
-    rows: [['design', 'Dusk, Mist or Night'], ['names', 'your names'], ['day', 'the date and the city']],
-    write: 'write to us',
-    note: 'the design you choose\nis written in here',
+    text: 'Choose a design and leave your email. We will write back with what we need from you and how to pay. Nothing is charged here.',
+    note: 'the design you chose\nis already circled',
   },
 } satisfies StoreText;

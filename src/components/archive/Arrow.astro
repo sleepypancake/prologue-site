@@ -1,7 +1,7 @@
 ---
 /** Стрелка от руки. Размер поля — в точках макета. */
 import { u } from '../../archive/geometry';
-interface Props { path: string; w: number; h: number; red?: boolean }
-const { path, w, h, red = false } = Astro.props;
+interface Props { path: string; w: number; h: number; red?: boolean; cream?: boolean }
+const { path, w, h, red = false, cream = false } = Astro.props;
 ---
-<svg aria-hidden="true" viewBox={`0 0 ${w} ${h}`} style={`display:block;overflow:visible;width:${u(w)};height:${u(h)}`}><path d={path} fill="none" stroke={red ? '#982c25' : '#26201b'} stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+<svg aria-hidden="true" viewBox={`0 0 ${w} ${h}`} style={`display:block;overflow:visible;width:${u(w)};height:${u(h)}`}><path d={path} fill="none" stroke={red ? '#982c25' : cream ? '#f3ebdd' : '#26201b'} stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>

@@ -7,6 +7,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 
 const files: Record<string, string> = {
   common: 'Общие подписи и кнопки',
+  letter: 'Письмо-форма',
   home: 'Главная',
   prices: 'Цены',
   'ready-to-wear': 'Магазин ready to wear',

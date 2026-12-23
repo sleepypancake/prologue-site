@@ -1,5 +1,6 @@
 /** Красная нить страницы цен. */
 import { threads } from './geometry';
+import { letterThread } from './letter';
 
 export const desktop = threads(
   {
@@ -8,7 +9,7 @@ export const desktop = threads(
     table: { height: 820, points: [[690, 0], [860, 56], [1090, 70], [1200, 140], [1222, 330], [1206, 560], [1150, 720], [930, 770], [690, 820]] },
     paper: { height: 600, points: [[690, 0], [620, 60], [640, 200], [660, 360], [600, 500], [610, 600]] },
     questions: { height: 440, points: [[610, 0], [560, 40], [330, 40], [130, 70], [90, 200], [110, 340], [150, 440]] },
-    contact: { height: 640, bow: { x: 240, y: 330, size: 1 }, points: [[150, 0], [96, 50], [70, 160], [90, 300]] },
+    contact: letterThread(150, 60).d,
   },
   41,
 );
@@ -22,7 +23,7 @@ export const phone = threads(
     table: { height: 980, points: [[360, 0], [377, 80], [381, 300], [380, 640], [376, 880], [360, 980]] },
     paper: { height: 770, points: [[360, 0], [374, 120], [368, 300], [376, 480], [366, 640], [372, 770]] },
     questions: { height: 640, points: [[372, 0], [364, 200], [372, 420], [340, 570], [200, 600], [60, 640]] },
-    contact: { height: 640, bow: { x: 150, y: 62, size: 0.8 }, points: [[60, 0], [24, 34], [22, 90]] },
+    contact: letterThread(150, 60).m,
   },
   51,
 );

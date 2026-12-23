@@ -5,9 +5,9 @@ import replies from '../../assets/archive/bits/stRep.webp';
 import { Image } from 'astro:assets';
 import { vars, type Spot } from '../../archive/geometry';
 import { desktop, phone } from '../../archive/home-threads';
+import { letterHeight } from '../../archive/letter';
 import { content } from '../../content';
 import { href, type Lang } from '../../i18n';
-import { contacts } from '../../site';
 import Arrow from '../archive/Arrow.astro';
 import At from '../archive/At.astro';
 import Clip from '../archive/Clip.astro';
@@ -15,6 +15,7 @@ import Footer from '../archive/Footer.astro';
 import Folder from '../archive/Folder.astro';
 import Hang from '../archive/Hang.astro';
 import Languages from '../archive/Languages.astro';
+import LetterForm from '../archive/LetterForm.astro';
 import Pop from '../archive/Pop.astro';
 import Print from '../archive/Print.astro';
 import Stage from '../archive/Stage.astro';
@@ -30,8 +31,8 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const { common, home: text } = content[lang];
-const { cover, letter, photos, ready, stories, process, prices, last } = text;
+const { common, home: text, letter: letterText } = content[lang];
+const { cover, letter, photos, ready, stories, process, prices } = text;
 /** Русский и армянский длиннее английского: где тесно, у них чуть другие места. */
 const en = lang === 'en';
 const muted = 'color:var(--muted)';
@@ -40,8 +41,7 @@ const CREAM = '#e6dcc8';
 const WINE = '#7f241f';
 const RED = '#982c25';
 
-/** Пока нет форм, кнопки ведут в Instagram. */
-const writeHref = contacts.instagram!;
+const [tall, mtall] = letterHeight.last[lang];
 const anchors = ['#letter', '#ready-to-wear', '#stories', '#process', '#prices', '#contact'];
 
 const moods = [
@@ -65,7 +65,6 @@ const strips = [
   { d: [728, 610], ds: [104, 400], dp: [698, 170], m: [246, 680], ms: [80, 250], mp: [536, 170] },
 ] as const;
 const swatches = ['#d9deea', '#7c8cb4', '#2e3a55'];
-const rows = [{ d: 150, m: 118 }, { d: 222, m: 184 }, { d: 294, m: 250 }];
 ---
 
 <header>
@@ -185,7 +184,7 @@ const rows = [{ d: 150, m: 118 }, { d: 222, m: 184 }, { d: 294, m: 250 }];
     <Folder id="yours" name={stories.yours.tab} number={stories.labels.next} count={stories.labels.empty} left={800} mleft={176} h={240} mh={220} color={RED} under={CREAM} light last>
       <At d={[56, 0, 380]} m={[20, 0, 320]}>
         <Text look="book" as="h3" size={30} msize={25} text={stories.yours.title} style="line-height:1.25;margin-bottom:1.6rem" />
-        <a class="line-link" href={writeHref}>{stories.yours.link}</a>
+        <a class="line-link" href="#contact">{stories.yours.link}</a>
       </At>
     </Folder>
   </section>
@@ -236,30 +235,12 @@ const rows = [{ d: 150, m: 118 }, { d: 222, m: 184 }, { d: 294, m: 250 }];
 </main>
 
 <footer>
-  <Stage id="contact" d={910} m={lang === 'hy' ? 930 : 870}>
+  <Stage id="contact" d={tall + 280} m={mtall + (lang === 'hy' ? 400 : 340)}>
     <Thread d={desktop.last} m={phone.last} />
-    <At d={[330, 110]} m={[24, 50]} turn={-0.8}>
-      <div class="note size paper-texture" style={vars({ w: [720, 342], h: [640, 582] })}>
-        <At d={[54, 34]} m={[18, 28]}><Wordmark cell={38} step={30} mcell={30} mstep={23.5} red /></At>
-        <At d={[456, 56, 200]}><Text look="typed" size={15} text={last.page} style={`${red};text-align:right`} /></At>
-        {last.rows.map(([label, value], i) => {
-          const { d, m } = rows[i]!;
-          return (
-            <>
-              <At d={[64, d]} m={[24, m]}><Text look="typed" size={15} msize={14} text={label} style={red} /></At>
-              <At d={[150, d - 20]} m={[94, m - 14]}><Text look="hand" size={32} msize={en ? 21 : 25} turn={-3} text={value} /></At>
-              <At d={[64, d + 34, 592]} m={[24, m + 32, 294]}><div class="rule" /></At>
-            </>
-          );
-        })}
-        <At d={[64, 372, 500]} m={[24, 322, 296]}>
-          <Text look="book" as="h2" size={36} msize={30} text={last.title} style="line-height:1.2;margin-bottom:1rem" />
-          <Text look="book" size={21} msize={19} text={last.text} />
-        </At>
-        <At d={[64, 546]} m={[24, 510]}><a class="button" href={writeHref}>{last.cta}</a></At>
-      </div>
-    </At>
-    <Footer lang={lang} d={794} m={646} />
+    <At d={[390, 100]} m={[24, 50]}><LetterForm lang={lang} kind="last" turn={-0.5} /></At>
+    <At d={[146, 232]}><Text look="hand" size={24} turn={-5} text={letterText.quick} style={red} /></At>
+    <At d={[246, 322]}><Arrow path="M4 2 C10 24 34 38 78 34 M64 22 L80 34 L66 46" w={84} h={48} red /></At>
+    <Footer lang={lang} d={tall + 164} m={mtall + 120} />
   </Stage>
 </footer>
 
@@ -267,10 +248,8 @@ const rows = [{ d: 150, m: 118 }, { d: 222, m: 184 }, { d: 294, m: 250 }];
   .contents { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0.2rem 2.2rem; font-size: 1.3rem; white-space: nowrap; }
   .contents a { display: grid; grid-column: span 2; grid-template-columns: subgrid; }
   .contents span:first-child { color: var(--muted); }
-  .card, .note { position: relative; border-radius: 0.8rem; }
+  .card { position: relative; border-radius: 0.8rem; }
   .card { background-color: #f1ead6; box-shadow: 0 1px 2px rgba(60, 40, 20, 0.25), 0 0.8rem 1.8rem rgba(60, 40, 20, 0.12); }
-  .note { background-color: #f7f2e7; box-shadow: 0 1px 2px rgba(60, 40, 20, 0.25), 0 1.6rem 3.6rem rgba(60, 40, 20, 0.16); }
-  .rule { height: 1px; background: rgba(152, 44, 37, 0.55); }
   .map { display: block; width: 42rem; height: 38.2rem; opacity: 0.8; }
   :global(.place) { text-align: right; }
   .swatches { display: flex; flex-direction: column; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }

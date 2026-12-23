@@ -8,12 +8,11 @@ import { content } from '../../content';
 import type { GardenText } from '../../content/types';
 import { href, type Lang } from '../../i18n';
 import { project as projectOf, type GardenId } from '../../projects';
-import { contacts } from '../../site';
 import Arrow from '../archive/Arrow.astro';
 import At from '../archive/At.astro';
+import Contact from '../archive/Contact.astro';
 import Chips from '../archive/Chips.astro';
 import Contacts from '../archive/Contacts.astro';
-import Footer from '../archive/Footer.astro';
 import Head from '../archive/Head.astro';
 import Mood from '../archive/Mood.astro';
 import Pale from '../archive/Pale.astro';
@@ -41,8 +40,6 @@ const { d, m } = gardenThreads[whole ? 'collection' : text.photos ? 'album' : 'p
 const muted = 'color:var(--muted)';
 const red = 'color:var(--red)';
 const h2 = 'line-height:1.15;margin-bottom:1.4rem';
-/** Пока нет форм, кнопки ведут в Instagram. */
-const write = contacts.instagram!;
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/screens/*.jpg', { eager: true });
 const screens = text.captions.map((_, i) => files[`../../assets/screens/${project.screens[lang]}-${i + 1}.jpg`]!.default);
@@ -172,15 +169,9 @@ const hung = whole
 </main>
 
 <footer>
-  <Stage id="contact" d={700} m={lang === 'hy' ? 860 : 800}>
-    <Thread d={d.contact} m={m.contact} />
-    <At d={[620, 60, 500]} m={[30, 170, 322]}>
-      <Text look="book" as="h2" size={36} msize={30} text={text.contact.title} style={h2} />
-      {text.contact.paragraphs.map((paragraph) => <Text look="book" size={21} msize={19} text={paragraph} style="line-height:1.42;margin-bottom:1.6rem" />)}
-      <div class="buttons"><a class="button" href={write}>{shared.write}</a><a class="line-link" href={href(lang, 'prices')}>{shared.prices}</a></div>
-    </At>
-    <Footer lang={lang} d={584} m={580} />
-  </Stage>
+  <Contact lang={lang} d={d.contact!} m={m.contact!} title={text.contact.title} paragraphs={text.contact.paragraphs} words={whole ? 286 : lang === 'ru' ? 338 : 418}>
+    <a class="line-link" href={href(lang, 'prices')}>{shared.prices}</a>
+  </Contact>
 </footer>
 
 <style>
@@ -188,7 +179,6 @@ const hung = whole
   .replies { width: 56rem; height: 40rem; overflow: hidden; border-radius: 0.8rem; box-shadow: 0 1rem 2.4rem rgba(60, 40, 20, 0.18); }
   .replies :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; filter: sepia(0.22) saturate(0.8) contrast(0.88) brightness(1.03); transition: filter 0.9s ease; }
   .replies:hover :global(img) { filter: none; }
-  .buttons { display: flex; flex-wrap: wrap; gap: 1rem 3rem; align-items: center; margin-top: 2rem; }
   @media (max-width: 899px) {
         .replies { width: 33rem; height: 23.6rem; }
   }

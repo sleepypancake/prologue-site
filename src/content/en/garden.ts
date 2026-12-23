@@ -42,6 +42,5 @@ export const garden = {
   placeholders: 'placeholders instead of photos',
   theirs: 'yours\nand theirs',
   replies: { alt: 'Guest replies in Prologue Studio, demo data', caption: 'Prologue Studio, demo data' },
-  write: 'write to us',
   prices: 'compare the prices',
 } satisfies GardenShared;

@@ -92,7 +92,7 @@ export interface HomeText {
     replies: { alt: string; caption: string; note: string };
   };
   prices: { title: string; line: string; link: string };
-  last: { page: string; rows: [string, string][]; title: string; text: string; cta: string };
+  last: { page: string; title: string; text: string };
 }
 
 export interface ReadyMood {
@@ -124,7 +124,7 @@ export interface PricesText {
   table: { title: string; heads: Three<[price: string, note: string]>; rows: { name: string; cells: Three<string> }[]; none: string };
   paper: { title: string; text: string; note: string; card: string; caption: string; alt: string };
   questions: [question: string, answer: string][];
-  contact: { title: string; text: string; cta: string; planners: string; plannersLink: string };
+  contact: { title: string; text: string; planners: string; plannersLink: string };
 }
 
 export type Screen =
@@ -154,7 +154,6 @@ export interface ServiceText {
 export interface StoriesShared {
   order: string;
   like: string;
-  write: string;
   twin: string;
   invented: { demo: string; concept: string };
 }
@@ -192,7 +191,7 @@ export interface WorkText {
   normandy: { title: string; text: string; garden: string; gallery: string; note: string };
   sevan: { title: string; text: string; link: string };
   guide: { title: string; paragraphs: string[]; note: string };
-  contact: ContactText & { cta: string };
+  contact: ContactText;
 }
 type Row = [number: string, name: string, kind: string];
 
@@ -212,7 +211,6 @@ export interface GardenShared {
   placeholders: string;
   theirs: string;
   replies: { alt: string; caption: string };
-  write: string;
   prices: string;
 }
 
@@ -241,7 +239,8 @@ export interface StoreText {
   see: string;
   /** Большая бирка: имена с неё переходят на бирки ниже, никуда не отправляются. */
   tag: { label: string; placeholder: string; rows: Three<[string, string]>; note: string };
-  demo: string;
+  /** Маленькие бирки, пока имён нет: когда «надевать» Dusk, Mist, Night. */
+  wear: { label: string; when: Three<string> };
   rail: { title: string; text: string; caption: string };
   /** Dusk, Mist, Night. */
   goods: Three<{ line: string; alt: string }>;
@@ -251,11 +250,39 @@ export interface StoreText {
   inside: { title: string; yours: string; ours: string; more: string; compare: string; note: string; total: string };
   steps: { title: string; items: Three<[string, string]> };
   questions: { title: string; items: [Pair, Pair, Pair, Pair]; calendar: Pair };
-  order: { card: string; title: string; text: string; rows: Three<[string, string]>; write: string; note: string };
+  order: { card: string; title: string; text: string; note: string };
+}
+
+/** Письмо-форма: одна на всех страницах, где пара нам пишет. */
+export interface LetterText {
+  number: string;
+  yours: string;
+  title: string;
+  intro: string;
+  hello: string;
+  names: Pair;
+  place: Pair;
+  mail: { label: string; example: string; hint: string; error: string };
+  date: { label: string; undecided: string };
+  wishes: { label: string; example: string };
+  circle: string;
+  /** Dusk, Mist, Night, помочь выбрать. */
+  design: { title: string; items: [string, string, string, string] };
+  /** $100, $250, $1000, пока не знаем. */
+  package: { title: string; items: [string, string, string, string] };
+  send: string;
+  busy: string;
+  instagram: string;
+  keep: string;
+  failed: string;
+  must: string;
+  quick: string;
+  sent: { stamp: string; to: string; from: string; date: string; you: string; later: string; thanks: string; reply: string; fix: string; steps: Three<string>; order: Three<string>; stories: string };
 }
 
 export interface SiteText {
   common: CommonText;
+  letter: LetterText;
   home: HomeText;
   prices: PricesText;
   garden: GardenShared;

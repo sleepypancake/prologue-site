@@ -1,0 +1,9 @@
+---
+/** Почтовый штемпель с волнами. */
+interface Props { id: string; top: string; middle: string }
+const { id, top, middle } = Astro.props;
+---
+<svg aria-hidden="true" viewBox="0 0 148 78"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="39" cy="39" r="37" /><circle cx="39" cy="39" r="21" />{[20, 33, 45, 58].map((y) => <path d={`M80 ${y} q8 -7 16 0 t16 0 t16 0 t16 0`} />)}</g><path id={id} d="M11 39 a28 28 0 1 1 56 0" fill="none" /><text fill="currentColor" font-size="9.5"><textPath href={`#${id}`} startOffset="50%" text-anchor="middle">{top}</textPath></text><text x="39" y="43" text-anchor="middle" fill="currentColor" font-size={middle.length > 7 ? 7.6 : 9.5}>{middle}</text></svg>
+<style>
+  svg{display:block;width:100%;overflow:visible;color:var(--blue-ink);font-family:var(--type);opacity:.62}
+</style>

@@ -13,6 +13,7 @@
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro check && ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "build:drafts": "PUBLIC_DRAFTS=1 ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "test:letters": "cd letters && node --test",
     "review:hy": "node scripts/review-armenian.ts",
     "release:ssh": "bash scripts/deploy.sh",
     "release:zip": "pnpm build && rm -f prologue-site.zip && cd dist && zip -qrX ../prologue-site.zip .",
