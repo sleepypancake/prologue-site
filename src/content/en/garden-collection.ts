@@ -38,7 +38,7 @@ export const gardenCollection = {
   },
   studio: {
     title: 'A dashboard behind the invitation',
-    text: 'You or your planner fill in the names, the places, the plan of the day and the photographs in Prologue Studio. Every family has a link of its own, and the replies gather in one place.',
+    text: 'We fill in the names, the places and the plan of the day. After that you change words and photographs yourselves, in Prologue Studio. Every family has a link of its own, and the replies gather in one place.',
   },
   contact: {
     title: 'Dreaming of a garden?',

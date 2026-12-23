@@ -54,7 +54,7 @@ export const readyToWear = {
     title: 'What comes with it',
     yours: 'Yours: the names, the words, the places, the date.',
     ours: 'Ours: the drawing. It stays as it is.',
-    more: 'A new drawing, several languages, a photo gallery and a dashboard of your own come with made to measure, $250.',
+    more: 'A new drawing, several languages and three rounds of changes come with made to measure, $250.',
     compare: 'compare the three ways',
     note: 'nothing to fill in\nby yourselves',
     total: 'total',

@@ -202,8 +202,8 @@ export interface GardenShared {
   moods: { title: string; text: string; others: string; note: string; open: string; here: string; items: Record<'dusk' | 'mist' | 'night', ReadyMood> };
   invented: string;
   guests: { title: string; text: string; note: string };
-  /** Пометка у того, чего нет в пакете за $100. */
-  bigger: string;
+  /** Пометка у галереи и кабинета: входят в $100. */
+  included: string;
   placeholders: string;
   theirs: string;
   replies: { alt: string; caption: string };

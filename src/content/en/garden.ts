@@ -35,10 +35,10 @@ export const garden = {
   invented: 'Ani and David are a couple we invented.',
   guests: {
     title: 'What wedding guests see',
-    text: 'All six screens come with the $100 design: your names, your places and your plan of the day, in one language.',
+    text: 'All six screens, the photo gallery and the dashboard come with the $100 design: your names, your places and your day, in one language.',
     note: 'it all starts with one finger on the glass',
   },
-  bigger: 'comes with made to measure, $250',
+  included: 'comes with the $100 design',
   placeholders: 'placeholders instead of photos',
   theirs: 'yours\nand theirs',
   replies: { alt: 'Guest replies in Prologue Studio, demo data', caption: 'Prologue Studio, demo data' },

@@ -33,7 +33,7 @@ const red = 'color:var(--red)';
 /** Пока нет форм, кнопки ведут в Instagram. */
 const write = contacts.instagram!;
 /** Бирка вырезана по контуру, поэтому её высота задана; листы растут сами. */
-const tall = lang === 'hy' ? 618 : 576;
+const tall = { en: 712, ru: 738, hy: 776 }[lang];
 const tags = [{ w: 300, h: tall, only: 'only-d' }, { w: 310, h: tall, only: 'only-m' }];
 const tabs = [{ w: 230, only: 'only-d' }, { w: 250, only: 'only-m' }];
 ---
@@ -49,10 +49,10 @@ const tabs = [{ w: 230, only: 'only-d' }, { w: 250, only: 'only-m' }];
 
 <main>
   <!-- на компьютере три пакета на одной верёвке, на телефоне один под другим -->
-  <Stage d={930} m={2310} auto={0.2}>
+  <Stage d={930} m={2450} auto={0.2}>
     <Thread d={desktop.offers} />
     <div class="lines only-m">
-      {[{ part: phone.one, top: 0 }, { part: phone.two, top: 700 }, { part: phone.three, top: 1470 }].map(({ part, top }) => (
+      {[{ part: phone.one, top: 0 }, { part: phone.two, top: 840 }, { part: phone.three, top: 1610 }].map(({ part, top }) => (
         <div class="piece" style={`top:${u(top)};height:${u(part.height)}`}><Thread m={part} /></div>
       ))}
     </div>
@@ -69,14 +69,14 @@ const tabs = [{ w: 230, only: 'only-d' }, { w: 250, only: 'only-m' }];
       <Cord depth={72} front />
     </Sway>
 
-    <Sway d={[650, 104]} m={[195, 744]} turn={0.3} swing={1.4}>
+    <Sway d={[650, 104]} m={[195, 884]} turn={0.3} swing={1.4}>
       <At d={[-200, -4]} m={[-173, -4]}>
         <div class="page paper-texture" style={vars({ w: [400, 346] })}><Offer offer={custom} href={write} /></div>
       </At>
       <At d={[-10, -62]} m={[-10, -62]}><Pin size={1.25} edge={58} /></At>
     </Sway>
 
-    <Sway d={[1050, 118]} m={[195, 1516]} turn={-0.4} swing={2}>
+    <Sway d={[1050, 118]} m={[195, 1656]} turn={-0.4} swing={2}>
       <At d={[-150, -4]} m={[-173, -4]}>
         <div class="file">
           {tabs.map(({ w, only }) => <div class={only}><Cut id={`file-${only}`} shape={fileTab(w, 74)} w={w} h={74} color="#7f241f" /></div>)}
