@@ -1,0 +1,10 @@
+---
+/** Печать: «концепт», «демо», ready to wear. */
+interface Props { text: string; turn?: number; size?: number; light?: boolean }
+const { text, turn = -5, size = 13, light = false } = Astro.props;
+---
+<span class:list={['stamp', 'typed', { light }]} style={`rotate:${turn}deg;font-size:${size / 10}rem`}>{text}</span>
+<style>
+  .stamp{display:inline-block;color:var(--red);border:1.5px solid;border-radius:.4rem;padding:.6rem 1rem .4rem;line-height:1;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;opacity:.78}
+  .light{color:#f0c9c0}
+</style>

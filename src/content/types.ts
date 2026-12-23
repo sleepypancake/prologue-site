@@ -150,46 +150,51 @@ export interface ServiceText {
   contact: ContactText;
 }
 
-export interface ProjectText {
-  meta: Meta;
-  crumb: string;
-  issue: string;
-  title: string;
-  titleAccent: string;
-  intro: string;
-  videoCaption: string;
-  videoAlt: string;
-  story: { kicker: string; title: string; paragraphs: string[] };
-  facts: { label: string; value: string }[];
-  palette: { kicker: string; title: string; colors: [string, string, string, string] };
-  pages: { kicker: string; title: string; captions: [string, string, string, string, string, string] };
-  notes: { title: string; paragraphs: string[] };
-  /** Только у проектов с широкой записью. */
-  desktop?: { kicker: string; title: string; alt: string };
-  next: string;
-  contact: ContactText;
+/** Общие надписи страниц историй. */
+export interface StoriesShared {
+  order: string;
+  like: string;
+  write: string;
+  twin: string;
+  invented: { demo: string; concept: string };
 }
 
-export interface WorkCard {
+/** Одна история: папка, рассказ, палитра, экраны. */
+export interface StoryText {
+  meta: Meta;
   title: string;
-  text: string;
+  intro: string;
+  facts: Pair[];
   alt: string;
+  /** Только у историй с широкой записью. */
+  wideAlt?: string;
+  /** Надпись от руки у первого экрана. */
+  note: string;
+  story: { title: string; paragraphs: string[] };
+  card: { note: string; names: string; caption: string };
+  palette: { title: string; text: string; colors: [string, string, string, string] };
+  guests: { title: string; note: string };
+  captions: [string, string, string, string, string, string];
+  suits: { title: string; paragraphs: string[] };
+  last: string;
+  yours: string;
 }
 
 export interface WorkText {
   meta: Meta;
   crumb: string;
   title: string;
-  deck: string;
   lead: string;
-  winter: WorkCard & { issue: string; wideAlt: string };
-  garden: WorkCard & { issue: string; wideAlt: string };
-  sevan: WorkCard & { issue: string };
-  normandy: { issue: string; title: string; garden: WorkCard; gallery: WorkCard };
-  guide: { title: string; paragraphs: string[] };
-  yours: { issue: string; title: string; text: string; cta: string };
-  contact: ContactText;
+  /** Опись: Garden, зима, Нормандия, Севан, ваша. */
+  rows: [Row, Row, Row, Row, Row];
+  garden: { title: string; text: string; link: string; note: string; alt: string; wideAlt: string };
+  winter: { title: string; text: string; link: string };
+  normandy: { title: string; text: string; garden: string; gallery: string; note: string };
+  sevan: { title: string; text: string; link: string };
+  guide: { title: string; paragraphs: string[]; note: string };
+  contact: ContactText & { cta: string };
 }
+type Row = [number: string, name: string, kind: string];
 
 /** Общие надписи страниц Garden: коллекция, Mist и Night. */
 export interface GardenShared {
@@ -258,12 +263,13 @@ export interface SiteText {
   'wedding-website': ServiceText;
   'armenian-wedding': ServiceText;
   'for-planners': ServiceText;
+  stories: StoriesShared;
   work: WorkText;
-  'tsaghkadzor-winter': ProjectText;
+  'tsaghkadzor-winter': StoryText;
   'garden-collection': GardenText;
   'garden-mist': GardenText;
   'garden-night': GardenText;
-  'lake-sevan': ProjectText;
-  'normandy-garden': ProjectText;
-  'normandy-gallery': ProjectText;
+  'lake-sevan': StoryText;
+  'normandy-garden': StoryText;
+  'normandy-gallery': StoryText;
 }

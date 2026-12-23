@@ -1,0 +1,213 @@
+---
+/** Одна история в дизайне «Архив»: раскрытая папка, рассказ, цвета, экраны гостей и полка с соседними папками. */
+import type { ImageMetadata } from 'astro';
+import map from '../../assets/archive/bits/map.svg';
+import { vars } from '../../archive/geometry';
+import { storyThreads } from '../../archive/story-threads';
+import { content } from '../../content';
+import type { StoryText } from '../../content/types';
+import { href, type Lang } from '../../i18n';
+import { project as projectOf, type StoryId } from '../../projects';
+import { contacts } from '../../site';
+import Arrow from '../archive/Arrow.astro';
+import At from '../archive/At.astro';
+import Chips from '../archive/Chips.astro';
+import Clip from '../archive/Clip.astro';
+import Contacts from '../archive/Contacts.astro';
+import Folder from '../archive/Folder.astro';
+import Footer from '../archive/Footer.astro';
+import Head from '../archive/Head.astro';
+import Pale from '../archive/Pale.astro';
+import Pop from '../archive/Pop.astro';
+import Print from '../archive/Print.astro';
+import Reel from '../archive/Reel.astro';
+import Stage from '../archive/Stage.astro';
+import Stamp from '../archive/Stamp.astro';
+import Strip from '../archive/Strip.astro';
+import Text from '../archive/Text.astro';
+import Thread from '../archive/Thread.astro';
+
+interface Props {
+  lang: Lang;
+  page: StoryId;
+}
+
+const { lang, page } = Astro.props;
+const { common, stories: shared, home: { stories }, prices } = content[lang];
+const text: StoryText = content[lang][page];
+const project = projectOf(page);
+const { d, m } = storyThreads(page);
+const { labels } = stories;
+const winter = page === 'tsaghkadzor-winter';
+const normandy = page === 'normandy-garden' || page === 'normandy-gallery';
+const muted = 'color:var(--muted)';
+const red = 'color:var(--red)';
+const h2 = 'line-height:1.15;margin-bottom:1.4rem';
+const CREAM = '#e6dcc8';
+const WINE = '#7f241f';
+const RED = '#982c25';
+/** Пока нет форм, кнопки ведут в Instagram. */
+const write = contacts.instagram!;
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/screens/*.jpg', { eager: true });
+const screens = text.captions.map((_, i) => files[`../../assets/screens/${project.screens[lang]}-${i + 1}.jpg`]!.default);
+const [custom] = prices.offers.slice(1);
+const facts = [...text.facts, [shared.order, `${custom!.name}, ${custom!.price}`]];
+
+/** Папки архива. На странице истории её папка раскрыта, остальные стоят на полке. */
+const folders = {
+  'garden-collection': { name: 'Garden', number: 'No. 04', count: 'ready to wear', left: 56, mleft: 12, color: CREAM },
+  'tsaghkadzor-winter': { name: stories.winter.tab, number: 'No. 03', count: labels.concept, left: 640, mleft: 100, color: CREAM },
+  normandy: { name: stories.normandy.tab, number: 'No. 02', count: normandy ? shared.twin : labels.concepts, left: 430, mleft: 176, color: WINE },
+  'lake-sevan': { name: stories.sevan.tab, number: 'No. 01', count: labels.demo, left: 170, mleft: 40, color: CREAM },
+} as const;
+const twin = page === 'normandy-garden' ? href(lang, 'normandy-gallery') : page === 'normandy-gallery' ? href(lang, 'normandy-garden') : `${href(lang, 'work')}#normandy`;
+const shelf = Object.entries(folders)
+  .filter(([id]) => id !== page)
+  .map(([id, folder], i, all) => ({ id, ...folder, light: folder.color === WINE, under: all[i - 1]?.[1].color, to: id === 'normandy' ? twin : href(lang, id as StoryId) }));
+const own = { ...folders[normandy ? 'normandy' : page], ...(winter ? { left: 56, mleft: 12 } : {}) };
+
+/** Какой экран обведён и что висит на нити у рассказа. */
+const { pick, print, last } = {
+  'tsaghkadzor-winter': { pick: 5, print: undefined, last: undefined },
+  'lake-sevan': { pick: 3, print: undefined, last: 5 },
+  'normandy-garden': { pick: 0, print: { name: 'chateau', size: [250, 275], small: [130, 143] }, last: 5 },
+  'normandy-gallery': { pick: 3, print: { name: 'oval', size: [226, 264], small: [122, 142] }, last: undefined },
+}[page] as { pick: number; print?: { name: string; size: [number, number]; small: [number, number] }; last?: number };
+const strips = [
+  { d: [170, 120], ds: [112, 320], dp: [410, 130], m: [44, 100], ms: [92, 250], mp: [360, 130] },
+  { d: [294, 60], ds: [112, 320], dp: [370, 0], m: [148, 60], ms: [92, 250], mp: [448, 0] },
+  { d: [418, 160], ds: [112, 320], dp: [400, 170], m: [252, 130], ms: [92, 250], mp: [536, 170] },
+] as const;
+/** Экраны рядом с записью: первый виден и на телефоне. */
+const sideways = page === 'lake-sevan' ? [3, 2] as const : [1, 3] as const;
+const mstory = print ? 384 : 256;
+const msuits = page === 'normandy-gallery' ? 364 : 420;
+---
+
+<header>
+  <Stage d={130} m={124} auto={0.01}><Head lang={lang} page={page} under="work" /></Stage>
+</header>
+
+<main>
+  <section data-auto="0.01" class="opened">
+    <Folder id="own" {...own} count="" h={d.folder.height} mh={m.folder.height} light={normandy} fixed>
+      {winter && <At d={[500, 250]}><img class="map" src={map.src} alt="" loading="lazy" /></At>}
+      <Thread d={d.folder} m={m.folder} />
+      <At d={[100, 34, 380]} m={[20, 22, 322]}>
+        <Text look="book" as="h1" size={44} msize={34} text={text.title} style="line-height:1.12;margin-bottom:1.2rem" />
+        <Text look="book" size={22} msize={19.5} text={text.intro} style="line-height:1.35" />
+      </At>
+      <At d={[100, 300, 370]} m={[20, winter ? 740 : 830, 330]}>
+        <dl>{facts.map(([name, value]) => <div><dt class="typed">{name}</dt><dd>{value}</dd></div>)}</dl>
+        <a class="line-link" href="#contact">{shared.like}</a>
+      </At>
+      <At d={[1090, -70]} m={[24, winter ? 660 : 752]}><Stamp text={project.kind === 'demo' ? labels.demo : labels.concept} turn={-4} light={normandy} /></At>
+      {winter ? (
+        <>
+          <At d={[560, 40]} m={[20, 232]} turn={0.8}>
+            {project.wide![lang].video
+              ? <Reel video={project.wide![lang].video!} poster={project.wide![lang].poster} alt={text.wideAlt!} toggle={common.videoToggle} d={[640, 320]} m={[346, 173]} border={6} />
+              : <Pale image={project.wide![lang].poster} alt={text.wideAlt!} d={[640, 320]} m={[346, 173]} border={6} />}
+          </At>
+          <At d={[940, 250]} m={[178, 346]} turn={-1.6} mturn={1.4}><Reel video={project.video[lang]} poster={project.cover[lang]} alt={text.alt} toggle={common.videoToggle} d={[250, 536]} m={[174, 372]} /></At>
+          <At d={[600, 416]} m={[24, 484]}><Text look="hand" size={24} turn={-5} text={text.note} style={red} /></At>
+          <At d={[740, 384]}><Arrow path="M34 34 C40 22 36 12 24 4 M20 20 L23 3 L40 8" w={50} h={40} red /></At>
+          <At m={[60, 424]}><Arrow path="M20 50 C30 34 30 20 22 4 M10 18 L21 3 L36 14" w={46} h={54} red /></At>
+        </>
+      ) : (
+        <>
+          <At d={[1010, 70]} m={[22, 372]} turn={1.6} mturn={-1.4}><Pale image={screens[sideways[0]]!} alt={text.captions[sideways[0]]} d={[196, 422]} m={[150, 323]} /></At>
+          <At d={[812, 170]}><Pale image={screens[sideways[1]]!} alt={text.captions[sideways[1]]} d={[212, 456]} /></At>
+          <At d={[546, 20]} m={[180, 310]} turn={-1.2} mturn={1}><Reel video={project.video[lang]} poster={project.cover[lang]} alt={text.alt} toggle={common.videoToggle} d={[250, 541]} m={[186, 402]} /></At>
+          <At d={[574, 590]} m={[24, 234]}><Text look="hand" size={24} msize={21} turn={-4} text={text.note} style={normandy ? '' : red} /></At>
+        </>
+      )}
+    </Folder>
+  </section>
+
+  <Stage d={d.story.height} m={m.story.height} auto={0.35}>
+    <Thread d={d.story} m={m.story} />
+    <Pop d={[1110, 90]} m={[350, 60]}>
+      <At d={[120, 100]} m={[30, 50]} turn={-1.6}>
+        <div class="card size paper-texture" style={vars({ w: [300, 232], h: [208, 156] })}>
+          <At d={[34, 40]} m={[24, 30]}><Text look="hand" size={30} msize={24} turn={-5} text={text.card.note} style="color:var(--blue-ink)" /></At>
+          <At d={[128, 170]} m={[88, 126]}><Text look="typed" size={13} text={text.card.names} style="color:#4a4036" /></At>
+        </div>
+      </At>
+      {print && <At d={[196, 326]} m={[232, 206]} turn={2}><Print name={print.name} alt={text.card.caption} d={print.size} m={print.small} border={9} /></At>}
+    </Pop>
+    <At d={[print ? 200 : 140, print ? 638 : 344, 260]}><Text look="typed" size={13} text={text.card.caption} style={muted} /></At>
+    <At d={[540, 100, 540]} m={[30, mstory, 322]}>
+      <Text look="book" as="h2" size={36} msize={30} text={text.story.title} style={h2} />
+      {text.story.paragraphs.map((paragraph) => <Text look="book" size={21} msize={19} text={paragraph} style="line-height:1.42;margin-bottom:1.4rem" />)}
+    </At>
+  </Stage>
+
+  <Stage d={d.palette.height} m={m.palette.height}>
+    <Thread d={d.palette} m={m.palette} />
+    {winter ? <Pop d={[610, 170]} m={[12, 140]}>{strips.map((strip) => <Strip {...strip} />)}</Pop> : <Chips colors={project.palette} names={text.palette.colors} d={[150, 110]} m={[18, 66]} step={92} mstep={84} />}
+    <At d={[700, 110, 420]} m={[30, winter ? 410 : 270, 320]}>
+      <Text look="book" as="h2" size={36} msize={30} text={text.palette.title} style={h2} />
+      <Text look="book" size={21} msize={19} text={text.palette.text} style="line-height:1.42" />
+      {winter && <ul class="swatches">{text.palette.colors.map((name, i) => <li><span style={`background:${project.palette[i]}`} /><Text look="typed" as="span" size={14} msize={13} text={name} /></li>)}</ul>}
+    </At>
+  </Stage>
+
+  <Stage d={d.guests.height} m={m.guests.height}>
+    <Thread d={d.guests} m={m.guests} />
+    <At d={[110, 62, 800]} m={[30, 60, 320]}><Text look="book" as="h2" size={36} msize={30} text={text.guests.title} style="line-height:1.15" /></At>
+    <At d={[110, 130]} m={[0, 140]}><Contacts images={screens} captions={text.captions} label={text.guests.title} pick={pick} /></At>
+    <At d={[Math.min(120 + pick * 170, 780), 650]}><Text look="hand" size={23} turn={-2} text={text.guests.note} style={red} /></At>
+  </Stage>
+
+  <Stage d={d.suits.height} m={m.suits.height}>
+    <Thread d={d.suits} m={m.suits} />
+    <Pop d={[960, 50]} m={[10, 140]}>
+      <At d={[page === 'normandy-gallery' ? 800 : 860, 130]} m={[70, 84]} turn={2} mturn={-1.6}>
+        {winter ? <Print name={`winter-pass-${lang}`} alt={stories.winter.passAlt} d={[236, 400]} m={[176, 298]} />
+          : last === undefined ? <Print name="dance" alt={content[lang].home.photos.coupleAlt} d={[360, 288]} m={[260, 208]} border={12} />
+          : <Pale image={screens[last]!} alt={text.captions[last]!} d={[212, 456]} m={[144, 310]} />}
+      </At>
+      {winter && <At d={[1046, 102]} m={[196, 56]}><Clip turn={10} /></At>}
+    </Pop>
+    <At d={[page === 'normandy-gallery' ? 860 : 890, winter ? 560 : last === undefined ? 456 : 616, 280]} m={[page === 'normandy-gallery' ? 74 : 262, page === 'normandy-gallery' ? 306 : 300, page === 'normandy-gallery' ? 260 : 110]}><Text look="typed" size={13} msize={12.5} text={text.last} style={muted} /></At>
+    <At d={[230, 110, 510]} m={[30, msuits, 322]}>
+      <Text look="book" as="h2" size={36} msize={30} text={text.suits.title} style={h2} />
+      {text.suits.paragraphs.map((paragraph) => <Text look="book" size={21} msize={19} text={paragraph} style="line-height:1.42;margin-bottom:1.4rem" />)}
+      <Text look="typed" size={13} msize={12.5} text={shared.invented[project.kind]} style={`${muted};line-height:1.5`} />
+    </At>
+  </Stage>
+
+  <section aria-label={common.footer.stories}>
+    {shelf.map(({ to, id, ...folder }) => <Folder id={`shelf-${id}`} {...folder} href={to} />)}
+    <div id="contact">
+      <Folder id="yours" name={stories.yours.tab} number={labels.next} count={labels.empty} left={800} mleft={176} h={230} mh={260} color={RED} under={CREAM} light last fixed>
+        <At d={[56, -6, 560]} m={[20, 0, 330]}>
+          <Text look="book" as="h2" size={30} msize={24} text={text.yours} style="line-height:1.25;margin-bottom:2.2rem" />
+          <a class="button cream" href={write}>{shared.write}</a>
+        </At>
+      </Folder>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <Stage d={170} m={lang === 'hy' ? 310 : 250}><Footer lang={lang} d={54} m={30} /></Stage>
+</footer>
+
+<style>
+  .map { display: block; width: 42rem; height: 38.2rem; opacity: 0.42; }
+  .opened :global(.light .thread path) { stroke: #e0675a; }
+  .opened :global(.light .dot) { fill: #e0675a; }
+  dl { margin: 0 0 1.4rem; font-size: 1.8rem; line-height: 1.35; }
+  dl div { display: grid; grid-template-columns: 11.6rem 1fr; gap: 1.4rem; padding: 0.9rem 0 0.7rem; border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
+  dt { font-size: 1.3rem; line-height: 1.5; padding-top: 0.2rem; opacity: 0.75; }
+  dd { margin: 0; }
+  .card { position: relative; border-radius: 0.6rem; background-color: #f1ead6; box-shadow: 0 1px 2px rgba(60, 40, 20, 0.25), 0 1.2rem 2.6rem rgba(60, 40, 20, 0.15); }
+  .swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 2rem; width: 32rem; margin: 2.4rem 0 0; padding: 0; list-style: none; }
+  .swatches li { display: flex; align-items: center; gap: 1rem; }
+  .swatches li > span:first-child { flex: none; width: 4.4rem; height: 4.4rem; border-radius: 0.6rem; }
+  .cream { background: var(--cream); color: var(--ink); }
+  @media (max-width: 899px) { .swatches { width: 30rem; gap: 1.2rem 1.4rem; margin-top: 1.8rem; } }
+</style>

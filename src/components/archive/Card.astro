@@ -1,0 +1,22 @@
+---
+/** Карточка каталога: номер, печать, красная линейка, дырочка внизу. Растёт вместе с текстом. */
+import { vars } from '../../archive/geometry';
+import Stamp from './Stamp.astro';
+import Text from './Text.astro';
+interface Props { number: string; kind: string; title: string; text: string; w: readonly [number, number]; h: readonly [number, number]; turn?: number }
+const { number, kind, title, text, w, h, turn = 0 } = Astro.props;
+---
+<div class="index paper-texture" style={`${vars({ w, h })};rotate:${turn}deg`}>
+  <div class="top"><Text look="typed" as="span" size={15} text={number} style="color:var(--red)" /><Stamp text={kind} turn={-4} size={12} /></div>
+  <Text look="book" as="h2" size={30} msize={27} text={title} style="line-height:1.2;margin:.2rem 0 .6rem" />
+  <Text look="book" size={19} msize={18.5} text={text} />
+  <div class="links"><slot /></div>
+  <span class="hole" aria-hidden="true"></span>
+</div>
+<style>
+  .index{position:relative;box-sizing:border-box;width:var(--w);min-height:var(--h);padding:2rem 3rem 4rem;border-radius:.8rem;background-color:#fbf7ee;box-shadow:0 1px 2px rgba(60,40,20,.25),0 1.2rem 2.6rem rgba(60,40,20,.15)}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1.5px solid rgba(152,44,37,.6)}
+  .links{display:flex;flex-direction:column;align-items:flex-start}
+  .hole{position:absolute;left:50%;bottom:1.4rem;width:1.2rem;height:1.2rem;margin-left:-.7rem;border-radius:50%;background:#ddd1bc;box-shadow:inset 0 1px 2px rgba(60,40,20,.45)}
+  @media (max-width:899px){.index{width:var(--mw);min-height:var(--mh)}}
+</style>

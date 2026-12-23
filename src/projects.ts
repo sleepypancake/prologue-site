@@ -178,4 +178,6 @@ export const listedIds = projectIds.filter((id) => !project(id).moodOf);
 export const gardenIds = ['garden-collection', 'garden-mist', 'garden-night'] as const satisfies readonly ProjectId[];
 export type GardenId = (typeof gardenIds)[number];
 export const isGarden = (page: string): page is GardenId => gardenIds.some((id) => id === page);
+/** Истории: отдельные выпуски вне коллекции Garden, страница `StoryPage.astro`. */
+export type StoryId = Exclude<ProjectId, GardenId>;
 export const isProject = (page: string): page is ProjectId => page in projects;

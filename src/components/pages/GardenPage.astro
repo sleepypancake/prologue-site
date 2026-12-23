@@ -11,6 +11,7 @@ import { project as projectOf, type GardenId } from '../../projects';
 import { contacts } from '../../site';
 import Arrow from '../archive/Arrow.astro';
 import At from '../archive/At.astro';
+import Chips from '../archive/Chips.astro';
 import Contacts from '../archive/Contacts.astro';
 import Footer from '../archive/Footer.astro';
 import Head from '../archive/Head.astro';
@@ -19,6 +20,7 @@ import Pale from '../archive/Pale.astro';
 import Pop from '../archive/Pop.astro';
 import Reel from '../archive/Reel.astro';
 import Stage from '../archive/Stage.astro';
+import Stamp from '../archive/Stamp.astro';
 import Text from '../archive/Text.astro';
 import Thread from '../archive/Thread.astro';
 import Wide from '../archive/Wide.astro';
@@ -79,7 +81,7 @@ const hung = whole
     <Pop d={[1200, 560]} m={[376, 800]}>
       <At d={[960, 410]} m={[208, 716]} turn={2.5}><Reel video={project.video[lang]} poster={project.cover[lang]} alt={text.phoneAlt} toggle={common.videoToggle} d={[164, 352]} m={[152, 326]} /></At>
     </Pop>
-    <At d={[776, 560]} m={[30, 730]} turn={-5}><Text look="typed" size={13} text={shared.concept} style="display:inline-block;color:var(--red);border:1.5px solid;border-radius:.4rem;padding:.6rem 1rem .4rem;line-height:1;letter-spacing:.12em;text-transform:uppercase;opacity:.78" /></At>
+    <At d={[776, 560]} m={[30, 730]}><Stamp text={shared.concept} turn={-5} /></At>
     <At d={[480, 566]} m={[22, 830]}><Text look="hand" size={25} msize={20} turn={-5} text={shared.wipe} style={red} /></At>
     <At d={[676, 530]} m={[130, 880]}><Arrow path="M4 50 C10 30 30 14 58 6 M42 2 L59 5 L50 20" w={64} h={54} red /></At>
   </Stage>
@@ -101,11 +103,7 @@ const hung = whole
 
   <Stage d={640} m={960}>
     <Thread d={d.idea} m={m.idea} />
-    {project.palette.map((color, i) => (
-      <At d={[100 + i * 78, 90 + [0, 26, 8, 34][i]!]} m={[26 + i * 74, 60 + [0, 20, 6, 26][i]!]} turn={[-5, 2, -2, 5][i]}>
-        <div class="chip"><div class="paper-texture" style={`background-color:${color}`} /><Text look="typed" size={13} msize={12} text={text.palette.colors[i]!} style="padding:.9rem .1rem 0;white-space:nowrap" /></div>
-      </At>
-    ))}
+    <Chips colors={project.palette} names={text.palette.colors} d={[100, 90]} m={[26, 60]} />
     <At d={[112, 330, 360]} m={[30, 246, 320]}><Text look="typed" size={13} msize={12.5} text={text.palette.title} style={muted} /></At>
     <At d={[560, 70, 500]} m={[30, 300, 322]}>
       <Text look="book" as="h2" size={36} msize={30} text={text.story.title} style={h2} />
@@ -186,17 +184,13 @@ const hung = whole
 </footer>
 
 <style>
-  .chip { box-sizing: border-box; width: 11.2rem; height: 16.8rem; padding: 0.7rem; border-radius: 0.7rem; background: #f8f3e8; box-shadow: 0 1px 2px rgba(60, 40, 20, 0.25), 0 1.2rem 2.6rem rgba(60, 40, 20, 0.15); }
-  .chip div { height: 11.6rem; border-radius: 0.3rem; background-blend-mode: multiply; }
   .included { display: inline-block; margin-bottom: 1.2rem; }
   .replies { width: 56rem; height: 40rem; overflow: hidden; border-radius: 0.8rem; box-shadow: 0 1rem 2.4rem rgba(60, 40, 20, 0.18); }
   .replies :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; filter: sepia(0.22) saturate(0.8) contrast(0.88) brightness(1.03); transition: filter 0.9s ease; }
   .replies:hover :global(img) { filter: none; }
   .buttons { display: flex; flex-wrap: wrap; gap: 1rem 3rem; align-items: center; margin-top: 2rem; }
   @media (max-width: 899px) {
-    .chip { width: 9.6rem; height: 14rem; }
-    .chip div { height: 9.2rem; }
-    .replies { width: 33rem; height: 23.6rem; }
+        .replies { width: 33rem; height: 23.6rem; }
   }
   @media (prefers-reduced-motion: reduce) { .replies :global(img) { transition: none; } }
 </style>

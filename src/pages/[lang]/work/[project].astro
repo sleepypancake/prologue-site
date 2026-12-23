@@ -1,0 +1,21 @@
+---
+import GardenPage from '../../../components/pages/GardenPage.astro';
+import StoryPage from '../../../components/pages/StoryPage.astro';
+import { builtLangs, type Lang } from '../../../i18n';
+import Paper from '../../../layouts/Paper.astro';
+import { isGarden, projectIds, type ProjectId } from '../../../projects';
+
+export const getStaticPaths = () =>
+  builtLangs
+    .filter((lang) => lang !== 'en')
+    .flatMap((lang) => projectIds.map((page) => ({ params: { lang, project: page }, props: { lang, page } })));
+
+interface Props {
+  lang: Lang;
+  page: ProjectId;
+}
+
+const { lang, page } = Astro.props;
+---
+
+<Paper lang={lang} page={page}>{isGarden(page) ? <GardenPage lang={lang} page={page} /> : <StoryPage lang={lang} page={page} />}</Paper>
