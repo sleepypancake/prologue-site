@@ -30,7 +30,7 @@ const below = Math.max(tall, 700) + 50;
     <div class="must only-d"><Text look="hand" size={24} turn={-5} text={kind === 'price' ? quick : must} style="color:var(--red)" /><Arrow path="M2 10 C26 24 54 26 88 14 M74 4 L89 14 L78 28" w={96} h={40} red /></div>
   </At>
   <At d={[wide ? 590 : 620, 50]} m={[wide ? 16 : 24, top]}><LetterForm lang={lang} kind={kind} /></At>
-  {kind === 'partner' && <At d={[860, 24]} m={[176, top - 26]}><Clip turn={8} /></At>}
+  {kind === 'partner' && <At d={[860, 24]} m={[146, top - 26]}><Clip turn={8} /></At>}
   <Footer lang={lang} d={below + 70} m={top + mtall + 70} />
 </Stage>
 <style>

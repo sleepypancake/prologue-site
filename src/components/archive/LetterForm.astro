@@ -100,6 +100,9 @@ const steps = kind === 'order' ? sent.order : sent.steps;
 
     <div class="sent" role="status" tabindex="-1">
       {kind === 'folder' && <div class="number"><Text look="typed" as="span" size={15} text={text.number} style={red} /><span class="taken"><span class="crossed"><Text look="typed" as="span" size={13} text={home.stories.labels.empty} style={muted} /><svg aria-hidden="true" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 10 S6 4 12 9 S19 15 25 11 S31 5 37 10 S44 14 50 9 S56 5 62 11 S69 15 75 10 S81 5 87 9 S94 13 100 10" /></svg></span><Text look="hand" as="span" size={24} turn={0} text={text.yours} style={red} /></span></div>}
+      {(kind === 'last' || kind === 'price') && <div class="masthead only-m"><Wordmark cell={38} step={30} mcell={30} mstep={23.5} red /></div>}
+      {kind === 'order' && <div class="number only-m"><Text look="typed" as="span" size={15} text={store.order.card} style={red} /><Text look="typed" as="span" size={15} text="$100" /></div>}
+      {agency && <div class="number only-m"><Text look="typed" as="span" size={15} text="Prologue" style={red} /><Text look="typed" as="span" size={13} text={partner.kind} style={muted} /></div>}
       <div class="fly">
         <div class="envelope"><div class="paper-texture">
           <dl>
@@ -173,7 +176,7 @@ const steps = kind === 'order' ? sent.order : sent.steps;
   .month{display:block;height:3.8rem;background:var(--red);color:var(--cream);font-size:1.4rem;line-height:4.2rem;text-align:center}
   .month::before,.month::after{content:'';position:absolute;top:.9rem;width:.9rem;height:.9rem;border-radius:50%;background:#4d1310}
   .month::before{left:9%}.month::after{right:9%}
-  .day{display:block;box-sizing:border-box;width:100%;height:7rem;margin:0;padding:.4rem 1.2rem 0;border:0;border-radius:0;outline:none;background:none;color:var(--blue-ink);font:400 max(1.7rem,16px)/1.3 var(--type);text-align:center;appearance:none}
+  .day{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:7rem;margin:0;padding:.4rem 1.2rem 0;border:0;border-radius:0;outline:none;background:none;color:var(--blue-ink);font:400 max(1.7rem,16px)/1.3 var(--type);text-align:center;appearance:none}
   .day:focus{box-shadow:inset 0 -3px var(--red)}
   .day:disabled,.day:disabled + .mask{opacity:.35}
   /* пустая дата: iPhone не показывает ничего, а компьютер свою подсказку, поэтому пишем одну на всех */
@@ -181,6 +184,12 @@ const steps = kind === 'order' ? sent.order : sent.steps;
   .day:global(.blank) + .mask{display:block}
   .day:global(.blank)::-webkit-datetime-edit{color:transparent}
   .day::-webkit-date-and-time-value{text-align:center}
+  /* телефон: своя строка вместо системной, чтобы дата и подсказка не встали рядом */
+  @media (hover:none){
+    .day,.day::-webkit-date-and-time-value,.day::-webkit-datetime-edit{color:transparent;-webkit-text-fill-color:transparent}
+    .mask{display:block}
+    .day:not(:global(.blank)) + .mask{color:var(--blue-ink)}
+  }
   @media (hover:hover){
     .day:global(.blank):focus + .mask{display:none}
     .day:global(.blank):focus::-webkit-datetime-edit{color:inherit}
@@ -235,6 +244,7 @@ const steps = kind === 'order' ? sent.order : sent.steps;
   :lang(hy) .fine{font-size:1.2rem}
   :lang(hy) .month{font-size:1.3rem}
   :lang(hy) .reply{font-size:1.8rem}
+  @media (min-width:900px){.sent > .only-m{display:none}}
   @media (max-width:899px){
     .mail,.last{--pad:2.4rem;width:34.2rem}
     .last{--pad:2rem}
@@ -248,10 +258,17 @@ const steps = kind === 'order' ? sent.order : sent.steps;
     .two{display:block}
     .when{width:20rem;margin-top:1.8rem}
     .go{display:block}
-    .sent{display:flex;flex-direction:column;justify-content:center;bottom:2.8rem}
+    /* анкета выше ответа: лишнюю высоту делим поровну между частями, чтобы страница не пустела сверху */
+    .sent,.last .sent,.order .sent,.price .sent,.partner .sent{display:flex;flex-direction:column;top:2rem;bottom:2.8rem}
+    .last .sent{top:2.4rem}
+    .partner .sent{top:1.8rem}
+    .price .sent{top:2.6rem}
+    .sent > *{flex:none}
+    .sent > .number,.sent > .masthead{margin-bottom:0}
     .sent > a{align-self:flex-start}
-    .folder .sent > .number{position:absolute;top:0;left:0;right:0}
-    .fly{width:100%;margin-top:.6rem}
+    .fly{width:100%;margin-block:auto}
+    .sent > :global(.t){margin-top:0!important}
+    .sent > .reply,.sent > ol{margin-bottom:auto}
     /* сбоку места нет: конверт прилетает сверху */
     .mail:not(.done) .fly{translate:0 -6rem;rotate:4deg}
     .envelope > div{height:17.4rem}
@@ -259,7 +276,7 @@ const steps = kind === 'order' ? sent.order : sent.steps;
     dl div{grid-template-columns:6.4rem 1fr}
     .stuck{right:1.2rem;top:.8rem}
     .stuck :global(.postage div){width:5rem;height:6.2rem}
-    .marked{right:4rem;width:11.6rem}
+    .marked{right:4.4rem;top:.6rem;width:9.4rem}
   }
   @media (prefers-reduced-motion:reduce){.sent,.fly,.thump{transition:none}}
 </style>
