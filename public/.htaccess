@@ -9,6 +9,7 @@ AddCharset utf-8 .html .css .js .xml .txt .svg
 <IfModule mod_mime.c>
   AddType video/mp4 .mp4
   AddType font/woff2 .woff2
+  AddType font/ttf .ttf
   AddType image/webp .webp
   AddType image/svg+xml .svg
 </IfModule>
