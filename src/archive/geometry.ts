@@ -139,3 +139,23 @@ export function threads<K extends string>(parts: Record<K, Segment>, seed: numbe
   const drawn = drawThread(Object.values(parts), seed);
   return Object.fromEntries(Object.keys(parts).map((name, i) => [name, drawn[i]!])) as Record<K, DrawnSegment>;
 }
+
+/** Лист с неровным краем, в долях листа. `torn` — глубина рваного низа в точках. */
+export function deckle(w: number, h: number, seed: number, jag = 1.4, torn = 0): string {
+  const rnd = random(seed);
+  const [across, down] = [Math.round(w / 9), Math.round(h / 9)];
+  const list: Point[] = [];
+  for (let i = 0; i < across; i++) list.push([(i * w) / across, rnd() * jag]);
+  for (let i = 0; i < down; i++) list.push([w - rnd() * jag, (i * h) / down]);
+  let depth = 0;
+  for (let i = 0; i < across; i++) {
+    depth = torn ? Math.max(0, Math.min(torn, depth + (rnd() - 0.5) * torn * 1.1)) : rnd() * jag;
+    list.push([w - (i * w) / across, h - depth]);
+  }
+  for (let i = 0; i < down; i++) list.push([rnd() * jag, h - (i * h) / down]);
+  return `polygon(${list.map(([x, y]) => `${((x / w) * 100).toFixed(2)}% ${((y / h) * 100).toFixed(2)}%`).join(',')})`;
+}
+
+/** Именная бирка сбоку: слева клин с дырочкой. */
+export const nameShape = (w: number, h: number): string =>
+  `M22 0 H${w - 6} Q${w} 0 ${w} 6 V${h - 6} Q${w} ${h} ${w - 6} ${h} H22 L0 ${h - 20} V20 Z`;

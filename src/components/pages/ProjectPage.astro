@@ -2,7 +2,7 @@
 import '../../styles/inner.css';
 import { content } from '../../content';
 import { href, type Lang } from '../../i18n';
-import { project as projectOf, projectIds, type ProjectId } from '../../projects';
+import { project as projectOf, projectIds, type GardenId, type ProjectId } from '../../projects';
 import type { ProjectText } from '../../content/types';
 import Clip from '../Clip.astro';
 import Contact from '../Contact.astro';
@@ -12,7 +12,7 @@ import Wide from '../Wide.astro';
 
 interface Props {
   lang: Lang;
-  page: ProjectId;
+  page: Exclude<ProjectId, GardenId>;
 }
 
 const { lang, page } = Astro.props;
@@ -30,18 +30,8 @@ const titles = {
   'normandy-garden': work.normandy.garden.title,
   'normandy-gallery': work.normandy.gallery.title,
 };
-// Три настроения коллекции Garden: тексты и цвета лежат у коллекции, страницы настроений их повторяют.
-const moodPages = ['garden-collection', 'garden-mist', 'garden-night'] as const;
-const inGarden = page === 'garden-collection' || project.moodOf === 'garden-collection';
-const moodsText = inGarden ? content[lang]['garden-collection'].moods : undefined;
-const moodChips = projectOf('garden-collection').moods;
-const darkOf = (id: ProjectId): string => {
-  const colors = projectOf(id).dark!;
-  return `--dark-bg:${colors.bg};--dark-text:${colors.text};--dark-accent:${colors.accent}`;
-};
-// Следующие выпуски: настроения Garden показываются только внутри самой коллекции.
 const more = projectIds
-  .filter((id) => id !== page && (inGarden || !projectOf(id).moodOf))
+  .filter((id) => id !== page && !projectOf(id).moodOf)
   .slice(0, 4);
 ---
 
@@ -80,42 +70,6 @@ const more = projectIds
     )
   }
 
-  {
-    moodsText && moodChips && (
-      <section class="band moods">
-        <div data-reveal>
-          <p class="kicker bordo-text">{moodsText.kicker}</p>
-          <h2 class="bordo-text">{moodsText.title}</h2>
-          <p class="lede">{moodsText.text}</p>
-        </div>
-        <ul class="cards">
-          {
-            moodsText.items.map((mood, index) => {
-              const id = moodPages[index]!;
-              const here = id === page;
-              const inner = (
-                <>
-                  <Phone image={projectOf(id).cover[lang]} alt="" width={96} />
-                  <span class="chips" aria-hidden="true">
-                    {moodChips[index]!.map((color) => <span style={`background:${color}`} />)}
-                  </span>
-                  <h3>{mood.name}</h3>
-                  <p>{mood.line}</p>
-                  <span class="tag">{here ? moodsText.here : moodsText.open}</span>
-                </>
-              );
-              return (
-                <li class:list={['card', { here }]} style={darkOf(id)} data-reveal>
-                  {here ? <div class="in">{inner}</div> : <a class="in" href={href(lang, id)}>{inner}</a>}
-                </li>
-              );
-            })
-          }
-        </ul>
-      </section>
-    )
-  }
-
   <section class="band">
     <div data-reveal>
       <p class="kicker bordo-text">{text.palette.kicker}</p>
@@ -150,46 +104,6 @@ const more = projectIds
       }
     </div>
   </section>
-
-  {
-    text.photos && project.photos && (
-      <section class="band split story photos" style={`background:${project.tint}`}>
-        <figure data-reveal>
-          <div class="video">
-            {
-              'video' in project.photos ? (
-                <Clip name={project.photos.video} poster={project.photos.poster} label={text.photos.alt} toggle={common.videoToggle} />
-              ) : (
-                <Phone image={project.photos.image[lang]} alt={text.photos.alt} width={270} />
-              )
-            }
-          </div>
-          <figcaption>{text.photos.caption}</figcaption>
-        </figure>
-        <div class="words" data-reveal>
-          <p class="kicker bordo-text">{text.photos.kicker}</p>
-          <h2 class="bordo-text">{text.photos.title}</h2>
-          {text.photos.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-          <ul class="ticks">{text.photos.points.map((point) => <li>{point}</li>)}</ul>
-        </div>
-      </section>
-    )
-  }
-
-  {
-    text.studio && (
-      <section class="band split studio" style={darkStyle}>
-        <div class="words" data-reveal>
-          <p class="kicker">{text.studio.kicker}</p>
-          <h2>{text.studio.title}</h2>
-          {text.studio.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-        </div>
-        <ul class="points" data-reveal>
-          {text.studio.points.map((point) => <li><strong>{point.title}</strong><span>{point.text}</span></li>)}
-        </ul>
-      </section>
-    )
-  }
 
   <section class="band notes">
     <div data-reveal>

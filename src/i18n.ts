@@ -7,6 +7,7 @@ export type Lang = (typeof langs)[number];
 export const slugs = {
   home: '',
   prices: 'prices',
+  'ready-to-wear': 'ready-to-wear',
   'wedding-website': 'wedding-website',
   'armenian-wedding': 'armenian-wedding',
   'for-planners': 'for-planners',

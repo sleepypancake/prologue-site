@@ -9,6 +9,8 @@ const files: Record<string, string> = {
   common: 'Общие подписи и кнопки',
   home: 'Главная',
   prices: 'Цены',
+  'ready-to-wear': 'Магазин ready to wear',
+  garden: 'Garden, общие надписи',
   'wedding-website': 'Свадебный сайт',
   'armenian-wedding': 'Армянская свадьба',
   'for-planners': 'Организаторам',

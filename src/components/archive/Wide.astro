@@ -1,0 +1,21 @@
+---
+/** Запись с компьютера на двух прищепках. `d`, `m` — середина верхнего края на нити. */
+import type { ImageMetadata } from 'astro';
+import type { Point } from '../../archive/geometry';
+import At from './At.astro';
+import Pale from './Pale.astro';
+import Pin from './Pin.astro';
+import Pop from './Pop.astro';
+import Reel from './Reel.astro';
+import Sway from './Sway.astro';
+interface Props { video: string | null; poster: ImageMetadata; alt: string; toggle: string; d: Point; ds: readonly [number, number]; m: Point; ms: readonly [number, number] }
+const { video, poster, alt, toggle, d, ds, m, ms } = Astro.props;
+---
+<Pop d={d} m={m}>
+  <Sway d={d} m={m} turn={0.5} swing={1.5}>
+    <At d={[-ds[0] / 2, -3]} m={[-ms[0] / 2, -3]}>
+      {video ? <Reel video={video} poster={poster} alt={alt} toggle={toggle} d={ds} m={ms} border={6} /> : <Pale image={poster} alt={alt} d={ds} m={ms} border={6} />}
+    </At>
+    {[-0.35, 0.33].map((side) => <At d={[ds[0] * side, -55]} m={[ms[0] * side, -50]}><Pin edge={52} /></At>)}
+  </Sway>
+</Pop>

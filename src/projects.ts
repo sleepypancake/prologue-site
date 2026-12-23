@@ -56,8 +56,6 @@ export interface Project {
   wide?: Record<Lang, Wide>;
   /** Тёмные разделы страницы: фон, текст, цвет подписей. Без них — зимние. */
   dark?: { bg: string; text: string; accent: string };
-  /** Цвета настроений коллекции, по порядку из текста. */
-  moods?: [string, string][];
   /** Настроение коллекции: страница показывается внутри неё, а не отдельным выпуском. */
   moodOf?: 'garden-collection';
   /** Гостевая галерея: запись (одна на все языки) или картинка на каждый язык. */
@@ -82,11 +80,6 @@ export const projects = {
     // Запись галереи пока на английском: русской и армянской нет.
     photos: { video: 'garden-dusk-gallery', poster: duskGallery },
     dark: { bg: '#301921', text: '#f3e7e5', accent: '#d8a7b8' },
-    moods: [
-      ['#301921', '#916574'],
-      ['#cfe0cf', '#4f6148'],
-      ['#3f4f3a', '#799677'],
-    ],
     seconds: 26,
     kind: 'concept',
     tint: '#e3d3d6',
@@ -181,4 +174,8 @@ export const projectIds = Object.keys(projects) as ProjectId[];
 export const project = (id: ProjectId): Project => projects[id];
 /** Выпуски без настроений коллекции: обложка, «Работы», список на странице услуг. */
 export const listedIds = projectIds.filter((id) => !project(id).moodOf);
+/** Garden показывается по-своему: `GardenPage.astro`. */
+export const gardenIds = ['garden-collection', 'garden-mist', 'garden-night'] as const satisfies readonly ProjectId[];
+export type GardenId = (typeof gardenIds)[number];
+export const isGarden = (page: string): page is GardenId => gardenIds.some((id) => id === page);
 export const isProject = (page: string): page is ProjectId => page in projects;

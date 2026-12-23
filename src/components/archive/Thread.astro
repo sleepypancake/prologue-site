@@ -1,7 +1,7 @@
 ---
 /** Отрезок красной нити: свой рисунок для компьютера и для телефона. */
 import type { DrawnSegment } from '../../archive/geometry';
-interface Props { d?: DrawnSegment; m?: DrawnSegment }
+interface Props { d?: DrawnSegment | undefined; m?: DrawnSegment | undefined }
 const { d, m } = Astro.props;
 const lines = [{ part: d, width: 1280, only: 'only-d' }, { part: m, width: 390, only: 'only-m' }];
 ---

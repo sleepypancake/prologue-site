@@ -10,10 +10,12 @@
   const check = (root, title) => {
     const words = [...root.querySelectorAll('.t,.line-link,.button,.contents a,.more a,.menu a')].filter((el) => shown(el) && !el.closest('summary') && !el.classList.contains('big'))
       .map((el) => ({ el, name: el.textContent.trim().slice(0, 34), box: text(el) })).filter(({ box }) => box.width);
-    const pictures = [...root.querySelectorAll('.print,.strip,.replies')].filter(shown).map((el) => ({ el, name: el.querySelector('img').alt || 'снимок', box: el.getBoundingClientRect() }));
+    const pictures = [...root.querySelectorAll('.print,.strip,.replies,.pale')].filter(shown).map((el) => ({ el, name: el.querySelector('img')?.alt || 'снимок', box: el.getBoundingClientRect() }));
     for (const [i, a] of words.entries()) {
-      if (a.box.right > sheet.right - 4 || a.box.left < sheet.left + 4) found.push(`${title}край: ${a.name} (${Math.round(a.box.left - sheet.left)}…${Math.round(a.box.right - sheet.left)})`);
+      const film = a.el.closest('.film');
+      if (!film && (a.box.right > sheet.right - 4 || a.box.left < sheet.left + 4)) found.push(`${title}край: ${a.name} (${Math.round(a.box.left - sheet.left)}…${Math.round(a.box.right - sheet.left)})`);
       for (const b of [...words.slice(i + 1), ...pictures]) {
+        if (film && b.el.closest('.film')) continue;
         const x = Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left), y = Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top);
         if (x > 3 && y > 3) found.push(`${title}наезд ${Math.round(x)}×${Math.round(y)}: ${a.name} / ${b.name}`);
       }

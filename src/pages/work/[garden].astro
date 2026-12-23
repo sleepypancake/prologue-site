@@ -1,0 +1,16 @@
+---
+import GardenPage from '../../components/pages/GardenPage.astro';
+import Paper from '../../layouts/Paper.astro';
+import { gardenIds, type GardenId } from '../../projects';
+
+/** `garden-collection` → `/work/garden-collection/`: имя страницы совпадает с концом адреса. */
+export const getStaticPaths = () => gardenIds.map((page) => ({ params: { garden: page }, props: { page } }));
+
+interface Props {
+  page: GardenId;
+}
+
+const { page } = Astro.props;
+---
+
+<Paper lang="en" page={page}><GardenPage lang="en" page={page} /></Paper>

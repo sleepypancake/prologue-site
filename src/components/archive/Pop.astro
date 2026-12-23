@@ -1,7 +1,7 @@
 ---
 /** Появляется, когда нить добегает до точки. */
 import type { Point } from '../../archive/geometry';
-interface Props { d?: Point; m?: Point }
+interface Props { d?: Point | undefined; m?: Point | undefined }
 const { d, m } = Astro.props;
 ---
 <div class:list={['pop', !d && 'only-m', !m && 'only-d']} data-x={d?.[0]} data-y={d?.[1]} data-mx={m?.[0]} data-my={m?.[1]}><slot /></div>

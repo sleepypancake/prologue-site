@@ -62,7 +62,7 @@ const tabs = [{ w: 230, only: 'only-d' }, { w: 250, only: 'only-m' }];
       {tags.map(({ w, h, only }) => (
         <div class={`tag ${only}`} style={`left:${u(-w / 2)}`}>
           <Cut id={`ready-${only}`} shape={tagShape(w, h, 44, 12)} w={w} h={h} color="#f7f2e7" style="padding:7.4rem 3rem 0">
-            <span class="hole" /><Offer offer={ready} href={href(lang, 'garden-collection')} />
+            <span class="hole" /><Offer offer={ready} href={href(lang, 'ready-to-wear')} />
           </Cut>
         </div>
       ))}

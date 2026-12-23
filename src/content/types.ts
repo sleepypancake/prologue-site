@@ -110,6 +110,7 @@ export interface Offer {
 }
 
 type Three<T> = [T, T, T];
+type Pair = [string, string];
 
 export interface PricesText {
   meta: Meta;
@@ -149,11 +150,6 @@ export interface ServiceText {
   contact: ContactText;
 }
 
-export interface Mood {
-  name: string;
-  line: string;
-}
-
 export interface ProjectText {
   meta: Meta;
   crumb: string;
@@ -170,12 +166,6 @@ export interface ProjectText {
   notes: { title: string; paragraphs: string[] };
   /** Только у проектов с широкой записью. */
   desktop?: { kicker: string; title: string; alt: string };
-  /** Только у коллекции Garden: три настроения (Dusk, Mist, Night), текст общий для их страниц. */
-  moods?: { kicker: string; title: string; text: string; here: string; open: string; items: Mood[] };
-  /** Только у проектов с фотогалереей. */
-  photos?: { kicker: string; title: string; paragraphs: string[]; points: string[]; caption: string; alt: string };
-  /** Только у проектов, где рассказано про панель пары. */
-  studio?: { kicker: string; title: string; paragraphs: string[]; points: { title: string; text: string }[] };
   next: string;
   contact: ContactText;
 }
@@ -201,18 +191,78 @@ export interface WorkText {
   contact: ContactText;
 }
 
+/** Общие надписи страниц Garden: коллекция, Mist и Night. */
+export interface GardenShared {
+  kicker: string;
+  price: string;
+  choose: string;
+  back: string;
+  concept: string;
+  wipe: string;
+  moods: { title: string; text: string; others: string; note: string; open: string; here: string; items: Record<'dusk' | 'mist' | 'night', ReadyMood> };
+  invented: string;
+  guests: { title: string; text: string; note: string };
+  /** Пометка у того, чего нет в пакете за $100. */
+  bigger: string;
+  placeholders: string;
+  theirs: string;
+  replies: { alt: string; caption: string };
+  write: string;
+  prices: string;
+}
+
+export interface GardenText {
+  meta: Meta;
+  crumb: string;
+  title: string;
+  intro: string;
+  wideAlt: string;
+  phoneAlt: string;
+  story: { title: string; paragraphs: string[] };
+  palette: { title: string; colors: [string, string, string, string] };
+  captions: [string, string, string, string, string, string];
+  photos?: { title: string; text: string; points: string[]; alt: string };
+  studio?: { title: string; text: string };
+  contact: { title: string; paragraphs: string[] };
+}
+
+export interface StoreText {
+  meta: Meta;
+  crumb: string;
+  kicker: string;
+  title: string;
+  lead: string;
+  price: string;
+  see: string;
+  /** Большая бирка: имена с неё переходят на бирки ниже, никуда не отправляются. */
+  tag: { label: string; placeholder: string; rows: Three<[string, string]>; note: string };
+  demo: string;
+  rail: { title: string; text: string; caption: string };
+  /** Dusk, Mist, Night. */
+  goods: Three<{ line: string; alt: string }>;
+  pick: string;
+  open: string;
+  next: { title: string; text: string; link: string; free: string; note: string };
+  inside: { title: string; yours: string; ours: string; more: string; compare: string; note: string; total: string };
+  steps: { title: string; items: Three<[string, string]> };
+  questions: { title: string; items: [Pair, Pair, Pair, Pair]; calendar: Pair };
+  order: { card: string; title: string; text: string; rows: Three<[string, string]>; write: string; note: string };
+}
+
 export interface SiteText {
   common: CommonText;
   home: HomeText;
   prices: PricesText;
+  garden: GardenShared;
+  'ready-to-wear': StoreText;
   'wedding-website': ServiceText;
   'armenian-wedding': ServiceText;
   'for-planners': ServiceText;
   work: WorkText;
   'tsaghkadzor-winter': ProjectText;
-  'garden-collection': ProjectText;
-  'garden-mist': ProjectText;
-  'garden-night': ProjectText;
+  'garden-collection': GardenText;
+  'garden-mist': GardenText;
+  'garden-night': GardenText;
   'lake-sevan': ProjectText;
   'normandy-garden': ProjectText;
   'normandy-gallery': ProjectText;

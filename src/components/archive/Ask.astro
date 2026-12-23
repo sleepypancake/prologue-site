@@ -1,0 +1,7 @@
+---
+/** Вопрос и ответ. */
+import Text from './Text.astro';
+interface Props { question: string; answer: string }
+const { question, answer } = Astro.props;
+---
+<div><Text look="typed" as="h3" size={15} msize={14.5} text={question} style="margin-bottom:.6rem" /><Text look="book" size={20} msize={19} text={answer} style="line-height:1.38" /></div>

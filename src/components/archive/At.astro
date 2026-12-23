@@ -1,7 +1,7 @@
 ---
 /** Блок на своём месте. Нет места в раскладке — в ней блок не показан. */
 import { vars, type Spot } from '../../archive/geometry';
-interface Props { d?: Spot; m?: Spot; turn?: number; mturn?: number; class?: string }
+interface Props { d?: Spot | undefined; m?: Spot | undefined; turn?: number | undefined; mturn?: number; class?: string }
 const { d, m, turn, mturn, class: name } = Astro.props;
 const style = [
   vars({ x: [d?.[0], m?.[0]], y: [d?.[1], m?.[1]], w: [d?.[2], m?.[2]] }),
