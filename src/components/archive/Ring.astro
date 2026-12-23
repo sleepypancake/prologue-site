@@ -1,0 +1,11 @@
+---
+/** Обвели красным карандашом: место заданного размера или, без размеров, слово, внутри которого лежит. */
+import { vars } from '../../archive/geometry';
+interface Props { w?: readonly [number, number]; h?: readonly [number, number] }
+const { w, h } = Astro.props;
+---
+<svg class={w && h ? 'size' : 'around'} aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style={w && h && vars({ w, h })}><path d="M62 1 C20 -3 -4 22 1 55 C5 90 34 103 60 99 C92 95 104 70 99 40 C95 10 70 -3 38 4" fill="none" stroke="#982c25" stroke-width="2.2" stroke-linecap="round" opacity=".85" vector-effect="non-scaling-stroke" /></svg>
+<style>
+  svg{display:block;overflow:visible;pointer-events:none}
+  .around{position:absolute;left:-1rem;top:-.7rem;width:calc(100% + 2rem);height:calc(100% + 1rem)}
+</style>

@@ -24,6 +24,14 @@ test('все поля доходят, незнакомый вариант про
   assert.match(result.message, /Длинный стол\nпод деревьями$/);
 });
 
+test('карточка агентства приходит со своими полями', () => {
+  const result = letter({ form: 'partner', email: 'hello@example.com', studio: 'Example Events', city: 'Ереван', kind: 'planners', season: 'ten', note: 'Две свадьбы в июне', names: 'лишнее', page: '/for-planners/' });
+  assert.ok(result.ok);
+  assert.match(result.message, /^Карточка от агентства\n\nПочта: hello@example\.com\nКто: Example Events\nГде: Ереван\nЧем занимаются: организаторы\nСвадеб за сезон: до десяти\n/);
+  assert.match(result.message, /Две свадьбы в июне$/);
+  assert.doesNotMatch(result.message, /Дата|Имена/);
+});
+
 test('опечатка в почте и робот не проходят', () => {
   for (const email of ['', 'anna@example,com', 'anna.example.com', 'anna@example', 'a b@example.com']) assert.deepEqual(letter({ email }), { ok: false, status: 400, reason: 'email' });
   assert.deepEqual(letter({ email: 'anna@example.com', website: 'x' }), { ok: false, status: 422, reason: 'robot' });

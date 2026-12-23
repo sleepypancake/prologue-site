@@ -1,0 +1,36 @@
+---
+/**
+ * Конверт, из которого выезжает открытка, когда до него добежала нить. Три слоя одного
+ * рендера: сам конверт, открытка, передний карман. Место внутри — для марок.
+ */
+import { getImage } from 'astro:assets';
+import back from '../../assets/archive/envelope/back.webp';
+import cardEn from '../../assets/archive/envelope/card-en.webp';
+import cardHy from '../../assets/archive/envelope/card-hy.webp';
+import cardRu from '../../assets/archive/envelope/card-ru.webp';
+import front from '../../assets/archive/envelope/front.webp';
+import type { Point } from '../../archive/geometry';
+import type { Lang } from '../../i18n';
+/** `scale` — размер на компьютере и на телефоне, `d`, `m` — точка нити. */
+interface Props { lang: Lang; alt: string; scale: readonly [number, number]; d: Point; m: Point }
+const { lang, alt, scale, d, m } = Astro.props;
+const small = (src: typeof back) => getImage({ src, format: 'webp', quality: 82 });
+const [behind, card, pocket] = await Promise.all([small(back), small({ en: cardEn, ru: cardRu, hy: cardHy }[lang]), small(front)]);
+---
+<div class="env" data-x={d[0]} data-y={d[1]} data-mx={m[0]} data-my={m[1]} style={`--d:${scale[0]};--m:${scale[1]}`}>
+  <img src={behind.src} width={back.width} height={back.height} alt="" style="left:calc(-5rem*var(--s));top:calc(-25.8rem*var(--s));width:calc(64rem*var(--s))" />
+  <div class="inside"><div class="card"><img src={card.src} width={cardEn.width} height={cardEn.height} alt={alt} style="left:calc(-5rem*var(--s));top:calc(-4rem*var(--s));width:calc(47.6rem*var(--s))" /></div></div>
+  <img src={pocket.src} width={front.width} height={front.height} alt="" style="left:calc(-.4rem*var(--s));top:calc(-.4rem*var(--s));width:calc(53.8rem*var(--s))" />
+  <div class="loose"><slot /></div>
+</div>
+<style>
+  .env{--s:var(--d);position:relative;width:calc(53rem*var(--s));height:calc(33rem*var(--s));rotate:1.2deg}
+  img{position:absolute;height:auto;max-width:none}
+  .inside{position:absolute;inset:0;clip-path:inset(-90rem -8rem calc(1.2rem*var(--s)) -8rem)}
+  .card{position:absolute;left:calc(4.2rem*var(--s));top:calc(-33rem*var(--s));width:calc(36.6rem*var(--s));height:calc(60rem*var(--s));rotate:-3deg;transform-origin:50% 100%;transition:translate 1.9s cubic-bezier(.3,.02,.16,1) .25s,rotate 1.3s ease 1.5s}
+  .env.pre .card,:global(.wait) .card{translate:0 calc(33rem*var(--s));rotate:0deg;transition:none}
+  .loose{transition:opacity .4s ease 1.9s,scale .5s cubic-bezier(.3,1.5,.5,1) 1.9s;transform-origin:85% -60%}
+  .env.pre .loose,:global(.wait) .loose{opacity:0;scale:1.12;transition:none}
+  @media (max-width:899px){.env{--s:var(--m)}}
+  @media (prefers-reduced-motion:reduce){.card,.loose{transition:none}}
+</style>

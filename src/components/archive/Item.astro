@@ -1,0 +1,9 @@
+---
+/** Пункт с красным номером: заголовок и строка-другая под ним. */
+import Text from './Text.astro';
+interface Props { number?: string; title: string; text: string; size?: readonly [number, number]; line?: readonly [number, number]; muted?: boolean }
+const { number, title, text, size = [26, 25], line = [19, 18.5], muted = false } = Astro.props;
+---
+{number && <Text look="typed" size={14} msize={13} text={number} style="color:var(--red)" />}
+<Text look="book" as="h3" size={size[0]} msize={size[1]} text={title} style="line-height:1.2;margin:.2rem 0 .6rem" />
+<Text look="book" size={line[0]} msize={line[1]} text={text} style={`line-height:1.36${muted ? ';color:var(--muted)' : ''}`} />

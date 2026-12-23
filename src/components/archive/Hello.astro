@@ -1,0 +1,10 @@
+---
+/** «Привет» на трёх языках, от руки. */
+---
+<div class="hello" aria-hidden="true"><span>hello</span><span>привет</span><span lang="hy">բարև</span></div>
+<style>
+  .hello{display:flex;gap:1.8rem;align-items:baseline;margin-bottom:1.4rem;color:var(--blue-ink);font:400 2.5rem/1.35 'Marck Script',cursive}
+  .hello span:first-child{font-family:'Nothing You Could Do',cursive}
+  .hello span:last-child{font:oblique 12deg 2rem/1.35 'Noto Serif Armenian Variable',serif}
+  @media (max-width:899px){.hello{font-size:2rem}}
+</style>

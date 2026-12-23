@@ -12,7 +12,7 @@ export interface CommonText {
   languagesLabel: string;
   channels: { instagram: string; whatsapp: string; telegram: string };
   /** Подвал нового дизайна. */
-  footer: { service: string; armenian: string; planners: string; stories: string; prices: string };
+  footer: { service: string; armenian: string; planners: string; studio: string; stories: string; prices: string };
   /** Шапка внутренних страниц нового дизайна. */
   menu: { stories: string; ready: string; prices: string; write: string };
   store: string;
@@ -127,27 +127,74 @@ export interface PricesText {
   contact: { title: string; text: string; planners: string; plannersLink: string };
 }
 
-export type Screen =
-  | 'sevan-1'
-  | 'sevan-2'
-  | 'sevan-3'
-  | 'sevan-4'
-  | 'sevan-5'
-  | 'sevan-6';
+type Four<T> = [T, T, T, T];
+type Six<T> = [T, T, T, T, T, T];
 
-export interface ServiceText {
+export interface WebsiteText {
   meta: Meta;
   crumb: string;
-  hero: { title: string; deck: string; lead: string; cta: string; coverAlt: string };
-  facts: { value: string; label: string }[];
-  story?: { kicker: string; title: string; paragraphs: string[] };
-  features: { kicker: string; title: string; items: { title: string; text: string; screen?: Screen }[]; note?: string };
-  studio?: { kicker: string; title: string; text: string; alt: string };
-  steps?: { kicker: string; title: string; items: Step[]; note: string };
-  price: { kicker: string; value: string; text: string; store: string };
-  questions: { kicker: string; items: Question[] };
-  works: { kicker: string; title: string };
-  contact: ContactText;
+  hero: { title: string; lead: string; cta: string; prices: string; note: string; alt: string; stamp: string; invented: string };
+  /** Шесть частей приглашения: обложка, день, место, дресс-код, пожелания, ответ. */
+  guests: {
+    title: string;
+    items: Six<Pair>;
+    coverAlt: string;
+    day: { title: string; rows: Four<Pair> };
+    mapAlt: string;
+    wish: string;
+    reply: { title: string; rows: Three<string>; yes: string; no: string };
+    source: string;
+  };
+  studio: { title: string; text: string; link: string; alt: string; caption: string; note: string };
+  steps: { title: string; items: Six<Pair>; start: string };
+  ways: { title: string; link: string };
+  questions: { title: string; note: string; alt: string; calendar: Pair; items: Six<Pair> };
+  contact: { title: string; paragraphs: string[] };
+}
+
+export interface ArmenianText {
+  meta: Meta;
+  crumb: string;
+  hero: { title: string; lead: string; cta: string };
+  /** Открытки: куда летит и что на штемпеле. Сами тексты — на трёх языках на всех страницах. */
+  cards: Three<Pair>;
+  /** Города по нити: Глендейл, Москва, Лион, Ереван. */
+  guests: { title: string; paragraphs: string[]; cities: Four<Pair>; note: string };
+  screens: { title: string; items: Four<Pair>; source: string };
+  questions: { title: string; note: string; read: string; tap: string; alt: string; items: Four<Pair> };
+  contact: { title: string; paragraphs: string[] };
+}
+
+export interface PlannersText {
+  meta: Meta;
+  crumb: string;
+  hero: { title: string; lead: string; cta: string };
+  /** Семь строк списка: кто, сколько, пометка. Галочки одинаковы на всех языках. */
+  list: { title: string; rows: [name: string, count: string, note: string][]; example: string };
+  job: { title: string; paragraphs: string[]; notes: Three<string> };
+  studio: { title: string; text: string; link: string; alt: string; caption: string; note: string };
+  six: { title: string; items: Six<Pair> };
+  four: { title: string; items: Four<Pair> };
+  questions: Four<Pair>;
+  contact: { title: string; paragraphs: string[] };
+}
+
+export interface StudioText {
+  meta: Meta;
+  crumb: string;
+  hero: { title: string; lead: string; cta: string; prices: string };
+  /** `caption` продолжает число секунд. */
+  film: { label: string; caption: string; jump: string; chapters: Six<string> };
+  overview: { title: string; text: string; alt: string; note: string };
+  /** Четыре семьи на нити: отправлено, не отправлено, ответили, ответили. */
+  links: { title: string; text: string; alt: string; families: Four<Pair> };
+  reply: { title: string; paragraphs: string[]; guestAlt: string; formAlt: string; source: string; note: string };
+  numbers: { title: string; text: string; alt: string; note: string };
+  kitchen: { title: string; text: string; alt: string; bill: { title: string; rows: Four<Pair>; thanks: string } };
+  couples: { number: string; kind: string; title: string; text: string; link: string };
+  planners: { number: string; kind: string; title: string; text: string; link: string };
+  questions: { title: string; note: string; album: string; called: string; alt: string; families: Three<Pair>; items: Six<Pair> };
+  contact: { title: string; paragraphs: string[] };
 }
 
 /** Общие надписи страниц историй. */
@@ -277,6 +324,8 @@ export interface LetterText {
   failed: string;
   must: string;
   quick: string;
+  /** Карточка агентства: своя форма на странице организаторов. */
+  partner: { kind: string; studio: string; city: string; are: string; kinds: [string, string, string, string, string]; season: string; seasons: Three<string>; mail: string; note: string; send: string; thanks: string; next: string };
   sent: { stamp: string; to: string; from: string; date: string; you: string; later: string; thanks: string; reply: string; fix: string; steps: Three<string>; order: Three<string>; stories: string };
 }
 
@@ -287,9 +336,10 @@ export interface SiteText {
   prices: PricesText;
   garden: GardenShared;
   'ready-to-wear': StoreText;
-  'wedding-website': ServiceText;
-  'armenian-wedding': ServiceText;
-  'for-planners': ServiceText;
+  'wedding-website': WebsiteText;
+  'armenian-wedding': ArmenianText;
+  'for-planners': PlannersText;
+  'prologue-studio': StudioText;
   stories: StoriesShared;
   work: WorkText;
   'tsaghkadzor-winter': StoryText;

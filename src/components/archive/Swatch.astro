@@ -1,0 +1,20 @@
+---
+/** Лоскут шёлка, обрезанный зигзагом. */
+import { vars } from '../../archive/geometry';
+interface Props { color: string; w: readonly [number, number]; h: readonly [number, number]; turn?: number }
+const { color, w, h, turn = 0 } = Astro.props;
+const [across, down] = [Math.round(w[0] / 8), Math.round(h[0] / 8)];
+const [x, y] = [400 / w[0], 400 / h[0]];
+const edge = (count: number) => Array.from({ length: count }, (_, i) => [(i * 100) / count, i % 2 ? 0 : 1] as const);
+const shape = [
+  ...edge(across).map(([at, deep]) => [at, deep * y]),
+  ...edge(down).map(([at, deep]) => [100 - deep * x, at]),
+  ...edge(across).map(([at, deep]) => [100 - at, 100 - deep * y]),
+  ...edge(down).map(([at, deep]) => [deep * x, 100 - at]),
+].map(([a, b]) => `${a!.toFixed(1)}% ${b!.toFixed(1)}%`).join(',');
+---
+<span aria-hidden="true" class="swatch" style={`rotate:${turn}deg`}><span class="size" style={`${vars({ w, h })};clip-path:polygon(${shape});background:linear-gradient(118deg,rgba(255,255,255,.28),rgba(255,255,255,0) 38%,rgba(0,0,0,.12) 62%,rgba(255,255,255,.14)),${color}`} /></span>
+<style>
+  .swatch{display:block;filter:drop-shadow(0 3px 4px rgba(50,28,16,.28))}
+  .swatch span{display:block}
+</style>

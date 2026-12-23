@@ -11,17 +11,18 @@ export {};
 function start(mail: HTMLElement, form: HTMLFormElement): void {
   const find = <T extends HTMLElement>(selector: string): T => mail.querySelector<T>(selector)!;
   const email = find<HTMLInputElement>('[name=email]');
-  const date = find<HTMLInputElement>('[name=date]');
-  const undecided = find<HTMLInputElement>('[name=undecided]');
+  // у карточки агентства нет даты свадьбы
+  const date = mail.querySelector<HTMLInputElement>('[name=date]');
+  const undecided = mail.querySelector<HTMLInputElement>('[name=undecided]');
   const button = find<HTMLButtonElement>('[type=submit]');
   const hint = find('#letter-hint');
   const failed = find('.failed');
   const sent = find('.sent');
 
   const today = new Date();
-  date.min = [today.getFullYear(), today.getMonth() + 1, today.getDate()].map((part) => String(part).padStart(2, '0')).join('-');
-  const settle = (): void => { date.disabled = undecided.checked; };
-  undecided.addEventListener('change', settle);
+  if (date) date.min = [today.getFullYear(), today.getMonth() + 1, today.getDate()].map((part) => String(part).padStart(2, '0')).join('-');
+  const settle = (): void => { if (date && undecided) date.disabled = undecided.checked; };
+  undecided?.addEventListener('change', settle);
   // браузер сам восстанавливает галочку, когда на страницу возвращаются
   settle();
 
@@ -50,7 +51,7 @@ function start(mail: HTMLElement, form: HTMLFormElement): void {
     failed.textContent = '';
     judge(!email.validity.valid);
     if (!email.validity.valid) return email.focus();
-    if (!date.disabled && !date.reportValidity()) return;
+    if (date && !date.disabled && !date.reportValidity()) return;
 
     const data = new URLSearchParams();
     for (const [name, value] of new FormData(form)) if (typeof value === 'string' && value && name !== 'undecided') data.set(name, value);
@@ -70,8 +71,8 @@ function start(mail: HTMLElement, form: HTMLFormElement): void {
     }
 
     for (const place of mail.querySelectorAll('[data-echo=email]')) place.textContent = email.value.trim();
-    const day = find('[data-echo=date]');
-    day.textContent = data.has('date') ? new Date(`${date.value}T12:00`).toLocaleDateString(mail.dataset['lang'] === 'en' ? 'en-GB' : mail.dataset['lang'], { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s?г\.$/, '') : (day.dataset['usual'] ?? '');
+    const day = mail.querySelector<HTMLElement>('[data-echo=date]');
+    if (day) day.textContent = date && data.has('date') ? new Date(`${date.value}T12:00`).toLocaleDateString(mail.dataset['lang'] === 'en' ? 'en-GB' : mail.dataset['lang'], { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s?г\.$/, '') : (day.dataset['usual'] ?? '');
     mail.classList.add('done');
     sent.focus({ preventScroll: true });
     // на телефоне кнопка далеко от конверта: показываем, как он прилетел
