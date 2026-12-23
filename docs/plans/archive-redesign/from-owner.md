@@ -83,7 +83,7 @@ tags: [prologue, archive-redesign]
 
 Свадебный сайт и армянская свадьба:
 26. instead of / a dozen messages
-27. peonies, / and one good song
+27. peonies, / and one good / song
 28. glued in as they came
 29. one link / for all of them
 30. families ask these first
@@ -148,6 +148,9 @@ tags: [prologue, archive-redesign]
 75. the design you chose / is already circled
 76. Dear Prologue,
 
+Добавились при переносе Prologue Studio:
+77. 11 of 15 have answered
+
 ### Русский
 
 Главная:
@@ -184,9 +187,9 @@ tags: [prologue, archive-redesign]
 27. кто едет в автобусе?
 28. число для площадки
 29. или сразу к главе
-30. всё о семье сразу
+30. ~~всё о семье сразу~~ (не нужно)
 31. спасибо!
-32. листайте альбом
+32. ~~листайте альбом~~ (не нужно)
 33. Дядя Гарник звонил, придёт!
 34. вся история
 35. на бумаге / и на экране
@@ -235,6 +238,16 @@ tags: [prologue, archive-redesign]
 70. Здравствуйте, Prologue!
 71. обязательна / только почта
 72. ваша
+
+Добавились со свадебным сайтом, армянской свадьбой и Prologue Studio:
+73. вместо десятка / сообщений
+74. вклеили, как задавали
+75. одна ссылка / на всех
+76. это спрашивают первым
+77. одно касание, / и все тёти посчитаны
+78. 11 из 15 уже ответили
+79. один раз / за всех
+80. с кухонного стола
 
 ### Армянский
 

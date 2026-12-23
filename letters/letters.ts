@@ -2,10 +2,12 @@
  * Письма с сайта → Telegram. Здесь правила без сети: что принять и как это выглядит в чате.
  * Файл общий для сервиса (`server.ts`) и для `pnpm dev`. Ничего не хранит и не пишет в журнал.
  */
-const LIMITS = { email: 200, date: 10, names: 120, place: 160, wishes: 2000 } as const;
+const LIMITS = { email: 200, date: 10, names: 120, place: 160, wishes: 2000, studio: 160, city: 120, note: 1000 } as const;
 const CHOICES = {
   design: { dusk: 'Garden Dusk', mist: 'Garden Mist', night: 'Garden Night', help: 'просят помочь выбрать' },
   package: { ready: 'ready to wear, $100', made: 'на заказ, от $250', full: 'full editorial, от $1000', help: 'пока не знают' },
+  kind: { planners: 'организаторы', venue: 'площадка', stationers: 'полиграфия', florists: 'флористы', other: 'другое' },
+  season: { few: 'одна-две', ten: 'до десяти', more: 'больше десяти' },
   lang: { en: 'английский', ru: 'русский', hy: 'армянский' },
 } as const;
 
@@ -32,19 +34,13 @@ export function readLetter(form: URLSearchParams): Checked {
   const page = /^\/[a-z0-9/-]{0,80}$/.test(form.get('page') ?? '') ? form.get('page')! : '';
   const line = (name: string, value: string): string => (value ? `${name}: ${value.replaceAll('\n', ' ')}` : '');
   const wishes = field('wishes');
-  const rows = [
-    'Новое письмо с сайта',
-    '',
-    line('Почта', email),
-    line('Имена', field('names')),
-    line('Дата', date || 'ещё не решили'),
-    line('Место', field('place')),
-    line('Дизайн', choice('design')),
-    line('Пакет', choice('package')),
-    line('Язык', choice('lang')),
-    line('Страница', page),
-  ].filter((row, i) => row || i === 1);
-  return { ok: true, message: rows.join('\n') + (wishes ? `\n\n${wishes}` : '') };
+  const agency = form.get('form') === 'partner';
+  const about = agency
+    ? [line('Кто', field('studio')), line('Где', field('city')), line('Чем занимаются', choice('kind')), line('Свадеб за сезон', choice('season'))]
+    : [line('Имена', field('names')), line('Дата', date || 'ещё не решили'), line('Место', field('place')), line('Дизайн', choice('design')), line('Пакет', choice('package'))];
+  const rows = [line('Почта', email), ...about, line('Язык', choice('lang')), line('Страница', page)].filter(Boolean);
+  const note = agency ? field('note') : wishes;
+  return { ok: true, message: [agency ? 'Карточка от агентства' : 'Новое письмо с сайта', rows.join('\n'), note].filter(Boolean).join('\n\n') };
 }
 
 /** Не больше `each` писем с одного адреса и `total` со всех за своё время. Адреса живут только в памяти. */

@@ -11,6 +11,7 @@ export const slugs = {
   'wedding-website': 'wedding-website',
   'armenian-wedding': 'armenian-wedding',
   'for-planners': 'for-planners',
+  'prologue-studio': 'prologue-studio',
   work: 'work',
   'tsaghkadzor-winter': 'work/tsaghkadzor-winter',
   'garden-collection': 'work/garden-collection',

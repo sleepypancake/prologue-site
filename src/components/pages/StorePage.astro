@@ -16,6 +16,7 @@ import Clip from '../archive/Clip.astro';
 import Cut from '../archive/Cut.astro';
 import Footer from '../archive/Footer.astro';
 import Head from '../archive/Head.astro';
+import Hello from '../archive/Hello.astro';
 import Kraft from '../archive/Kraft.astro';
 import Leaf from '../archive/Leaf.astro';
 import LetterForm from '../archive/LetterForm.astro';
@@ -73,7 +74,7 @@ const free = [{ d: [760, 90], m: [300, 64], turn: 1.2, text: next.free }, { d: [
         {tag.rows.map(([name, value]) => <div><dt><Text look="typed" as="span" size={13} text={name} style="color:#5a4a34" /></dt><dd><Text look="book" as="span" size={20} msize={18} text={value} style="line-height:1.25" /></dd></div>)}
       </dl>
     </Kraft>
-    <At d={[566, 590]} m={[60, 892]}><Text look="hand" size={24} msize={21} turn={-4} text={tag.note} style={red} /></At>
+    <At d={[566, 590]} m={[60, lang === 'hy' ? 926 : 892]}><Text look="hand" size={24} msize={21} turn={-4} text={tag.note} style={red} /></At>
     <At d={[630, 310]}><Arrow path="M16 262 C-14 176 -8 66 36 8 M16 14 L38 6 L42 28" w={50} h={270} red /></At>
     <At m={[318, 878]}><Arrow path="M4 46 C24 40 36 24 38 4 M26 16 L39 3 L48 18" w={54} h={54} red /></At>
     <At d={[1124, 506]} turn={16}><img class="flower" src={foxglove.src} width={foxglove.width} height={foxglove.height} alt="" /></At>
@@ -183,7 +184,7 @@ const free = [{ d: [760, 90], m: [300, 64], turn: 1.2, text: next.free }, { d: [
     <At d={[290, 130]} m={[140, 98]}><Tape w={118} turn={-3} striped /></At>
     <At d={[690, 156]} m={[20, 466]}>
       <Airmail w={[430, 350]} h={[214, 246]} turn={1}>
-        <div class="hello" aria-hidden="true"><span>hello</span><span>привет</span><span lang="hy">բարև</span></div>
+        <Hello />
         <div class="letter"><Ask question={two[0]} answer={two[1]} /></div>
       </Airmail>
     </At>
@@ -238,9 +239,6 @@ const free = [{ d: [760, 90], m: [300, 64], turn: 1.2, text: next.free }, { d: [
   .steps li { width: 27rem; }
   .steps li:nth-child(2) { margin-top: 3.6rem; }
   .steps li:nth-child(3) { margin-top: 1.6rem; }
-  .hello { display: flex; gap: 1.8rem; align-items: baseline; margin-bottom: 1.4rem; color: var(--blue-ink); font: 400 2.5rem/1.35 'Marck Script', cursive; }
-  .hello span:first-child { font-family: 'Nothing You Could Do', cursive; }
-  .hello span:last-child { font: oblique 12deg 2rem/1.35 'Noto Serif Armenian Variable', serif; }
   .letter { max-width: 35rem; }
   :lang(hy) .out { font-size: calc(1.6rem * var(--fit, 1)); }
   :lang(hy) input { font-size: 2.2rem; }
@@ -256,6 +254,5 @@ const free = [{ d: [760, 90], m: [300, 64], turn: 1.2, text: next.free }, { d: [
     .silk span { width: 2.2rem; height: 2.2rem; }
     .steps { display: block; }
     .steps li { display: grid; grid-template-columns: 4rem 1fr; align-items: baseline; width: auto; margin: 0 !important; padding: 1.1rem 0 0.9rem; border-top: 1px solid rgba(38, 32, 27, 0.2); }
-    .hello { font-size: 2rem; }
-  }
+    }
 </style>

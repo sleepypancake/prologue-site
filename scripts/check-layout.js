@@ -10,21 +10,28 @@
   const check = (root, title) => {
     const words = [...root.querySelectorAll('.t,.line-link,.button,.contents a,.more a,.menu a')].filter((el) => shown(el) && !el.closest('summary') && !el.classList.contains('big'))
       .map((el) => ({ el, name: el.textContent.trim().slice(0, 34), box: text(el) })).filter(({ box }) => box.width);
-    const pictures = [...root.querySelectorAll('.print,.strip,.replies,.pale')].filter(shown).map((el) => ({ el, name: el.querySelector('img')?.alt || 'снимок', box: el.getBoundingClientRect() }));
+    const pictures = [...root.querySelectorAll('.print,.strip,.replies,.pale,.film-box')].filter(shown).map((el) => ({ el, name: el.querySelector('img')?.alt || 'снимок', box: el.getBoundingClientRect() }));
+    const papers = [...root.querySelectorAll('.leaf,.slip,.airmail,.kraft .body,.index,.tag')].filter(shown).map((el) => ({ el, box: el.getBoundingClientRect() }));
     for (const [i, a] of words.entries()) {
-      const film = a.el.closest('.film');
+      const film = a.el.closest('.film,.album');
       if (!film && (a.box.right > sheet.right - 4 || a.box.left < sheet.left + 4)) found.push(`${title}край: ${a.name} (${Math.round(a.box.left - sheet.left)}…${Math.round(a.box.right - sheet.left)})`);
       for (const b of [...words.slice(i + 1), ...pictures]) {
-        if (film && b.el.closest('.film')) continue;
+        if (film && b.el.closest('.film,.album')) continue;
         const x = Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left), y = Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top);
         if (x > 3 && y > 3) found.push(`${title}наезд ${Math.round(x)}×${Math.round(y)}: ${a.name} / ${b.name}`);
+      }
+      const own = a.el.closest('.leaf,.slip,.airmail,.kraft .body,.index,.tag');
+      for (const { el, box } of papers) {
+        if (el.contains(a.el) || (own && own.compareDocumentPosition(el) & 2)) continue;
+        const x = Math.min(a.box.right, box.right) - Math.max(a.box.left, box.left), y = Math.min(a.box.bottom, box.bottom) - Math.max(a.box.top, box.top);
+        if (x > 9 && y > 9) found.push(`${title}лист закрыл ${Math.round(x)}×${Math.round(y)}: ${a.name} / ${el.textContent.trim().slice(0, 24)}`);
       }
       const mail = root.querySelector('.mail');
       if (mail && shown(mail) && !mail.contains(a.el)) {
         const m = mail.getBoundingClientRect();
         if (Math.min(a.box.right, m.right) - Math.max(a.box.left, m.left) > 3 && Math.min(a.box.bottom, m.bottom + 20) - Math.max(a.box.top, m.top - 12) > 3) found.push(`${title}форма наехала: ${a.name}`);
       }
-      const box = a.el.closest('.inside,.note,.card,.page,.tag,.sheet-of-letter')?.getBoundingClientRect();
+      const box = a.el.closest('.inside,.note,.card,.page,.tag,.sheet-of-letter,.leaf,.slip,.airmail,.index,.kraft .body')?.getBoundingClientRect();
       if (box && (a.box.bottom > box.bottom - 4 || a.box.right > box.right - 4)) found.push(`${title}не влезает: ${a.name}`);
     }
   };

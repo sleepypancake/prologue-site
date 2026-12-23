@@ -6,7 +6,7 @@ import { contacts, priceFrom, prices, videosRecorded } from './site';
 
 /** «ARMENIAN WEDDING» в крошках на экране — «Armenian wedding» в результатах поиска. */
 const sentence = (text: string, lang: Lang): string =>
-  text.charAt(0) + text.slice(1).toLocaleLowerCase(lang);
+  text === text.toLocaleUpperCase(lang) ? text.charAt(0) + text.slice(1).toLocaleLowerCase(lang) : text;
 
 /** Картинка для ссылки в мессенджерах и соцсетях, 1200×630. */
 export const linkImage = (page: PageId): string => `/og/${isProject(page) ? project(page).key : 'home'}.jpg`;
@@ -29,7 +29,7 @@ export function structuredData(lang: Lang, page: PageId, site: URL) {
     },
   ];
 
-  if (page === 'home' || page === 'wedding-website' || page === 'armenian-wedding' || page === 'for-planners') {
+  if (page === 'home' || page === 'wedding-website' || page === 'armenian-wedding' || page === 'for-planners' || page === 'prologue-studio') {
     graph.push({
       '@type': 'Service',
       name,

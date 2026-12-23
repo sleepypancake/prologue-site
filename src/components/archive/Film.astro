@@ -1,0 +1,31 @@
+---
+/** Запись с круглой кнопкой: сама не играет, глава (`data-chapter`) перематывает. Скрипт — `scripts/film.ts`. */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { vars } from '../../archive/geometry';
+interface Side { video: string; poster: ImageMetadata; size: readonly [number, number] }
+interface Props { d: Side; m: Side; label: string }
+const { d, m, label } = Astro.props;
+const [wide, narrow] = await Promise.all([d, m].map(({ poster }) => getImage({ src: poster, format: 'webp', quality: 82 })));
+---
+<div class="film-box size" style={`${vars({ w: [d.size[0], m.size[0]], h: [d.size[1], m.size[1]] })}`}>
+  <picture><source media="(max-width:899px)" srcset={narrow!.src} width={m.poster.width} height={m.poster.height} /><img src={wide!.src} width={d.poster.width} height={d.poster.height} alt="" /></picture>
+  <video data-d={`/video/${d.video}.mp4`} data-m={`/video/${m.video}.mp4`} aria-label={label} preload="none" muted playsinline></video>
+  <button type="button" class="play" aria-label={label}>
+    <svg aria-hidden="true" viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="rgba(251,247,238,.94)" /><path d="M44 3 C18 1 2 22 4 45 C6 70 28 83 48 80 C71 77 84 56 79 34 C75 14 58 2 38 6" fill="none" stroke="#982c25" stroke-width="2.4" stroke-linecap="round" /><path d="M34 27 L59 42 L34 57 Z" fill="#982c25" stroke="#982c25" stroke-width="3" stroke-linejoin="round" /></svg>
+  </button>
+</div>
+<script>
+  import '../../scripts/film';
+</script>
+<style>
+  .film-box{position:relative;box-sizing:border-box;padding:.8rem;border-radius:.9rem;background:#f6efe1;box-shadow:0 1rem 2.4rem rgba(50,28,16,.26)}
+  img,video{display:block;width:100%;height:100%;object-fit:cover;border-radius:.4rem;background:#f4eee8}
+  video{position:absolute;inset:.8rem;width:calc(100% - 1.6rem);height:calc(100% - 1.6rem);visibility:hidden}
+  .on video{visibility:visible}
+  .play{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;width:100%;padding:0 0 4.5%;border:0;background:none;cursor:pointer;transition:opacity .4s}
+  .play svg{width:6.6rem;height:6.6rem;overflow:visible;transition:scale .4s cubic-bezier(.3,1.4,.5,1)}
+  .play:hover svg{scale:1.08}
+  .on .play{opacity:0;pointer-events:none;visibility:hidden}
+  @media (prefers-reduced-motion:reduce){.play,.play svg{transition:none}}
+</style>

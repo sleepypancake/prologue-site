@@ -1,0 +1,11 @@
+---
+/** Зачёркнуто от руки: линия во всю ширину строки, поверх неё. */
+interface Props { seed?: number }
+const { seed = 1 } = Astro.props;
+const wave = (i: number, reach: number) => 10 + Math.sin(i * 2.4 + seed * 1.7) * reach;
+const path = Array.from({ length: 8 }, (_, i) => ` S${(i * 12.5 + 6).toFixed(1)} ${wave(i, 7).toFixed(1)} ${((i + 1) * 12.5).toFixed(1)} ${wave(i + 4, 3).toFixed(1)}`).join('');
+---
+<svg aria-hidden="true" viewBox="0 0 100 20" preserveAspectRatio="none"><path d={`M0 10${path}`} fill="none" stroke="#982c25" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke" /></svg>
+<style>
+  svg{position:absolute;left:-2%;top:50%;width:104%;height:2.4rem;margin-top:-1.2rem;overflow:visible;pointer-events:none}
+</style>

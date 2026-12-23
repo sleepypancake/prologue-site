@@ -6,6 +6,7 @@ import { content } from '../../content';
 import type { Lang } from '../../i18n';
 import Arrow from './Arrow.astro';
 import At from './At.astro';
+import Clip from './Clip.astro';
 import Footer from './Footer.astro';
 import LetterForm, { type LetterKind } from './LetterForm.astro';
 import Stage from './Stage.astro';
@@ -17,7 +18,7 @@ const { lang, d, m, kind = 'folder', title, paragraphs, words } = Astro.props;
 const { must, quick } = content[lang].letter;
 const [tall, mtall] = letterHeight[kind][lang];
 const top = 156 + words;
-const wide = kind === 'price';
+const wide = kind === 'price' || kind === 'partner';
 const below = Math.max(tall, 700) + 50;
 ---
 <Stage id="contact" d={below + 186} m={top + mtall + (lang === 'hy' ? 350 : 290)}>
@@ -26,9 +27,10 @@ const below = Math.max(tall, 700) + 50;
     <Text look="book" as="h2" size={36} msize={30} text={title} style="line-height:1.15;margin-bottom:1.4rem" />
     {paragraphs.map((paragraph) => <Text look="book" size={21} msize={19} text={paragraph} style="line-height:1.42;margin-bottom:1.4rem" />)}
     <slot />
-    <div class="must only-d"><Text look="hand" size={24} turn={-5} text={wide ? quick : must} style="color:var(--red)" /><Arrow path="M2 10 C26 24 54 26 88 14 M74 4 L89 14 L78 28" w={96} h={40} red /></div>
+    <div class="must only-d"><Text look="hand" size={24} turn={-5} text={kind === 'price' ? quick : must} style="color:var(--red)" /><Arrow path="M2 10 C26 24 54 26 88 14 M74 4 L89 14 L78 28" w={96} h={40} red /></div>
   </At>
   <At d={[wide ? 590 : 620, 50]} m={[wide ? 16 : 24, top]}><LetterForm lang={lang} kind={kind} /></At>
+  {kind === 'partner' && <At d={[860, 24]} m={[176, top - 26]}><Clip turn={8} /></At>}
   <Footer lang={lang} d={below + 70} m={top + mtall + 70} />
 </Stage>
 <style>

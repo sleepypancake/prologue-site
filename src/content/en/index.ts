@@ -12,6 +12,7 @@ import { letter } from './letter';
 import { normandyGallery } from './normandy-gallery';
 import { normandyGarden } from './normandy-garden';
 import { prices } from './prices';
+import { prologueStudio } from './prologue-studio';
 import { readyToWear } from './ready-to-wear';
 import { stories } from './stories';
 import { tsaghkadzorWinter } from './tsaghkadzor-winter';
@@ -28,6 +29,7 @@ export const en = {
   'wedding-website': weddingWebsite,
   'armenian-wedding': armenianWedding,
   'for-planners': forPlanners,
+  'prologue-studio': prologueStudio,
   stories,
   work,
   'tsaghkadzor-winter': tsaghkadzorWinter,

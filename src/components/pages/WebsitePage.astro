@@ -1,0 +1,242 @@
+---
+/** «Свадебный сайт»: конверт, шесть частей приглашения, кабинет, шаги, три пакета, вопросы. */
+import clematis from '../../assets/archive/bits/clematis.webp';
+import foxglove from '../../assets/archive/bits/foxglove.webp';
+import map from '../../assets/archive/bits/map.svg';
+import peony from '../../assets/archive/bits/peony.webp';
+import { studioShot } from '../../archive/studio';
+import { desktop, phone } from '../../archive/website-threads';
+import { content } from '../../content';
+import { href, type Lang } from '../../i18n';
+import Airmail from '../archive/Airmail.astro';
+import Ask from '../archive/Ask.astro';
+import At from '../archive/At.astro';
+import Calendar from '../archive/Calendar.astro';
+import Clip from '../archive/Clip.astro';
+import Contact from '../archive/Contact.astro';
+import Envelope from '../archive/Envelope.astro';
+import Flower from '../archive/Flower.astro';
+import Head from '../archive/Head.astro';
+import Hello from '../archive/Hello.astro';
+import Item from '../archive/Item.astro';
+import Kraft from '../archive/Kraft.astro';
+import Leaf from '../archive/Leaf.astro';
+import Pop from '../archive/Pop.astro';
+import Postage from '../archive/Postage.astro';
+import Postmark from '../archive/Postmark.astro';
+import Print from '../archive/Print.astro';
+import Ring from '../archive/Ring.astro';
+import Shot from '../archive/Shot.astro';
+import Slip from '../archive/Slip.astro';
+import Stage from '../archive/Stage.astro';
+import Strike from '../archive/Strike.astro';
+import Swatch from '../archive/Swatch.astro';
+import Tag from '../archive/Tag.astro';
+import Tape from '../archive/Tape.astro';
+import Text from '../archive/Text.astro';
+import Thread from '../archive/Thread.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { 'wedding-website': text, prices } = content[lang];
+const { hero, guests, studio, steps, ways, questions, contact } = text;
+const [cover, day, place, dress, wishes, answer] = guests.items;
+const [one, two, three, four, five, six] = questions.items;
+const muted = 'color:var(--muted)';
+const red = 'color:var(--red)';
+const h2 = 'line-height:1.15;margin-bottom:1.4rem';
+const roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+const tags = [
+  { d: [520, 132], m: [100, 156], turn: -2 },
+  { d: [760, 156], m: [290, 140], turn: 1.5 },
+  { d: [1000, 130], m: [195, 336], turn: -1 },
+] as const;
+const scarlet = 'rgba(152,44,37,.34)';
+---
+
+<header>
+  <Stage d={860} m={1010} auto={0.01}>
+    <Thread d={desktop.top} m={phone.top} />
+    <Head lang={lang} page="wedding-website" />
+    <At d={[112, 190, 430]} m={[24, 140, 336]}>
+      <Text look="book" as="h1" size={46} msize={36} text={hero.title} style="line-height:1.12;margin-bottom:1.6rem" />
+      <Text look="book" size={21} msize={19} text={hero.lead} style={`${muted};margin-bottom:2.2rem`} />
+      <a class="button" href="#contact">{hero.cta}</a>
+      <div class="only-d"><a class="line-link" href={href(lang, 'prices')}>{hero.prices}</a></div>
+    </At>
+    <At d={[640, 440]} m={[30, 706]}>
+      <Envelope lang={lang} alt={hero.alt} scale={[1, 0.623]} d={[980, 760]} m={[120, 960]}>
+        <At d={[418, -300]} m={[250, -196]}><Postage image={clematis} turn={7} /></At>
+        <At d={[446, -196]} m={[262, -122]}><Postage image={peony} turn={-5} /></At>
+        <At d={[396, -276, 175]} m={[234, -184, 125]} turn={-14}><Postmark id="page" top="PROLOGUE" middle={hero.stamp} /></At>
+      </Envelope>
+    </At>
+    <At d={[660, 798]} m={[34, 912]}><Text look="typed" size={13} msize={12.5} text={hero.invented} style={muted} /></At>
+    <At d={[170, 690]}><Text look="hand" size={24} turn={-5} text={hero.note} style={red} /></At>
+  </Stage>
+</header>
+
+<main>
+  <Stage d={1540} m={1990} auto={0.25}>
+    <Thread d={desktop.features} m={phone.features} />
+    <At d={[420, 70, 560]} m={[30, 60, 320]}><Text look="book" as="h2" size={36} msize={30} text={guests.title} style={h2} /></At>
+
+    <Pop d={[1200, 130]} m={[10, 330]}>
+      <At d={[120, 210]} m={[34, 220]} turn={-1.4}><Print name="sevan-1" alt={guests.coverAlt} d={[212, 452]} m={[166, 354]} /></At>
+      <At d={[126, 690, 230]} m={[220, 250, 150]}><Item number="1" title={cover[0]} text={cover[1]} /></At>
+    </Pop>
+    <Pop d={[1200, 130]} m={[190, 640]}>
+      <At d={[480, 240]} m={[180, 690]}>
+        <Slip w={[236, 176]} h={[272, 236]} turn={1.4} pad="2.4rem 2.2rem 1.6rem" mpad="1.8rem 1.6rem 1rem">
+          <Text look="typed" size={15} msize={14} text={guests.day.title} style={`${red};margin-bottom:1rem`} />
+          <ul class="plain day">{guests.day.rows.map(([time, what]) => <li><Text look="typed" as="span" size={15} msize={13} text={time} /><Text look="book" as="span" size={18} msize={16.5} text={what} style="line-height:1.3" /></li>)}</ul>
+        </Slip>
+      </At>
+      <At d={[748, 280, 220]} m={[30, 710, 140]}><Item number="2" title={day[0]} text={day[1]} /></At>
+    </Pop>
+    <Pop d={[820, 580]} m={[20, 1010]}>
+      <At d={[850, 500]} m={[30, 1010]}>
+        <Slip w={[320, 190]} h={[236, 150]} color="#f6f0e3" turn={-1.5} pad=".8rem" mpad=".7rem">
+          <img class="map" src={map.src} width={map.width} height={map.height} alt={guests.mapAlt} loading="lazy" />
+          <svg class="needle" aria-hidden="true" viewBox="0 0 20 28"><path d="M10 1 a9 9 0 0 1 9 9 c0 7 -9 17 -9 17 s-9 -10 -9 -17 a9 9 0 0 1 9 -9 Z" fill="#982c25" /><circle cx="10" cy="10" r="3.2" fill="#f6f0e3" /></svg>
+        </Slip>
+      </At>
+      <At d={[860, 756, 290]} m={[236, 1010, 140]}><Item number="3" title={place[0]} text={place[1]} /></At>
+    </Pop>
+    <Pop d={[560, 640]} m={[8, 1180]}>
+      <At d={[486, 700]} m={[210, 1230]}><Swatch color="#8fa3c8" w={[84, 62]} h={[112, 86]} turn={-5} /></At>
+      <At d={[556, 716]} m={[256, 1244]}><Swatch color="#e3cf86" w={[84, 62]} h={[112, 86]} turn={3} /></At>
+      <At d={[626, 700]} m={[300, 1230]}><Swatch color="#8e9a74" w={[84, 62]} h={[112, 86]} turn={-3} /></At>
+      <At d={[492, 846, 260]} m={[30, 1230, 160]}><Item number="4" title={dress[0]} text={dress[1]} /></At>
+    </Pop>
+    <Pop d={[430, 900]} m={[150, 1410]}>
+      <At d={[130, 960]} m={[30, 1440]}><Slip w={[256, 176]} h={[176, 130]} color="#f1ead6" turn={-2} pad="4rem 1rem 2rem 2.6rem" mpad="3.2rem 1rem 1rem 1.6rem"><Text look="hand" size={26} msize={21} turn={-4} text={guests.wish} style="color:var(--blue-ink)" /></Slip></At>
+      <At d={[140, 1160, 250]} m={[222, 1436, 146]}><Item number="5" title={wishes[0]} text={wishes[1]} /></At>
+    </Pop>
+    <Pop d={[700, 1230]} m={[300, 1660]}>
+      <At d={[780, 1000]} m={[34, 1640]}>
+        <Slip w={[350, 300]} h={[250, 212]} turn={1} pad="2.6rem 2.8rem 2rem" mpad="2rem 2.4rem 1.4rem">
+          <Text look="typed" size={17} msize={16} text={guests.reply.title} style="margin-bottom:1.2rem" />
+          <ul class="plain answers">
+            {guests.reply.rows.map((who, i) => (
+              <li><Text look="book" as="span" size={20} msize={19} text={who} /><span class="choice typed">{[guests.reply.yes, guests.reply.no].map((word, k) => <Fragment>{k === 1 && ' / '}<span class:list={{ chosen: (i === 2) === (k === 1) }}>{word}{(i === 2) === (k === 1) && <Ring />}</span></Fragment>)}</span></li>
+            ))}
+          </ul>
+        </Slip>
+      </At>
+      <At d={[790, 1276, 320]} m={[40, 1872, 310]}><Item number="6" title={answer[0]} text={answer[1]} /></At>
+    </Pop>
+    <At d={[130, 1330]}><Text look="typed" size={13} text={guests.source} style={muted} /></At>
+  </Stage>
+
+  <Stage d={620} m={740}>
+    <Thread d={desktop.studio} m={phone.studio} />
+    <At d={[110, 90]} m={[30, 60]}>
+      <Shot image={studioShot('replies', lang)} phone={studioShot('count-phone', lang)} alt={studio.alt} d={[560, 400]} m={[330, 236]} mat="0 100%" />
+      <Text look="typed" size={13} msize={12.5} text={studio.caption} style={`${muted};margin-top:1.2rem`} />
+    </At>
+    <At d={[770, 110, 400]} m={[30, 360, 322]}>
+      <Text look="book" as="h2" size={36} msize={30} text={studio.title} style={h2} />
+      <Text look="book" size={21} msize={19.5} text={studio.text} />
+      <a class="line-link" href={href(lang, 'prologue-studio')}>{studio.link}</a>
+    </At>
+    <At d={[800, 506]} m={[96, 694]}><Text look="hand" size={24} turn={-4} text={studio.note} /></At>
+  </Stage>
+
+  <Stage d={720} m={880}>
+    <Thread d={desktop.steps} m={phone.steps} />
+    <At d={[200, 60, 880]} m={[30, 60, 320]}>
+      <Text look="book" as="h2" size={36} msize={30} text={steps.title} style={h2} />
+      <ol class="plain steps">
+        {steps.items.map(([title, words], i) => <li><Text look="typed" as="span" size={14} msize={13} text={roman[i]!} style={red} /><Text look="book" as="h3" size={25} msize={23} text={title} style="line-height:1.2" /><Text look="book" size={19} msize={18.5} text={words} style="line-height:1.35" /></li>)}
+      </ol>
+      <Text look="typed" size={14} msize={13} text={steps.start} style={`${muted};margin-top:1.8rem`} />
+    </At>
+  </Stage>
+
+  <Stage d={430} m={520}>
+    <Thread d={desktop.ways} m={phone.ways} />
+    <At d={[110, 200, 300]} m={[30, 40, 320]}><Text look="book" as="h2" size={36} msize={30} text={ways.title} style="line-height:1.15" /></At>
+    <At d={[110, 300]} m={[30, 72]}><a class="line-link" href={href(lang, 'prices')}>{ways.link}</a></At>
+    {tags.map(({ d, m, turn }, i) => {
+      const { name, price } = prices.offers[i]!;
+      return (
+        <Tag id={`way-${i}`} turn={turn} d={{ at: d, w: 196, h: 124, size: 14 }} m={{ at: m, w: i === 2 ? 160 : 150, h: 106, size: 13 }}>
+          <Text look="typed" size={26} msize={22} text={price} style="line-height:1.25" /><Text look="typed" size={14} msize={13} text={name.toLocaleLowerCase(lang)} style="line-height:1.35" />
+        </Tag>
+      );
+    })}
+  </Stage>
+
+  <Stage d={1260} m={1800}>
+    <Thread d={desktop.questions} m={phone.questions} />
+    <At d={[150, 64, 420]} m={[30, 44, 300]}><Text look="book" as="h2" size={36} msize={30} text={questions.title} style="line-height:1.15" /></At>
+    <At d={[392, 116]}><Text look="hand" size={23} turn={-4} text={questions.note} style={red} /></At>
+    <Pop d={[76, 240]} m={[9, 300]}>
+      <At d={[130, 170]} m={[26, 146]}><Leaf w={[430, 338]} h={[226, 172]} seed={21} torn={11} turn={-1.6} ruled color="#faf7ef" pad="3.2rem 3rem 3rem 4.8rem" mpad="2.8rem 2.2rem 2.6rem 4.4rem"><Ask question={one[0]} answer={one[1]} /></Leaf></At>
+      <At d={[270, 154]} m={[140, 132]}><Tape w={118} turn={-3} striped /></At>
+      <At d={[488, 322]}><Swatch color="#8e9a74" w={[74, 74]} h={[60, 60]} turn={9} /></At>
+      <At d={[520, 346]}><Swatch color="#c98e86" w={[74, 74]} h={[60, 60]} turn={-6} /></At>
+    </Pop>
+    <Pop d={[700, 90]} m={[200, 336]}>
+      <At d={[720, 112]} m={[22, 384]}><Slip w={[400, 244]} h={[160, 206]} color="#f4ebd7" turn={1.1} pad="3.2rem 8rem 2rem 3.2rem" mpad="2.8rem 2.2rem 2rem"><Ask question={two[0]} answer={two[1]} /></Slip></At>
+      <At d={[1060, 70]} m={[256, 366]} turn={5}><Print name={`dusk-${lang}`} alt={questions.alt} d={[128, 264]} m={[108, 224]} border={5} /></At>
+      <At d={[1116, 40]} m={[206, 350]}><Clip turn={9} /></At>
+    </Pop>
+    <Pop d={[1226, 420]} m={[12, 640]}>
+      <At d={[740, 400]} m={[20, 664]}><Airmail w={[452, 350]} h={[236, 232]} turn={1.3}><Hello /><div class="narrow"><Ask question={three[0]} answer={three[1]} /></div></Airmail></At>
+      <At d={[1090, 378]} m={[288, 646]}><Postage image={clematis} turn={6} /></At>
+      <At d={[1012, 372, 175]} m={[232, 636, 125]} turn={-12}><Postmark id="languages" top="PROLOGUE" middle="EN RU HY" /></At>
+    </Pop>
+    <Pop d={[90, 620]} m={[180, 948]}>
+      <At d={[140, 500]} m={[28, 972]}>
+        <Leaf w={[380, 330]} h={[222, 216]} seed={33} torn={9} turn={1.4} color="#f1ead6" pad="2.8rem 3rem 2.6rem" mpad="2.4rem 2.4rem 2.4rem">
+          <div class="clock" aria-hidden="true"><span class="old typed">16:00<Strike seed={4} /></span><span class="new">17:00</span></div>
+          <Ask question={four[0]} answer={four[1]} />
+        </Leaf>
+      </At>
+      <At d={[120, 498]} m={[8, 980]}><Tape w={92} turn={-38} color={scarlet} /></At>
+      <At d={[440, 700]} m={[300, 1156]}><Tape w={92} turn={-34} color={scarlet} /></At>
+    </Pop>
+    <Pop d={[640, 620]} m={[200, 1262]}>
+      <At d={[575, 692]} m={[24, 1268]}><Leaf w={[330, 238]} h={[150, 176]} seed={41} torn={8} turn={-1.2} pad="2.8rem 6rem 2.6rem 3.4rem" mpad="2.6rem 3rem 2.4rem 2.6rem"><Ask question={five[0]} answer={five[1]} /></Leaf></At>
+      <At d={[882, 650]} m={[248, 1246]}><Calendar top={questions.calendar[0]} number="14" bottom={questions.calendar[1]} turn={4} /></At>
+      <At d={[612, 682]} m={[60, 1258]}><Tape w={84} turn={-5} /></At>
+    </Pop>
+    <At d={[1080, 730]} m={[322, 1424]}><Flower image={foxglove} w={[118, 66]} turn={16} /></At>
+    <At d={[1100, 884]}><Tape w={86} turn={8} color="rgba(226,214,184,.8)" /></At>
+    <Kraft id="worldwide" d={{ at: [820, 912], w: 360, h: 216 }} m={{ at: [195, 1492], w: 304, h: 206 }} turn={-1.2} loop={42}><Ask question={six[0]} answer={six[1]} /></Kraft>
+  </Stage>
+</main>
+
+<footer>
+  <Contact lang={lang} d={desktop.contact} m={phone.contact} title={contact.title} paragraphs={contact.paragraphs} words={lang === 'hy' ? 290 : 250}>
+    <a class="line-link" href={href(lang, 'prices')}>{hero.prices}</a>
+  </Contact>
+</footer>
+
+<style>
+  .day li { display: grid; grid-template-columns: 6.2rem 1fr; align-items: baseline; padding: 0.9rem 0 0.7rem; border-top: 1px solid rgba(38, 32, 27, 0.2); line-height: 1.3; }
+  .map { display: block; width: 100%; height: 22rem; object-fit: cover; border-radius: 0.4rem; }
+  .needle { position: absolute; left: 19.6rem; top: 9.6rem; width: 2rem; height: 2.8rem; }
+  .answers li { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 0; border-top: 1px solid rgba(38, 32, 27, 0.2); line-height: 1.45; }
+  .choice { color: var(--muted); font-size: 1.5rem; }
+  .chosen { position: relative; color: var(--ink); }
+  .steps li { display: grid; grid-template-columns: 7rem 25rem 1fr; align-items: baseline; padding: 1.5rem 0 1.2rem; border-top: 1px solid rgba(38, 32, 27, 0.2); }
+  .narrow { max-width: 35rem; }
+  .clock { display: flex; margin-left: 2.4rem; gap: 1.6rem; align-items: center; margin-bottom: 1.2rem; }
+  .old { position: relative; color: var(--muted); font-size: 2.6rem; line-height: 1.3; }
+  .new { color: var(--red); font: 400 2.9rem/1.2 var(--hand); rotate: -4deg; }
+  @media (max-width: 899px) {
+    .day li { grid-template-columns: 5.2rem 1fr; padding: 0.8rem 0 0.6rem; }
+    .map { height: 13.6rem; }
+    .needle { left: 11.2rem; top: 5.4rem; width: 1.8rem; height: 2.6rem; }
+    .answers li { padding: 0.8rem 0; }
+    .choice { font-size: 1.4rem; }
+    .steps li { grid-template-columns: 4.4rem 1fr; padding: 1.1rem 0 0.9rem; }
+    .steps li > :global(p) { grid-column: 2; }
+  }
+</style>

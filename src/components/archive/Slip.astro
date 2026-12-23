@@ -1,0 +1,11 @@
+---
+/** Листок бумаги с ровным краем, растёт вместе с текстом. `h` — наименьшая высота. */
+import { vars } from '../../archive/geometry';
+interface Props { w: readonly [number, number]; h: readonly [number, number]; color?: string; turn?: number; pad?: string; mpad?: string }
+const { w, h, color = '#fbf7ee', turn = 0, pad = '2.4rem 2.6rem 2rem', mpad = pad } = Astro.props;
+---
+<div class="slip paper-texture" style={`${vars({ w, h })};--pad:${pad};--mpad:${mpad};background-color:${color};rotate:${turn}deg`}><slot /></div>
+<style>
+  .slip{position:relative;box-sizing:border-box;width:var(--w);min-height:var(--h);padding:var(--pad);border-radius:.8rem;box-shadow:0 1px 2px rgba(60,40,20,.25),0 1.2rem 2.6rem rgba(60,40,20,.15)}
+  @media (max-width:899px){.slip{width:var(--mw);min-height:var(--mh);padding:var(--mpad)}}
+</style>

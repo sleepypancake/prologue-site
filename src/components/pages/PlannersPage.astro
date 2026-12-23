@@ -1,0 +1,144 @@
+---
+/** «Организаторам»: список гостей, вопросы за две недели до свадьбы, кабинет, шаги, карточка агентства. */
+import { desktop, phone } from '../../archive/planners-threads';
+import { studioShot } from '../../archive/studio';
+import { content } from '../../content';
+import { href, type Lang } from '../../i18n';
+import Ask from '../archive/Ask.astro';
+import At from '../archive/At.astro';
+import Clip from '../archive/Clip.astro';
+import Contact from '../archive/Contact.astro';
+import Head from '../archive/Head.astro';
+import Item from '../archive/Item.astro';
+import Pop from '../archive/Pop.astro';
+import Ring from '../archive/Ring.astro';
+import Shot from '../archive/Shot.astro';
+import Slip from '../archive/Slip.astro';
+import Stage from '../archive/Stage.astro';
+import Strike from '../archive/Strike.astro';
+import Text from '../archive/Text.astro';
+import Thread from '../archive/Thread.astro';
+import Tick from '../archive/Tick.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = content[lang]['for-planners'];
+const { hero, list, job, studio, six, four, questions, contact } = text;
+const muted = 'color:var(--muted)';
+const red = 'color:var(--red)';
+const blue = 'color:var(--blue-ink)';
+const h2 = 'line-height:1.15;margin-bottom:1.4rem';
+
+/** Придут, не придут или ещё молчат: одинаково на всех языках. */
+const coming = ['yes', 'yes', '', 'yes', 'yes', 'no', ''];
+const notes = [
+  { d: [110, 80], m: [34, 70], w: [310, 268], turn: -2 },
+  { d: [190, 220], m: [84, 176], w: [310, 270], turn: 1.5 },
+  { d: [96, 360], m: [30, 286], w: [290, 250], turn: -1.2 },
+] as const;
+const cards = [
+  { d: [110, 170], turn: -0.8 }, { d: [462, 200], turn: 0.6 }, { d: [814, 160], turn: -0.4 },
+  { d: [140, 400], turn: 0.7 }, { d: [492, 434], turn: -0.7 }, { d: [844, 390], turn: 0.9 },
+] as const;
+const steps = [
+  { d: [230, 190], m: [60, 186] }, { d: [490, 214], m: [36, 328] }, { d: [750, 180], m: [62, 466] }, { d: [1010, 200], m: [38, 598] },
+] as const;
+---
+
+<header>
+  <Stage d={800} m={960} auto={0.01}>
+    <Thread d={desktop.top} m={phone.top} />
+    <Head lang={lang} page="for-planners" />
+    <At d={[112, 190, 440]} m={[24, 140, 330]}>
+      <Text look="book" as="h1" size={46} msize={36} text={hero.title} style="line-height:1.12;margin-bottom:1.6rem" />
+      <Text look="book" size={21} msize={19} text={hero.lead} style={`${muted};margin-bottom:2.2rem`} />
+      <a class="button" href="#contact">{hero.cta}</a>
+    </At>
+    <At d={[660, 160]} m={[24, 520]}>
+      <Slip w={[500, 340]} h={[430, 388]} turn={1} pad="3rem 3.4rem 1.6rem" mpad="2.4rem 2rem 1rem">
+        <Text look="typed" size={15} text={list.title} style={`${red};margin-bottom:1.4rem`} />
+        <ul class="plain ledger">
+          {list.rows.map(([name, count, note], i) => (
+            <li><Text look="typed" as="span" size={17} msize={14} text={name} style="line-height:1.2" /><Text look="typed" as="span" size={15} text={count} style={muted} /><span class="mark">{coming[i] === 'yes' ? <Tick /> : coming[i] === 'no' && <svg class="cross" aria-hidden="true" viewBox="0 0 18 18"><path d="M3 3 L15 15 M15 2 L3 16" fill="none" stroke="#982c25" stroke-width="2.4" stroke-linecap="round" /></svg>}</span><Text look="hand" as="span" size={20} msize={17} turn={-3} text={note} style={red} /></li>
+          ))}
+        </ul>
+      </Slip>
+    </At>
+    <At d={[1096, 132]} m={[306, 490]}><Clip turn={8} /></At>
+    <At d={[700, 614]} m={[34, 924]}><Text look="typed" size={13} msize={12.5} text={list.example} style={muted} /></At>
+  </Stage>
+</header>
+
+<main>
+  <Stage d={640} m={900} auto={0.35}>
+    <Thread d={desktop.job} m={phone.job} />
+    {notes.map(({ d, m, w, turn }, i) => (
+      <Pop d={[540, 70]} m={[80, 40]}>
+        <At d={d} m={m}><Slip w={w} h={[112, 92]} color="#f1ead6" turn={turn} pad="3rem 2.6rem 2rem" mpad="2.6rem 2rem 1.6rem"><div class="struck"><Text look="hand" size={24} msize={21} turn={-3} text={job.notes[i]!} style={blue} /><Strike seed={i + 1} /></div></Slip></At>
+      </Pop>
+    ))}
+    <At d={[620, 110, 500]} m={[30, 420, 322]}>
+      <Text look="book" as="h2" size={36} msize={30} text={job.title} style={h2} />
+      {job.paragraphs.map((paragraph) => <Text look="book" size={21} msize={19.5} text={paragraph} style="line-height:1.42;margin-bottom:1.6rem" />)}
+    </At>
+  </Stage>
+
+  <Stage d={660} m={650}>
+    <Thread d={desktop.studio} m={phone.studio} />
+    <Pop d={[900, 30]} m={[330, 40]}>
+      <At d={[110, 90]} m={[26, 60]}>
+        <Shot image={studioShot('replies', lang)} phone={studioShot('count-phone', lang)} alt={studio.alt} d={[740, 415]} m={[334, 240]} mat="0 100%" />
+        <Text look="typed" size={13} msize={12.5} text={studio.caption} style={`${muted};margin-top:1.2rem`} />
+      </At>
+      <At d={[338, 236]} m={[154, { en: 164, ru: 148, hy: 165 }[lang]]}><Ring w={[108, 104]} h={[70, 64]} /></At>
+    </Pop>
+    <At d={[900, 110, 280]} m={[30, 400, 322]}>
+      <Text look="book" as="h2" size={32} msize={30} text={studio.title} style={h2} />
+      <Text look="book" size={20} msize={19.5} text={studio.text} />
+      <a class="line-link" href={href(lang, 'prologue-studio')}>{studio.link}</a>
+    </At>
+    <At d={[910, 460]} m={[196, 340]}><Text look="hand" size={24} msize={21} turn={-5} text={studio.note} style={`${red};line-height:1.15`} /></At>
+  </Stage>
+
+  <Stage d={730} m={1260}>
+    <Thread d={desktop.six} m={phone.six} />
+    <At d={[110, 60, 600]} m={[30, 86, 320]}><Text look="book" as="h2" size={36} msize={30} text={six.title} style="line-height:1.15" /></At>
+    {cards.map(({ d, turn }, i) => {
+      const [title, words] = six.items[i]!;
+      return <At d={d} m={[20 + (i % 2) * 34, 180 + i * 172]}><Slip w={[322, 316]} h={[200, 156]} turn={turn} pad="2.2rem 2.6rem 1.8rem" mpad="1.6rem 2.2rem 1.4rem"><Item number={String(i + 1)} title={title} text={words} size={[25, 23]} line={[18, 18]} /></Slip></At>;
+    })}
+  </Stage>
+
+  <Stage d={520} m={780}>
+    <Thread d={desktop.four} m={phone.four} />
+    <At d={[230, 60, 560]} m={[30, 44, 280]}><Text look="book" as="h2" size={36} msize={30} text={four.title} style="line-height:1.15" /></At>
+    {steps.map(({ d, m }, i) => {
+      const [title, words] = four.items[i]!;
+      return <Pop d={d} m={m}><At d={[d[0] - 10, d[1] + 24, 224]} m={[90, m[1] - 24, 264]}><Item number={['I', 'II', 'III', 'IV'][i]!} title={title} text={words} size={[26, 24]} /></At></Pop>;
+    })}
+  </Stage>
+
+  <Stage d={430} m={520}>
+    <Thread d={desktop.questions} m={phone.questions} />
+    <At d={[220, 50, 860]} m={[34, 50, 316]}><div class="questions">{questions.map(([question, answer]) => <Ask question={question} answer={answer} />)}</div></At>
+  </Stage>
+</main>
+
+<footer>
+  <Contact lang={lang} kind="partner" d={desktop.contact} m={phone.contact} title={contact.title} paragraphs={contact.paragraphs} words={{ en: 280, ru: 270, hy: 300 }[lang]} />
+</footer>
+
+<style>
+  .ledger li { display: grid; grid-template-columns: 1fr 3.4rem 3rem 13rem; align-items: center; height: 4.6rem; border-top: 1px solid rgba(38, 32, 27, 0.2); }
+  .mark { line-height: 0; }
+  .cross { width: 1.6rem; height: 1.6rem; overflow: visible; }
+  .struck { position: relative; display: inline-block; }
+  .questions { display: grid; grid-template-columns: 1fr 1fr; gap: 3.8rem 6.4rem; }
+  @media (max-width: 899px) {
+    .ledger li { grid-template-columns: 1fr 2.2rem 2.6rem 9.2rem; height: 4.4rem; }
+    .questions { grid-template-columns: 1fr; gap: 2.6rem; }
+  }
+</style>

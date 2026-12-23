@@ -45,7 +45,7 @@ function live(root: HTMLElement): void {
       }
       return at;
     };
-    shown = all<HTMLElement | SVGElement>('.pop,.dot').map((element) => {
+    shown = all<HTMLElement | SVGElement>('.pop,.dot,.env').map((element) => {
       const { x, y, mx, my } = element.dataset;
       return { element, at: nearest(element.closest('section'), Number((phone.matches && mx) || x), Number((phone.matches && my) || y)), waiting: false };
     });

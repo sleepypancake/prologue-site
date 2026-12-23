@@ -2,7 +2,8 @@
 /**
  * Письмо к нам. Одна форма на все страницы, меняются бумага и вопросы:
  * `folder` — карточка пустой папки, `last` — последняя страница на главной,
- * `order` — заказ готового дизайна, `price` — письмо авиапочтой со страницы цен.
+ * `order` — заказ готового дизайна, `price` — письмо авиапочтой со страницы цен,
+ * `partner` — карточка агентства: свои вопросы и свой ответ.
  * Отправляет `scripts/letter.ts`, решения — ADR-02 (archive-redesign).
  */
 import stamp from '../../assets/archive/bits/peony.webp';
@@ -16,11 +17,12 @@ import Tape from './Tape.astro';
 import Text from './Text.astro';
 import Wordmark from './Wordmark.astro';
 
-export type LetterKind = 'folder' | 'last' | 'order' | 'price';
+export type LetterKind = 'folder' | 'last' | 'order' | 'price' | 'partner';
 interface Props { lang: Lang; kind?: LetterKind; turn?: number }
 const { lang, kind = 'folder', turn = 0.5 } = Astro.props;
 const { letter: text, home, 'ready-to-wear': store } = content[lang];
-const { sent } = text;
+const { sent, partner } = text;
+const agency = kind === 'partner';
 const red = 'color:var(--red)';
 const muted = 'color:var(--muted)';
 const action = import.meta.env.DEV ? '/__letters' : lettersUrl;
@@ -34,7 +36,22 @@ const steps = kind === 'order' ? sent.order : sent.steps;
       {kind === 'last' && <div class="masthead"><Wordmark cell={38} step={30} mcell={30} mstep={23.5} red /><span class="only-d"><Text look="typed" size={15} text={home.last.page} style={red} /></span></div>}
       {kind === 'folder' && <div class="number"><Text look="typed" as="span" size={15} text={text.number} style={red} /><Text look="typed" as="span" size={13} text={home.stories.labels.empty} style={muted} /></div>}
       {kind === 'order' && <div class="number"><Text look="typed" as="span" size={15} text={store.order.card} style={red} /><Text look="typed" as="span" size={15} text="$100" /></div>}
-      {kind === 'price' ? (
+      {agency && <div class="number"><Text look="typed" as="span" size={15} text="Prologue" style={red} /><Text look="typed" as="span" size={13} text={partner.kind} style={muted} /></div>}
+      {agency ? (
+        <div class="fields">
+          <input type="hidden" name="form" value="partner" />
+          <label><input class="ink" name="studio" type="text" maxlength="160" autocomplete="organization" /><span class="under">{partner.studio}</span></label>
+          <label><input class="ink" name="city" type="text" maxlength="120" autocomplete="off" /><span class="under">{partner.city}</span></label>
+          {[{ title: partner.are, name: 'kind', items: partner.kinds, values: ['planners', 'venue', 'stationers', 'florists', 'other'] }, { title: partner.season, name: 'season', items: partner.seasons, values: ['few', 'ten', 'more'] }].map(({ title, name, items, values }, k) => (
+            <fieldset>
+              <legend><Text look="book" as="span" size={21} text={title} />{k === 0 && <Text look="typed" as="span" size={13} text={`(${text.circle})`} style={muted} />}</legend>
+              <div class="picks">{items.map((item, i) => <label class="pick"><input type="radio" name={name} value={values[i]} /><span class="typed">{item}</span></label>)}</div>
+            </fieldset>
+          ))}
+          <label><input class="ink" name="email" type="email" required maxlength="200" pattern=".+@.+\.[^.]{2,}" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="letter-hint" /><span class="under" id="letter-hint" aria-live="polite" data-error={text.mail.error} data-hint={partner.mail}>{partner.mail}</span></label>
+          <label><input class="ink" name="note" type="text" maxlength="1000" autocomplete="off" /><span class="under">{partner.note}</span></label>
+        </div>
+      ) : kind === 'price' ? (
         <Text look="hand" size={28} msize={23} turn={-2} text={text.hello} style="margin-bottom:1.8rem;transform-origin:0 50%" />
       ) : (
         <>
@@ -53,7 +70,7 @@ const steps = kind === 'order' ? sent.order : sent.steps;
       )}
       {kind === 'order' && <label class="say"><Text look="book" as="span" size={21} text={text.names[0]} /><input class="ink" name="names" type="text" maxlength="120" autocomplete="off" placeholder={text.names[1]} data-names /></label>}
 
-      <div class="two">
+      {!agency && <div class="two">
         <label class="post">
           <span class="caption typed">{text.mail.label}</span>
           <span class="border"><span><input class="ink" name="email" type="email" required maxlength="200" pattern=".+@.+\.[^.]{2,}" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder={text.mail.example} aria-describedby="letter-hint" /></span></span>
@@ -63,8 +80,8 @@ const steps = kind === 'order' ? sent.order : sent.steps;
           <label class="calendar"><span class="leaflet paper-texture" style={`clip-path:${deckle(186, 112, 18, 0.5, 6)}`}><span class="month typed">{text.date.label}</span><input class="day" name="date" type="date" /></span></label>
           <label class="tick"><input type="checkbox" name="undecided" /><i aria-hidden="true" /><span class="typed">{text.date.undecided}</span></label>
         </div>
-      </div>
-      {kind !== 'order' && (
+      </div>}
+      {kind !== 'order' && !agency && (
         <label class="wishes">
           <span class="caption typed">{text.wishes.label}</span>
           <span class="lined-paper"><textarea name="wishes" rows="3" maxlength="2000" placeholder={text.wishes.example}></textarea></span>
@@ -74,7 +91,7 @@ const steps = kind === 'order' ? sent.order : sent.steps;
       <label class="trap" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
 
       <div class="go">
-        <button class="button" type="submit" data-busy={text.busy}>{text.send}</button>
+        <button class="button" type="submit" data-busy={text.busy}>{agency ? partner.send : text.send}</button>
         <a class="line-link" href={contacts.instagram!}>{text.instagram}</a>
       </div>
       <p class="failed typed" role="alert" data-text={text.failed}></p>
@@ -88,15 +105,15 @@ const steps = kind === 'order' ? sent.order : sent.steps;
           <dl>
             <div><dt>{sent.to}</dt><dd>Prologue Invites</dd></div>
             <div><dt>{sent.from}</dt><dd data-echo="email">{sent.you}</dd></div>
-            <div><dt>{sent.date}</dt><dd data-echo="date" data-usual={sent.later}>{sent.later}</dd></div>
+            {!agency && <div><dt>{sent.date}</dt><dd data-echo="date" data-usual={sent.later}>{sent.later}</dd></div>}
           </dl>
           <div class="thump stuck"><Postage image={stamp} turn={3} /></div>
           <div class="thump marked"><Postmark id="received" top="PROLOGUE" middle={sent.stamp} /></div>
         </div></div>
       </div>
-      <Text look="hand" size={29} msize={24} turn={-2} text={sent.thanks} style="margin-top:3rem;transform-origin:0 50%;white-space:normal" />
+      <Text look="hand" size={29} msize={24} turn={-2} text={agency ? partner.thanks : sent.thanks} style="margin-top:3rem;transform-origin:0 50%;white-space:normal" />
       <p class="reply">{sent.reply} <span data-echo="email"></span>. <button type="button" class="fix typed">{sent.fix}</button></p>
-      <ol class="plain">{steps.map((step, i) => <li><Text look="typed" as="span" size={13} text={['I', 'II', 'III'][i]!} style={red} /><Text look="book" as="span" size={19} text={step} style="line-height:1.3" /></li>)}</ol>
+      {agency ? <Text look="book" size={20} text={partner.next} style="margin-bottom:.8rem" /> : <ol class="plain">{steps.map((step, i) => <li><Text look="typed" as="span" size={13} text={['I', 'II', 'III'][i]!} style={red} /><Text look="book" as="span" size={19} text={step} style="line-height:1.3" /></li>)}</ol>}
       <a class="line-link" href={href(lang, 'work')}>{sent.stories}</a>
     </div>
   </div>
@@ -115,6 +132,12 @@ const steps = kind === 'order' ? sent.order : sent.steps;
   .masthead{display:flex;justify-content:space-between;align-items:center;margin-bottom:2.6rem}
   .price{width:62rem;box-sizing:border-box;padding:.9rem;border-radius:.8rem;box-shadow:0 1px 2px rgba(60,40,20,.25),0 1.2rem 2.6rem rgba(60,40,20,.15);background:repeating-linear-gradient(-45deg,var(--red) 0 1.3rem,#f6f0e3 1.3rem 2.4rem,var(--blue-ink) 2.4rem 3.7rem,#f6f0e3 3.7rem 4.8rem)}
   .price .sheet-of-letter{--pad:4.4rem;padding-top:3.4rem;border-radius:.3rem;box-shadow:none}
+  .partner{width:60rem}
+  .partner .sheet-of-letter{--pad:3.8rem;padding-top:2.2rem}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:2rem 2.6rem}
+  .fields fieldset{grid-column:1/-1;margin:0}
+  .fields label:not(.pick){display:block;min-width:0}
+  .fields .under{margin-top:.6rem}
   .number{display:flex;justify-content:space-between;align-items:center;height:2.6rem;margin-bottom:1.8rem;padding-bottom:1rem;border-bottom:1.5px solid rgba(152,44,37,.6)}
 
   input,textarea,button{font:inherit;color:inherit}
@@ -172,7 +195,7 @@ const steps = kind === 'order' ? sent.order : sent.steps;
 
   .sent{position:absolute;inset:2rem var(--pad) auto;visibility:hidden;opacity:0;outline:none;transition:opacity .8s ease .3s}
   .last .sent{top:4.4rem}
-  .order .sent,.price .sent{top:4rem}
+  .order .sent,.price .sent,.partner .sent{top:4rem}
   .done form{visibility:hidden}
   .done .sent{visibility:visible;opacity:1}
   .taken{display:flex;gap:2rem;align-items:center;line-height:1}
@@ -211,6 +234,9 @@ const steps = kind === 'order' ? sent.order : sent.steps;
     .masthead{margin-bottom:2rem}
     .price{width:35.8rem}
     .price .sheet-of-letter{--pad:2rem;padding-top:2.6rem}
+    .partner{width:35.8rem}
+    .partner .sheet-of-letter{--pad:2.2rem;padding-top:1.8rem}
+    .fields{grid-template-columns:1fr}
     .two{display:block}
     .when{width:20rem;margin-top:1.8rem}
     .go{display:block}

@@ -1,0 +1,179 @@
+---
+/** «Армянская свадьба»: три открытки авиапочты, города на нити, экраны, вопросы. */
+import clematis from '../../assets/archive/bits/clematis.webp';
+import foxglove from '../../assets/archive/bits/foxglove.webp';
+import peony from '../../assets/archive/bits/peony.webp';
+import church from '../../assets/screens/sevan-2.jpg';
+import cover from '../../assets/screens/sevan-1.jpg';
+import reply from '../../assets/screens/sevan-6.jpg';
+import road from '../../assets/screens/sevan-3.jpg';
+import { desktop, phone } from '../../archive/armenian-threads';
+import { content } from '../../content';
+import { href, type Lang } from '../../i18n';
+import Airmail from '../archive/Airmail.astro';
+import Ask from '../archive/Ask.astro';
+import At from '../archive/At.astro';
+import Clip from '../archive/Clip.astro';
+import Contact from '../archive/Contact.astro';
+import Flower from '../archive/Flower.astro';
+import Head from '../archive/Head.astro';
+import Hello from '../archive/Hello.astro';
+import Item from '../archive/Item.astro';
+import Kraft from '../archive/Kraft.astro';
+import Leaf from '../archive/Leaf.astro';
+import Pale from '../archive/Pale.astro';
+import Pin from '../archive/Pin.astro';
+import Pop from '../archive/Pop.astro';
+import Postage from '../archive/Postage.astro';
+import Postmark from '../archive/Postmark.astro';
+import Slip from '../archive/Slip.astro';
+import Stage from '../archive/Stage.astro';
+import Sway from '../archive/Sway.astro';
+import Tape from '../archive/Tape.astro';
+import Text from '../archive/Text.astro';
+import Thread from '../archive/Thread.astro';
+import Tick from '../archive/Tick.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { 'armenian-wedding': text, 'wedding-website': website } = content[lang];
+const { hero, cards, guests, screens, questions, contact } = text;
+const [one, two, three, four] = questions.items;
+const muted = 'color:var(--muted)';
+const red = 'color:var(--red)';
+const blue = 'color:var(--blue-ink)';
+const h2 = 'line-height:1.15;margin-bottom:1.4rem';
+
+/** Одни и те же слова на трёх языках: открытки не переводятся. Подпись «куда» видна, если её не закрывает следующая. */
+const mail = [
+  { lang: 'hy', words: 'Հայկական հարսանիքի հրավիրատոմս', stamp: peony, d: [720, 150], m: [64, 540], turn: 3, mark: [984, 206], mmark: [232, 592], tilt: -12 },
+  { lang: 'ru', words: 'Приглашение на армянскую свадьбу', stamp: foxglove, d: [630, 330], m: [20, 684], turn: -3.5, mark: [898, 392], mmark: [190, 732], tilt: 8 },
+  { lang: 'en', words: 'Armenian wedding invitation', stamp: clematis, d: [760, 510], m: [62, 836], turn: 1.6, mark: [1026, 566], mmark: [232, 888], tilt: -8 },
+] as const;
+/** Точка на нити и откуда идёт подпись. */
+const cities = [
+  { d: [900, 130], at: [916, 144], m: [70, 720], mat: [70, 736] },
+  { d: [740, 260], at: [770, 194], m: [330, 800], mat: [226, 800] },
+  { d: [1040, 360], at: [1054, 286], m: [70, 960], mat: [88, 960] },
+  { d: [800, 520], at: [816, 534], m: [200, 1100], mat: [56, 1112] },
+] as const;
+const hung = [
+  { image: cover, d: [270, 232], m: [105, 240], turn: -0.8 },
+  { image: church, d: [540, 200], m: [285, 250], turn: 0.7 },
+  { image: road, d: [810, 226], m: [105, 812], turn: -1 },
+  { image: reply, d: [1080, 196], m: [285, 798], turn: 0.8 },
+] as const;
+---
+
+<header>
+  <Stage d={860} m={1090} auto={0.01}>
+    <Thread d={desktop.top} m={phone.top} />
+    <Head lang={lang} page="armenian-wedding" />
+    <At d={[112, 190, 440]} m={[24, 140, 330]}>
+      <Text look="book" as="h1" size={46} msize={36} text={hero.title} style="line-height:1.12;margin-bottom:1.6rem" />
+      <Text look="book" size={21} msize={19} text={hero.lead} style={`${muted};margin-bottom:2.2rem`} />
+      <a class="button" href="#contact">{hero.cta}</a>
+    </At>
+    {mail.map((card, i) => (
+      <At d={card.d} m={card.m}>
+        <Airmail w={[430, 300]} h={[250, 176]} turn={card.turn}>
+          <p class:list={['words', card.lang]} lang={card.lang}>{card.words}</p>
+          {i > 0 && <div class:list={["to", i === 1 && "only-d"]}><Text look="typed" size={13} msize={12.5} text={cards[i]![0]} style={muted} /></div>}
+          <div class="stamp"><Postage image={card.stamp} turn={3} /></div>
+        </Airmail>
+      </At>
+    ))}
+    {mail.map(({ mark, mmark, tilt }, i) => <At d={[...mark, 182]} m={[...mmark, 122]} turn={tilt}><Postmark id={`city-${i}`} top={cards[i]![1]} middle="2027" /></At>)}
+  </Stage>
+</header>
+
+<main>
+  <Stage d={760} m={1230} auto={0.35}>
+    <Thread d={desktop.guests} m={phone.guests} />
+    <At d={[112, 90, 480]} m={[30, 60, 322]}>
+      <Text look="book" as="h2" size={36} msize={30} text={guests.title} style={h2} />
+      {guests.paragraphs.map((paragraph) => <Text look="book" size={21} msize={19.5} text={paragraph} style="line-height:1.42;margin-bottom:1.6rem" />)}
+    </At>
+    {cities.map(({ d, at, m, mat }, i) => (
+      <Pop d={d} m={m}>
+        <At d={at} m={mat}>
+          <Text look="typed" size={18} msize={16} text={guests.cities[i]![0]} />
+          <Text look="hand" size={21} msize={20} turn={-3} text={guests.cities[i]![1]} style={`${blue};margin-top:.2rem;line-height:1.2`} />
+        </At>
+      </Pop>
+    ))}
+    <At d={[880, 646]}><Text look="hand" size={26} turn={-5} text={guests.note} style={red} /></At>
+  </Stage>
+
+  <Stage d={880} m={1384}>
+    <Thread d={desktop.screens} m={phone.screens} />
+    <At d={[112, 56, 620]} m={[40, 70, 320]}><Text look="book" as="h2" size={36} msize={30} text={screens.title} style="line-height:1.15" /></At>
+    {hung.map(({ image, d, m, turn }, i) => {
+      const [title, words] = screens.items[i]!;
+      return (
+        <Pop d={d} m={m}>
+          <Sway d={d} m={m} turn={turn} swing={4}>
+            <At d={[-95, -3]} m={[-78, -3]}><Pale image={image} alt={title} d={[190, 400]} m={[156, 330]} /></At>
+            <At d={[-8, -50]} m={[-8, -50]}><Pin /></At>
+          </Sway>
+          <At d={[d[0] - 95, d[1] + 416, 206]} m={[m[0] - 78, m[1] + 344, 158]}><Item title={title} text={words} size={[24, 21]} line={[18, 17]} muted /></At>
+        </Pop>
+      );
+    })}
+    <At d={[480, 832]} m={[36, 1334]}><Text look="typed" size={13} msize={12.5} text={screens.source} style={muted} /></At>
+  </Stage>
+
+  <Stage d={1010} m={1370}>
+    <Thread d={desktop.questions} m={phone.questions} />
+    <At d={[150, 56, 460]} m={[30, 40, 320]}><Text look="book" as="h2" size={36} msize={30} text={questions.title} style="line-height:1.15" /></At>
+    <At d={[388, 108]}><Text look="hand" size={23} turn={-4} text={questions.note} style={red} /></At>
+    <Pop d={[66, 240]} m={[9, 340]}>
+      <At d={[118, 172]} m={[24, 150]}>
+        <Leaf w={[452, 342]} h={[232, 226]} seed={61} torn={10} turn={-1.4} ruled color="#faf7ef" pad="3.2rem 3rem 3rem 4.8rem" mpad="2.8rem 2rem 2.6rem 4.2rem">
+          <div class="proof" aria-hidden="true"><span class="line" lang="hy">Հայկական հարսանիքի</span><Tick /><Text look="hand" as="span" size={20} msize={17} turn={-4} text={questions.read} style={red} /></div>
+          <Ask question={one[0]} answer={one[1]} />
+        </Leaf>
+      </At>
+      <At d={[286, 156]} m={[140, 136]}><Tape w={118} turn={-3} striped /></At>
+      <At d={[500, 350]}><Postage image={clematis} turn={7} /></At>
+    </Pop>
+    <Pop d={[690, 96]} m={[180, 404]}>
+      <At d={[716, 128]} m={[20, 442]}><Slip w={[372, 232]} h={[226, 232]} color="#f4ebd7" turn={0.9} pad="3.2rem 5.6rem 2.4rem 3.2rem" mpad="2.6rem 1.8rem 2rem 2.2rem"><Ask question={two[0]} answer={two[1]} /></Slip></At>
+      <At d={[1046, 92]} m={[258, 424]} turn={4.5}><Pale image={reply} alt={questions.alt} d={[132, 276]} m={[108, 226]} border={5} /></At>
+      <At d={[1106, 62]} m={[294, 398]}><Clip turn={9} /></At>
+      <At d={[742, 384]}><Text look="hand" size={23} turn={-4} text={questions.tap} /></At>
+    </Pop>
+    <Kraft id="abroad" d={{ at: [330, 566], w: 372, h: 216 }} m={{ at: [200, 690], w: 316, h: 232 }} turn={1} loop={42}><Ask question={three[0]} answer={three[1]} /></Kraft>
+    <Pop d={[330, 566]} m={[14, 720]}><At d={[452, 584, 166]} m={[270, 716, 118]} turn={-14}><Postmark id="home" top={cards[0][1]} middle="2027" /></At></Pop>
+    <Kraft id="price" d={{ at: [940, 700], w: 372, h: 208 }} m={{ at: [166, 1020], w: 272, h: 202 }} turn={1.4} loop={42} color="#f4ebd7"><Hello /><Ask question={four[0]} answer={four[1]} /></Kraft>
+    <At d={[1100, 790]} m={[302, 1114]}><Flower image={peony} w={[104, 72]} /></At>
+    <At d={[1106, 900]} m={[300, 1192]}><Tape w={76} turn={-7} color="rgba(226,214,184,.85)" /></At>
+  </Stage>
+</main>
+
+<footer>
+  <Contact lang={lang} d={desktop.contact} m={phone.contact} title={contact.title} paragraphs={contact.paragraphs} words={lang === 'hy' ? 240 : 220}>
+    <a class="line-link" href={href(lang, 'prices')}>{website.hero.prices}</a>
+  </Contact>
+</footer>
+
+<style>
+  .words { width: 23rem; margin: 0; font: 500 2.7rem/1.35 var(--book); }
+  .words.hy { font-family: 'Noto Serif Armenian Variable', serif; font-size: 2.2rem; }
+  .to { position: absolute; left: 3.6rem; bottom: 2.8rem; }
+  .stamp { position: absolute; right: 2.6rem; top: 2.8rem; }
+  .proof { display: flex; flex-wrap: wrap; gap: 0 1.2rem; align-items: center; margin-bottom: 1.4rem; }
+  .line { border-bottom: 1.5px solid var(--red); font: 500 1.9rem/1.4 'Noto Serif Armenian Variable', serif; white-space: nowrap; }
+  .proof > :global(svg) { flex: none; }
+  @media (max-width: 899px) {
+    .words { width: 15.6rem; font-size: 1.9rem; line-height: 1.3; }
+    .words.hy { font-size: 1.55rem; }
+    .to { left: 2.9rem; bottom: 2rem; }
+    .stamp { right: 1.8rem; top: 1.8rem; }
+    .proof { gap: 0 0.8rem; }
+    .line { font-size: 1.5rem; }
+  }
+</style>

@@ -7,7 +7,7 @@ export const common = {
   crumbsLabel: 'Хлебные крошки',
   languagesLabel: 'Язык',
   channels: { instagram: 'НАПИСАТЬ В INSTAGRAM', whatsapp: 'НАПИСАТЬ В WHATSAPP', telegram: 'НАПИСАТЬ В TELEGRAM' },
-  footer: { service: 'Свадебный сайт', armenian: 'Армянская свадьба', planners: 'Организаторам', stories: 'Все истории', prices: 'Цены' },
+  footer: { service: 'Свадебный сайт', armenian: 'Армянская свадьба', planners: 'Организаторам', studio: 'Prologue Studio', stories: 'Все истории', prices: 'Цены' },
   menu: { stories: 'Истории', ready: 'Ready to wear', prices: 'Цены', write: 'Написать' },
   store: 'ШАБЛОНЫ → PROLOGUEINVITES.STORE',
   notFound: { title: 'Страница не найдена', text: 'Такой страницы в наших выпусках нет: возможно, адрес изменился.', home: 'НА ГЛАВНУЮ' },
