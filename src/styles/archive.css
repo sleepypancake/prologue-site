@@ -12,7 +12,8 @@
 @import '@fontsource/windsong/400.css';
 
 /* Почерк Ованеса Туманяна, Рубен Тарумян, 2005 (tarumian.am/?p=2243). Файл автора, без изменений; только армянские буквы. */
-@font-face{font-family:'Hovhannes Tumanian';src:url('../assets/fonts/ArTar_TumanianDzeragir_U.ttf') format('truetype');font-display:swap;size-adjust:118%;unicode-range:U+0530-058F}
+/* почерк с листа владелицы; собран `review/ink/font.mjs` */
+@font-face{font-family:'Prologue Hand Armenian';src:url('../assets/fonts/PrologueHandArmenian.ttf') format('truetype');font-display:swap;size-adjust:122%}
 
 /**
  * Дизайн «Архив»: бумага, красная нить, печатная машинка.
@@ -21,9 +22,10 @@
 :root{--paper:#ede6d9;--ink:#26201b;--red:#982c25;--muted:#645a4f;--cream:#f3ebdd;--blue-ink:#2f3a5a;
   --book:'Cormorant Garamond Variable','Noto Serif Armenian Variable',serif;
   --type:'Special Elite','PT Mono','Noto Sans Armenian Variable','Courier New',monospace;
-  --hand:'Nothing You Could Do','Marck Script','Hovhannes Tumanian','Noto Serif Armenian Variable',cursive;
-  --part:'Pinyon Script','Great Vibes','Hovhannes Tumanian','Noto Serif Armenian Variable',cursive;
-  --big:'WindSong','Comforter','Hovhannes Tumanian','Noto Serif Armenian Variable',cursive}
+  --hand:'Nothing You Could Do','Marck Script','Prologue Hand Armenian','Noto Serif Armenian Variable',cursive;
+  --part:'Pinyon Script','Great Vibes','Prologue Hand Armenian','Noto Serif Armenian Variable',cursive;
+  --big:'WindSong','Comforter','Prologue Hand Armenian','Noto Serif Armenian Variable',cursive}
+:lang(hy){--hand:'Prologue Hand Armenian','Nothing You Could Do','Noto Serif Armenian Variable',cursive;--part:'Prologue Hand Armenian','Pinyon Script','Noto Serif Armenian Variable',cursive;--big:'Prologue Hand Armenian','WindSong','Noto Serif Armenian Variable',cursive}
 :lang(ru){--type:'PT Mono','Courier New',monospace;--hand:'Marck Script',cursive;--part:'Great Vibes',cursive;--big:'Comforter',cursive}
 html{font-size:calc(min(100vw,1600px)/128);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:4rem;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--paper) url('../assets/archive/bits/paper.webp');color:var(--ink);font-family:var(--book);font-size:2rem;font-variant-numeric:lining-nums;overflow-x:clip}
@@ -50,6 +52,8 @@ a:hover{opacity:.7}
 :lang(hy) .part{font-size:calc(var(--f)*.86)}
 :lang(hy) .big{font-size:calc(var(--f)*.8)}
 :lang(hy) .book{font-size:calc(var(--f)*.9)}
+.inked{display:block;width:var(--iw);height:var(--ih);margin-top:var(--iy);overflow:hidden;background-color:currentColor;-webkit-mask:var(--ink) 0 0/100% 100% no-repeat;mask:var(--ink) 0 0/100% 100% no-repeat}
+.inked span{font-size:1px}
 .line-link{display:inline-block;font:400 1.4rem/1.55 var(--type);padding:1.4rem 0 1.2rem;border-bottom:1px solid}
 .button{display:inline-block;font:400 1.5rem/1.55 var(--type);border-radius:.6rem;background:var(--red);color:var(--cream);padding:1.7rem 2.6rem 1.4rem}
 .thread{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}

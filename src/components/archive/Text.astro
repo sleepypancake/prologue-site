@@ -1,6 +1,7 @@
 ---
 /** Строка в одном из почерков дизайна. `size` — на компьютере, `msize` — на телефоне. */
 import { vars } from '../../archive/geometry';
+import { ink } from '../../archive/ink';
 interface Props {
   text: string;
   look: 'typed' | 'book' | 'hand' | 'part' | 'big';
@@ -13,6 +14,7 @@ interface Props {
   'aria-hidden'?: 'true';
 }
 const { text, look, size, msize = size, as: Tag = 'p', turn, style = '', id, 'aria-hidden': hidden } = Astro.props;
-const css = [vars({ f: [size, msize] }), turn === undefined ? '' : `--turn:${turn}deg`, style].filter(Boolean).join(';');
+const drawn = look === 'typed' || look === 'book' ? undefined : ink.get(text);
+const css = [vars({ f: [size, msize] }), drawn, turn === undefined ? '' : `--turn:${turn}deg`, style].filter(Boolean).join(';');
 ---
-<Tag id={id} class:list={['t', look]} style={css} aria-hidden={hidden}>{text}</Tag>
+<Tag id={id} class:list={['t', look, { inked: drawn }]} style={css} aria-hidden={hidden}>{drawn ? <span>{text}</span> : text}</Tag>

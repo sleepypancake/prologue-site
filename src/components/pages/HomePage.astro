@@ -35,6 +35,7 @@ const { common, home: text, letter: letterText } = content[lang];
 const { cover, letter, photos, ready, stories, process, prices } = text;
 /** Русский и армянский длиннее английского: где тесно, у них чуть другие места. */
 const en = lang === 'en';
+const hy = lang === 'hy';
 const muted = 'color:var(--muted)';
 const red = 'color:var(--red)';
 const CREAM = '#e6dcc8';
@@ -74,7 +75,7 @@ const swatches = ['#d9deea', '#7c8cb4', '#2e3a55'];
     <At d={[1080, 40]} m={[262, 28]}><Languages lang={lang} page="home" /></At>
     <At d={[214, 286]} m={[24, 222]}><Wordmark as="h1" cell={82} step={64} mcell={50} mstep={39} typing again service={cover.service} /></At>
     <At d={[222, 436]} m={[30, 312, 250]}><Text look="book" size={30} msize={27} text={cover.tagline} style="font-style:italic;line-height:1.2" /></At>
-    <At d={[800, 250]} m={[172, 160]}><Text look="hand" size={27} msize={21} turn={-6} text={cover.note} style={red} /></At>
+    <At d={[800, hy ? 216 : 250]} m={[172, hy ? 110 : 160]}><Text look="hand" size={27} msize={21} turn={-6} text={cover.note} style={red} /></At>
     <At d={[742, 292]}><Arrow path="M70 4 C52 22 32 30 6 34 M18 24 L5 34 L20 42" w={80} h={50} red /></At>
     <At m={[306, 196]}><Arrow path="M34 2 C32 16 22 24 6 28 M16 18 L5 28 L19 34" w={44} h={40} red /></At>
     <At d={[820, 486, 290]} m={[30, 540, 250]}><Text look="book" size={21} msize={20} text={cover.lead} /></At>
@@ -95,13 +96,13 @@ const swatches = ['#d9deea', '#7c8cb4', '#2e3a55'];
   <Stage d={720} m={690} auto={0.35}>
     <Thread d={desktop.letterIn} m={phone.letterIn} />
     <Thread d={desktop.letterOut} m={phone.letterOut} />
-    <At d={[120, 20]} m={[24, 30]}><Text look="big" size={150} msize={118} text={letter.big} aria-hidden="true" /></At>
+    <At d={hy ? [154, 66] : [120, 20]} m={hy ? [34, 36] : [24, 30]}><Text look="big" size={150} msize={118} text={letter.big} aria-hidden="true" /></At>
     <At d={[470, 236, 430]} m={[48, 176, 300]}>
       <Text look="typed" as="h3" size={19} msize={16} text={letter.lines} style="margin-bottom:2.4rem" />
       <Text look="book" size={22} msize={20} text={letter.text} />
     </At>
-    <At d={[690, 466]} m={[en ? 100 : 140, 470]}><Text look="big" size={150} msize={118} text={letter.end} aria-hidden="true" /></At>
-    <At d={[984, 272]} m={[30, 596]}><Text look="hand" size={23} msize={22} turn={-5} text={letter.note} /></At>
+    <At d={hy ? [772, 500] : [690, 466]} m={[en ? 100 : 140, 470]}><Text look="big" size={150} msize={118} text={letter.end} aria-hidden="true" /></At>
+    <At d={[984, hy ? 262 : 272]} m={[30, hy ? 612 : 596]}><Text look="hand" size={23} msize={22} turn={-5} text={letter.note} /></At>
     <At d={[922, 326]}><Arrow path="M56 2 C44 20 28 28 6 30 M17 20 L5 30 L19 38" w={70} h={46} /></At>
   </Stage>
 
@@ -141,7 +142,7 @@ const swatches = ['#d9deea', '#7c8cb4', '#2e3a55'];
       <a class="line-link" style="margin-top:1rem" href={href(lang, 'garden-collection')}>{ready.link}</a>
       <div class="only-m"><Text look="typed" size={13} text={ready.small} style={`${muted};margin-top:1.4rem`} /></div>
     </At>
-    <At d={[en ? 470 : 448, 830]}><Text look="hand" size={23} turn={-4} text={ready.note} style={red} /></At>
+    <At d={[en || hy ? 470 : 448, 830]}><Text look="hand" size={23} turn={-4} text={ready.note} style={red} /></At>
     <At d={[588, 744]}><Arrow path="M54 92 C60 62 38 30 6 6 M3 21 L5 5 L21 10" w={60} h={100} red /></At>
     <At d={[64, 838]}><Text look="typed" size={13} text={ready.small} style={muted} /></At>
   </Stage>

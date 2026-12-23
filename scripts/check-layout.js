@@ -8,13 +8,15 @@
   const sheet = document.querySelector('.sheet').getBoundingClientRect();
   const found = [];
   const shown = (el) => el.checkVisibility({ contentVisibilityAuto: true, visibilityProperty: true });
-  const text = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
+  const text = (el) => { if (el.classList.contains('inked')) return el.getBoundingClientRect(); const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
   /** Строки текста по отдельности: берём середину строки, где стоят сами буквы. */
   const letters = (root) => {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), all = [];
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const el = node.parentElement;
       if (!node.data.trim() || !shown(el) || el.closest('summary,script,style,option,textarea,.sr,.big,[data-ghost]') || +getComputedStyle(el).opacity === 0) continue;
+      const drawn = el.closest('.inked')?.getBoundingClientRect();
+      if (drawn) { all.push({ el, name: node.data.trim().slice(0, 34), left: drawn.left, right: drawn.right, top: drawn.top + drawn.height * 0.12, bottom: drawn.bottom - drawn.height * 0.12 }); continue; }
       const range = document.createRange(); range.selectNodeContents(node);
       const size = parseFloat(getComputedStyle(el).fontSize);
       for (const { left, right, top, bottom, width } of range.getClientRects()) {
