@@ -1,0 +1,18 @@
+---
+/** Строка в одном из почерков дизайна. `size` — на компьютере, `msize` — на телефоне. */
+import { vars } from '../../archive/geometry';
+interface Props {
+  text: string;
+  look: 'typed' | 'book' | 'hand' | 'part' | 'big';
+  size: number;
+  msize?: number;
+  as?: 'p' | 'div' | 'span' | 'h1' | 'h2' | 'h3';
+  turn?: number;
+  style?: string;
+  id?: string;
+  'aria-hidden'?: 'true';
+}
+const { text, look, size, msize = size, as: Tag = 'p', turn, style = '', id, 'aria-hidden': hidden } = Astro.props;
+const css = [vars({ f: [size, msize] }), turn === undefined ? '' : `--turn:${turn}deg`, style].filter(Boolean).join(';');
+---
+<Tag id={id} class:list={['t', look]} style={css} aria-hidden={hidden}>{text}</Tag>

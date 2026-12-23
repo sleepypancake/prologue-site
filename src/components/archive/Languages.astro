@@ -1,0 +1,15 @@
+---
+import { content } from '../../content';
+import { builtLangs, href, type Lang, type PageId } from '../../i18n';
+interface Props { lang: Lang; page: PageId }
+const { lang, page } = Astro.props;
+---
+<nav class="typed" aria-label={content[lang].common.languagesLabel}>
+  {builtLangs.map((item) => <a href={href(item, page)} lang={item} hreflang={item} aria-current={item === lang ? 'true' : undefined}>{item.toUpperCase()}</a>)}
+</nav>
+<style>
+  nav{display:flex;gap:2.2rem;font-size:1.3rem}
+  a{padding:1rem 0;margin:-1rem 0}
+  a[aria-current]{text-decoration:underline;text-underline-offset:.4rem;text-decoration-thickness:1px}
+  @media (max-width:899px){nav{gap:1.6rem}}
+</style>

@@ -9,10 +9,10 @@ export const instagramHandle = '@prologue.invites';
 export const storeUrl = 'https://prologueinvites.store';
 
 /**
- * Армянские тексты проверены носителем языка (подтверждено владелицей 2026-12-15).
- * Если их перепишут и не проверят, вернуть false: страницы `/hy/` не попадут в сборку.
+ * Прежние армянские тексты проверены носителем языка (2026-12-15). Тексты дизайна «Архив» новые
+ * и ещё не проверены, поэтому страницы `/hy/` пока не попадают в сборку. После проверки вернуть true.
  */
-export const armenianChecked: boolean = true;
+export const armenianChecked: boolean = false;
 
 /** Для разметки поиска. Та же цена написана словами в `src/content/`. */
 export const priceFrom = 250;

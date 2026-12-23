@@ -1,0 +1,31 @@
+---
+/** Бирка: висит на самой нити на петельке, лежит выше бумаги. */
+import { tagShape, u, type Point } from '../../archive/geometry';
+import Cord from './Cord.astro';
+import Cut from './Cut.astro';
+import Pop from './Pop.astro';
+import Sway from './Sway.astro';
+import Text from './Text.astro';
+interface Side { at: Point; w: number; h: number; size: number }
+interface Props { id: string; text: string; turn: number; d: Side; m: Side }
+const { id, text, turn, d, m } = Astro.props;
+const loop = 34;
+const sides = [{ ...d, only: 'only-d', key: 'd' }, { ...m, only: 'only-m', key: 'm' }];
+---
+<Pop d={d.at} m={m.at}>
+  <Sway d={d.at} m={m.at} turn={turn} swing={9}>
+    <Cord depth={loop + 16} />
+    {sides.map(({ w, h, only, key, size }) => (
+      <div class={`tag ${only}`} style={`left:${u(-w / 2)};top:${u(loop)}`}>
+        <Cut id={`${id}-${key}`} shape={tagShape(w, h, 16, 5)} w={w} h={h} color="#fbf7ee" style="padding:3.2rem 1rem 0;text-align:center">
+          <span class="hole" /><Text look="typed" size={size} text={text} style="line-height:1.35" />
+        </Cut>
+      </div>
+    ))}
+    <Cord depth={loop + 16} front />
+  </Sway>
+</Pop>
+<style>
+  .tag{position:absolute;filter:drop-shadow(0 1px 1px rgba(60,40,20,.28)) drop-shadow(0 9px 9px rgba(60,40,20,.26))}
+  .hole{position:absolute;left:50%;top:1rem;width:1rem;height:1rem;margin-left:-.6rem;border-radius:50%;background:#cdbfa9;border:1px solid #9a8d7c;box-sizing:content-box}
+</style>

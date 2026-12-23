@@ -11,6 +11,8 @@ export interface CommonText {
   crumbsLabel: string;
   languagesLabel: string;
   channels: { instagram: string; whatsapp: string; telegram: string };
+  /** Подвал нового дизайна. */
+  footer: { service: string; armenian: string; planners: string; stories: string };
   store: string;
   videoToggle: string;
   notFound: { title: string; text: string; home: string };
@@ -44,28 +46,57 @@ export interface ContactText {
   text: string;
 }
 
+/** Папка с историей на главной. */
+export interface FolderText {
+  tab: string;
+  title: string;
+  text: string;
+  link: string;
+}
+
+/** Главная. `\n` в строках — перенос, как в макете. */
 export interface HomeText {
   meta: Meta;
-  header: { issue: string; sections: { issues: string; process: string; planners: string; enquire: string } };
-  cover: {
-    serviceName: string;
-    tagline: string;
-    lead: string;
-    cta: string;
-    listTitle: string;
-    slides: { label: string; caption: string; alt: string }[];
+  cover: { service: string; tagline: string; note: string; lead: string; contents: [string, string][] };
+  letter: { part: string; big: string; lines: string; text: string; end: string; note: string };
+  photos: { note: string; winter: string; couple: string; place: string; coupleAlt: string; placeAlt: string };
+  ready: {
+    part: string;
+    deck: string;
+    moods: [ReadyMood, ReadyMood, ReadyMood];
+    tag: string;
+    title: string;
+    text: string;
+    link: string;
+    note: string;
+    small: string;
   };
-  manifesto: { first: string; second: string; third: string };
-  winter: Issue & { alt: string; wideAlt: string };
-  garden: Issue & { alt: string; wideAlt: string };
-  sevan: Issue & { alt: string };
-  normandy: Issue & { gardenAlt: string; galleryAlt: string };
-  yours: { issue: string; title: string; cta: string };
-  process: { kicker: string; title: string; steps: Step[]; more: string };
-  studio: { kicker: string; title: string; text: string; alt: string; more: string };
-  price: { kicker: string; value: string; text: string };
-  questions: { kicker: string; items: Question[] };
-  contact: ContactText;
+  stories: {
+    part: string;
+    deck: string;
+    labels: { concept: string; concepts: string; demo: string; next: string; empty: string };
+    winter: FolderText & { note: string; mapAlt: string; storyAlt: string; passAlt: string };
+    normandy: FolderText & { garden: string; gallery: string; note: string; gardenAlt: string; galleryAlt: string; photoAlt: string };
+    sevan: FolderText & { note: string; alts: [string, string, string] };
+    yours: { tab: string; title: string; link: string };
+  };
+  process: {
+    part: string;
+    deck: string;
+    steps: [Step, Step, Step, Step, Step, Step];
+    place: string;
+    palette: { title: string; text: string; colors: [string, string, string] };
+    calm: string;
+    replies: { alt: string; caption: string; note: string };
+  };
+  prices: { title: string; line: string; link: string };
+  last: { page: string; rows: [string, string][]; title: string; text: string; cta: string };
+}
+
+export interface ReadyMood {
+  name: string;
+  line: string;
+  alt: string;
 }
 
 export type Screen =

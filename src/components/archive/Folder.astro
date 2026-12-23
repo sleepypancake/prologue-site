@@ -1,0 +1,58 @@
+---
+/** Папка: вкладка с прорезью, сверху лежит на предыдущей. Открывается нажатием. */
+import { tabShape, vars } from '../../archive/geometry';
+import Cut from './Cut.astro';
+import Text from './Text.astro';
+interface Props {
+  id: string; name: string; number: string; count: string;
+  left: number; mleft: number; h: number; mh: number;
+  color: string; under?: string; light?: boolean; open?: boolean; last?: boolean;
+}
+const { id, name, number, count, left, mleft, h, mh, color, under, light = false, open = false, last = false } = Astro.props;
+const layouts = [{ w: 330, only: 'only-d' }, { w: 190, only: 'only-m' }];
+---
+<details class:list={['fold', { light, last, stacked: under }]} name="folders" open={open} style={`${vars({ h: [h, mh], l: [left, mleft] })};--color:${color};--under:${under ?? 'none'}`}>
+  <summary>
+    {under && <span class="behind paper-texture" />}
+    <span class="top paper-texture" />
+    <span class="tab">
+      {layouts.map(({ w, only }) => <span class={only}><Cut id={`${id}-${w}`} shape={tabShape(w, 62)} w={w} h={62} color={color} /></span>)}
+    </span>
+    <span class="name"><Text as="span" look="hand" size={25} msize={22} turn={0} text={name} /></span>
+    <span class="number typed">{number}</span><span class="count typed">{count}</span>
+  </summary>
+  <div class="inside paper-texture"><div class="content"><slot /></div></div>
+</details>
+<style>
+  .fold{--tab:6.2rem;--closed:9.2rem;position:relative;color:var(--ink)}
+  .light{color:var(--cream)}
+  .stacked{margin-top:calc(var(--tab)*-1)}
+  .last{--closed:13rem}
+  summary{display:block;position:relative;height:calc(var(--tab) + var(--closed));cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  .behind{position:absolute;left:0;top:calc(var(--tab) - 1px);width:100%;height:2.6rem;background-color:var(--under)}
+  .top{position:absolute;left:0;top:var(--tab);width:100%;height:var(--closed);box-sizing:border-box;background-color:var(--color);border-top:1px solid rgba(255,255,255,.75);border-radius:2.2rem 2.2rem 0 0;box-shadow:0 -.5rem .9rem -.2rem rgba(58,28,18,.3)}
+  .light .top{border-top-color:rgba(255,255,255,.28)}
+  .last .top{border-radius:2.2rem}
+  .tab{position:absolute;left:var(--l);top:1px;filter:drop-shadow(0 -3px 4px rgba(58,28,18,.24))}
+  .name{position:absolute;left:calc(var(--l) + 5.6rem);top:1.2rem}
+  .number,.count{position:absolute;top:calc(var(--tab) + 2rem);font-size:1.4rem}
+  .number{left:5.6rem}.count{right:5.6rem}
+  .inside{position:relative;height:var(--h);margin-top:-1px;background-color:var(--color)}
+  .last .inside{margin-top:-2.4rem;border-radius:0 0 2.2rem 2.2rem}
+  .fold::details-content{height:0;clip-path:inset(-4rem 0 0 0);transition:height .85s cubic-bezier(.45,.05,.2,1),content-visibility .85s allow-discrete}
+  .fold[open]::details-content{height:calc(var(--h) - 1px)}
+  .last[open]::details-content{height:calc(var(--h) - 2.4rem)}
+  .fold[open] .content{animation:unfold .8s cubic-bezier(.2,.7,.2,1) .16s backwards}
+  @keyframes unfold{from{opacity:0;transform:translateY(2.6rem)}}
+  @media (max-width:899px){
+    .fold{--closed:10rem}
+    .last{--closed:13rem}
+    .tab{left:var(--ml)}.name{left:calc(var(--ml) + 3.6rem);top:1.5rem}
+    .number{left:2rem}.count{right:2rem}
+    .inside{height:var(--mh)}
+    .fold[open]::details-content{height:calc(var(--mh) - 1px)}
+    .last[open]::details-content{height:calc(var(--mh) - 2.4rem)}
+  }
+  @media (prefers-reduced-motion:reduce){.fold::details-content{transition:none}.fold[open] .content{animation:none}}
+</style>

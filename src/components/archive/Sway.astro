@@ -1,0 +1,7 @@
+---
+/** Висит на нити в точке и качается вокруг неё. Содержимое — в координатах от этой точки. */
+import { vars, type Point } from '../../archive/geometry';
+interface Props { d: Point; m: Point; turn?: number; swing?: number }
+const { d, m, turn = 0, swing = 4 } = Astro.props;
+---
+<div class="sway" data-r={turn} data-a={swing} style={`${vars({ x: [d[0], m[0]], y: [d[1], m[1]] })};--r:${turn}deg`}><slot /></div>

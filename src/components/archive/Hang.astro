@@ -1,0 +1,24 @@
+---
+/** Экран на прищепке: висит на нити в точке `at`, подпись под ним не качается. */
+import type { Point } from '../../archive/geometry';
+import At from './At.astro';
+import Pin from './Pin.astro';
+import Pop from './Pop.astro';
+import Print from './Print.astro';
+import Sway from './Sway.astro';
+import Text from './Text.astro';
+interface Side { at: Point; size: readonly [number, number]; caption: number }
+interface Props { print: string; alt: string; name: string; line: string; turn: number; d: Side; m: Side }
+const { print, alt, name, line, turn, d, m } = Astro.props;
+const under = ({ at, size, caption }: Side) => [at[0] - size[0] / 2, at[1] + size[1] + 16, caption] as const;
+---
+<Pop d={d.at} m={m.at}>
+  <Sway d={d.at} m={m.at} turn={turn} swing={4.5}>
+    <At d={[-d.size[0] / 2, -3]} m={[-m.size[0] / 2, -3]}><Print name={print} alt={alt} d={d.size} m={m.size} /></At>
+    <At d={[-8, -50]} m={[-8, -50]}><Pin /></At>
+  </Sway>
+  <At d={under(d)} m={under(m)}>
+    <Text look="typed" as="h3" size={15} text={name} />
+    <Text look="book" size={17} msize={16} text={line} style="color:var(--muted);line-height:1.3;margin-top:.3rem" />
+  </At>
+</Pop>

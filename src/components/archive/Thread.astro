@@ -1,0 +1,13 @@
+---
+/** Отрезок красной нити: свой рисунок для компьютера и для телефона. */
+import type { DrawnSegment } from '../../archive/geometry';
+interface Props { d?: DrawnSegment; m?: DrawnSegment }
+const { d, m } = Astro.props;
+const lines = [{ part: d, width: 1280, only: 'only-d' }, { part: m, width: 390, only: 'only-m' }];
+---
+{lines.map(({ part, width, only }) => part && (
+  <svg aria-hidden="true" class:list={['thread', only]} viewBox={`0 0 ${width} ${part.height}`} preserveAspectRatio="xMinYMin meet">
+    <path class="th" d={part.path} fill="none" stroke="#982c25" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    {part.dots?.map(([x, y]) => <circle class="dot" data-x={x} data-y={y} cx={x} cy={y} r="4.5" fill="#982c25" />)}
+  </svg>
+))}

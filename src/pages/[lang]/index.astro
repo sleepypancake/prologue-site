@@ -1,0 +1,15 @@
+---
+import HomePage from '../../components/pages/HomePage.astro';
+import { builtLangs, type Lang } from '../../i18n';
+import Paper from '../../layouts/Paper.astro';
+
+export const getStaticPaths = () => builtLangs.filter((lang) => lang !== 'en').map((lang) => ({ params: { lang }, props: { lang } }));
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<Paper lang={lang} page="home"><HomePage lang={lang} /></Paper>

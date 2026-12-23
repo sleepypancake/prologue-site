@@ -1,0 +1,12 @@
+---
+/** Прищепка держит лист: над краем видна вся, ниже края спереди только одна планка. */
+import back from '../../assets/archive/bits/pin.webp';
+import front from '../../assets/archive/bits/pinF.webp';
+---
+<span class="pin" aria-hidden="true"><img class="back" src={back.src} alt="" /><img class="front" src={front.src} alt="" /></span>
+<style>
+  .pin{position:relative;display:block;width:1.7rem;height:7.6rem}
+  img{position:absolute;left:0;top:0;width:100%;height:100%}
+  .back{clip-path:inset(-.9rem -.9rem 2.9rem);filter:drop-shadow(1px 2px 1.5px rgba(50,28,16,.38))}
+  .front{clip-path:inset(4.65rem -.9rem -.9rem);filter:drop-shadow(1.5px 1.5px 1.5px rgba(50,28,16,.5))}
+</style>
