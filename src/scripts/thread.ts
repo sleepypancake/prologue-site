@@ -88,7 +88,8 @@ function live(root: HTMLElement): void {
     let reached = 0;
     for (const { svg, section, points, base, length, width } of lines) {
       const auto = section instanceof HTMLElement ? section.dataset['auto'] : undefined;
-      if (section && auto) {
+      // высокий блок (на телефоне пакеты идут один под другим) ведёт прокрутка
+      if (section instanceof HTMLElement && auto && section.offsetHeight < view * 1.7) {
         const box = section.getBoundingClientRect();
         if (rest < 4 || box.top + Math.min(box.height, view) * Number(auto) < view) { reached = base + length; continue; }
         break;

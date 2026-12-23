@@ -16,6 +16,8 @@ export const armenianChecked: boolean = false;
 
 /** Для разметки поиска. Та же цена написана словами в `src/content/`. */
 export const priceFrom = 250;
+/** Три пакета в том же порядке, что на странице цен. */
+export const prices = [100, 250, 1000] as const;
 
 /** Дата записи роликов в `public/video/`. */
 export const videosRecorded = '2026-12-15';

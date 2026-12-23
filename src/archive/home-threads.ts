@@ -1,13 +1,7 @@
 /** Красная нить главной: опорные точки по блокам, сверху вниз. */
-import { drawThread } from './geometry';
+import { threads } from './geometry';
 
-const draw = <K extends string>(parts: Record<K, Parameters<typeof drawThread>[0][number]>, seed: number) => {
-  const names = Object.keys(parts) as K[];
-  const drawn = drawThread(Object.values(parts), seed);
-  return Object.fromEntries(names.map((name, i) => [name, drawn[i]!])) as Record<K, (typeof drawn)[number]>;
-};
-
-export const desktop = draw(
+export const desktop = threads(
   {
     cover: { height: 860, dots: [[470, 548]], points: [[470, 548], [520, 600], [610, 612], [700, 590], [770, 640], [850, 700], [905, 770], [905, 860]] },
     one: { height: 430, points: [[905, 0], [900, 60], [1010, 130], [1050, 210], [960, 280], [780, 320], [540, 340], [310, 370], [190, 430]] },
@@ -30,7 +24,7 @@ export const desktop = draw(
   3,
 );
 
-export const phone = draw(
+export const phone = threads(
   {
     cover: { height: 700, dots: [[70, 420]], points: [[70, 420], [96, 450], [170, 462], [240, 470], [300, 530], [330, 610], [318, 700]] },
     one: { height: 340, points: [[318, 0], [300, 70], [340, 150], [326, 215], [220, 260], [90, 285], [40, 340]] },

@@ -2,7 +2,7 @@
 import { content } from './content';
 import { href, type Lang, type PageId } from './i18n';
 import { isProject, project } from './projects';
-import { contacts, priceFrom, videosRecorded } from './site';
+import { contacts, priceFrom, prices, videosRecorded } from './site';
 
 /** «ARMENIAN WEDDING» в крошках на экране — «Armenian wedding» в результатах поиска. */
 const sentence = (text: string, lang: Lang): string =>
@@ -43,6 +43,26 @@ export function structuredData(lang: Lang, page: PageId, site: URL) {
         '@type': 'Offer',
         priceSpecification: { '@type': 'PriceSpecification', minPrice: priceFrom, priceCurrency: 'USD' },
       },
+    });
+  }
+
+  if (page === 'prices') {
+    graph.push({
+      '@type': 'Service',
+      name,
+      description: meta.description,
+      url,
+      inLanguage: lang,
+      serviceType: 'Wedding invitation website design',
+      areaServed: 'Worldwide',
+      provider: organization,
+      offers: content[lang].prices.offers.map((offer, index) => ({
+        '@type': 'Offer',
+        name: offer.name,
+        description: offer.lead,
+        price: prices[index],
+        priceCurrency: 'USD',
+      })),
     });
   }
 

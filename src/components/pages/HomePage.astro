@@ -8,10 +8,11 @@ import { vars, type Spot } from '../../archive/geometry';
 import { desktop, phone } from '../../archive/home-threads';
 import { content } from '../../content';
 import { href, type Lang } from '../../i18n';
-import { contacts, instagramHandle } from '../../site';
+import { contacts } from '../../site';
 import Arrow from '../archive/Arrow.astro';
 import At from '../archive/At.astro';
 import Clip from '../archive/Clip.astro';
+import Footer from '../archive/Footer.astro';
 import Folder from '../archive/Folder.astro';
 import Hang from '../archive/Hang.astro';
 import Languages from '../archive/Languages.astro';
@@ -39,8 +40,7 @@ const CREAM = '#e6dcc8';
 const WINE = '#7f241f';
 const RED = '#982c25';
 
-/** Пока нет страницы цен и форм, ссылки ведут на то, что есть. */
-const pricesHref = href(lang, 'wedding-website');
+/** Пока нет форм, кнопки ведут в Instagram. */
 const writeHref = contacts.instagram!;
 const anchors = ['#letter', '#ready-to-wear', '#stories', '#process', '#prices', '#contact'];
 
@@ -234,13 +234,13 @@ const rows = [{ d: 150, m: 118 }, { d: 222, m: 184 }, { d: 294, m: 250 }];
     <At d={[150, 50, 460]} m={[30, 50, 290]}>
       <Text look="book" as="h2" size={34} msize={30} text={prices.title} style="line-height:1.15;margin-bottom:1rem" />
       <Text look="typed" size={14} text={prices.line} style={muted} />
-      <a class="line-link" href={pricesHref}>{prices.link}</a>
+      <a class="line-link" href={href(lang, 'prices')}>{prices.link}</a>
     </At>
   </Stage>
 </main>
 
 <footer>
-  <Stage id="contact" d={910} m={lang === 'hy' ? 890 : 830}>
+  <Stage id="contact" d={910} m={lang === 'hy' ? 930 : 870}>
     <Thread d={desktop.last} m={phone.last} />
     <At d={[330, 110]} m={[24, 50]} turn={-0.8}>
       <div class="note size paper-texture" style={vars({ w: [720, 342], h: [640, 582] })}>
@@ -263,16 +263,7 @@ const rows = [{ d: 150, m: 118 }, { d: 222, m: 184 }, { d: 294, m: 250 }];
         <At d={[64, 546]} m={[24, 510]}><a class="button" href={writeHref}>{last.cta}</a></At>
       </div>
     </At>
-    <At d={[56, 794]} m={lang === 'hy' ? [24, 712] : [220, 646]}>
-      <nav class="more typed" aria-label={common.navLabel}>
-        <a href={href(lang, 'wedding-website')}>{common.footer.service}</a>
-        <a href={href(lang, 'armenian-wedding')}>{common.footer.armenian}</a>
-        <a href={href(lang, 'for-planners')}>{common.footer.planners}</a>
-        <a href={href(lang, 'work')}>{common.footer.stories}</a>
-      </nav>
-    </At>
-    <At d={[56, 846]} m={[24, 656]}><Text look="typed" size={13} text="Prologue Invites" /></At>
-    <At d={[1060, 846]} m={[24, 680]}><a class="t typed handle" style={vars({ f: [13, 13] })} href={contacts.instagram!}>{instagramHandle}</a></At>
+    <Footer lang={lang} d={794} m={646} />
   </Stage>
 </footer>
 
@@ -287,7 +278,6 @@ const rows = [{ d: 150, m: 118 }, { d: 222, m: 184 }, { d: 294, m: 250 }];
   .map { display: block; width: 42rem; height: 38.2rem; opacity: 0.8; }
   .strip { position: relative; overflow: hidden; border-radius: 0.5rem; }
   .strip :global(img) { position: absolute; left: var(--ox); top: var(--oy); width: 106.8rem; height: 60rem; max-width: none; }
-  .handle { display: block; }
   :global(.place) { text-align: right; }
   .swatches { display: flex; flex-direction: column; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
   .swatches li { display: flex; align-items: center; gap: 1rem; }
@@ -295,13 +285,9 @@ const rows = [{ d: 150, m: 118 }, { d: 222, m: 184 }, { d: 294, m: 250 }];
   .replies { width: 33rem; height: 23.6rem; overflow: hidden; border-radius: 0.6rem; box-shadow: 0 0.8rem 1.8rem rgba(60, 40, 20, 0.16); }
   .replies :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; filter: sepia(0.22) saturate(0.8) contrast(0.88) brightness(1.03); transition: filter 0.9s ease; }
   .replies:hover :global(img) { filter: none; }
-  .more { display: flex; gap: 3.4rem; font-size: 1.3rem; color: var(--muted); white-space: nowrap; }
-  .more a { padding: 0.8rem 0; }
   @media (max-width: 899px) {
     .strip :global(img) { left: var(--mox); top: var(--moy); width: 89rem; height: 50rem; }
     :global(.place) { text-align: left; }
-    .more { flex-direction: column; gap: 0; }
-    .more a { padding: 1rem 0; }
   }
   @media (prefers-reduced-motion: reduce) { .replies :global(img) { transition: none; } }
 </style>

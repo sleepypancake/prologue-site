@@ -1,0 +1,30 @@
+---
+/** Шапка внутренней страницы: PROLOGUE, разделы, языки. */
+import { content } from '../../content';
+import { href, type Lang, type PageId } from '../../i18n';
+import At from './At.astro';
+import Languages from './Languages.astro';
+import Wordmark from './Wordmark.astro';
+interface Props { lang: Lang; page: PageId }
+const { lang, page } = Astro.props;
+const { menu, navLabel, home } = content[lang].common;
+const links = [
+  { to: 'work', name: menu.stories },
+  { to: 'garden-collection', name: menu.ready },
+  { to: 'prices', name: menu.prices },
+] as const;
+---
+<At d={[56, 36]} m={[20, 28]}><a href={href(lang, 'home')} title={home}><Wordmark cell={38} step={29.6} mcell={30} mstep={23.5} typing /></a></At>
+<At d={[520, 34]} m={[20, 72, 350]}>
+  <nav class="menu typed" aria-label={navLabel}>
+    {links.map(({ to, name }) => <a href={href(lang, to)} aria-current={to === page ? 'page' : undefined}>{name}</a>)}
+    <a href="#contact">{menu.write}</a>
+  </nav>
+</At>
+<At d={[1080, 46]} m={[262, 38]}><Languages lang={lang} page={page} /></At>
+<style>
+  .menu{display:flex;gap:3rem;font-size:1.3rem;white-space:nowrap}
+  .menu a{padding:1.2rem 0 .9rem}
+  a[aria-current]{border-bottom:1px solid}
+  @media (max-width:899px){.menu{justify-content:space-between;gap:1rem;font-size:1.25rem}.menu a{padding-bottom:.7rem}:lang(hy) .menu{font-size:1.1rem}}
+</style>

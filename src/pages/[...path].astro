@@ -6,10 +6,11 @@ import { builtLangs, pageIds, routePath, type Lang, type PageId } from '../i18n'
 import Base from '../layouts/Base.astro';
 import { isProject } from '../projects';
 
-/** Страницы прежнего дизайна. Главная — в `index.astro` и `[lang]/index.astro`. */
+/** Страницы прежнего дизайна. Перенесённые в новый лежат своими файлами: `prices.astro`, `[lang]/prices.astro`. */
+const moved: PageId[] = ['home', 'prices'];
 export function getStaticPaths() {
   return builtLangs.flatMap((lang) =>
-    pageIds.filter((page) => page !== 'home').map((page) => ({ params: { path: routePath(lang, page) }, props: { lang, page } })),
+    pageIds.filter((page) => !moved.includes(page)).map((page) => ({ params: { path: routePath(lang, page) }, props: { lang, page } })),
   );
 }
 

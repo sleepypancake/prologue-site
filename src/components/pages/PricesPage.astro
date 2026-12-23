@@ -1,0 +1,204 @@
+---
+/** Цены дизайна «Архив»: бирка, лист и папка на нити, сравнение, бумага и экран, вопросы. */
+import peony from '../../assets/archive/bits/peony.webp';
+import { fileTab, tagShape, u, vars } from '../../archive/geometry';
+import { desktop, phone } from '../../archive/prices-threads';
+import { content } from '../../content';
+import { href, type Lang } from '../../i18n';
+import { contacts } from '../../site';
+import Arrow from '../archive/Arrow.astro';
+import At from '../archive/At.astro';
+import Cord from '../archive/Cord.astro';
+import Cut from '../archive/Cut.astro';
+import Footer from '../archive/Footer.astro';
+import Head from '../archive/Head.astro';
+import Offer from '../archive/Offer.astro';
+import Pin from '../archive/Pin.astro';
+import Print from '../archive/Print.astro';
+import Stage from '../archive/Stage.astro';
+import Sway from '../archive/Sway.astro';
+import Text from '../archive/Text.astro';
+import Thread from '../archive/Thread.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = content[lang].prices;
+const { paper, table, contact } = text;
+const [ready, custom, full] = text.offers;
+const muted = 'color:var(--muted)';
+const red = 'color:var(--red)';
+/** Пока нет форм, кнопки ведут в Instagram. */
+const write = contacts.instagram!;
+/** Бирка вырезана по контуру, поэтому её высота задана; листы растут сами. */
+const tall = lang === 'hy' ? 618 : 576;
+const tags = [{ w: 300, h: tall, only: 'only-d' }, { w: 310, h: tall, only: 'only-m' }];
+const tabs = [{ w: 230, only: 'only-d' }, { w: 250, only: 'only-m' }];
+---
+
+<header>
+  <Stage d={400} m={420} auto={0.01}>
+    <Thread d={desktop.top} m={phone.top} />
+    <Head lang={lang} page="prices" />
+    <At d={[450, 170, 700]} m={[30, 140, 320]}><Text look="book" as="h1" size={46} msize={36} text={text.title} style="line-height:1.15" /></At>
+    <At d={[452, 238, 460]} m={[30, 198, 310]}><Text look="book" size={21} msize={20} text={text.lead} style={muted} /></At>
+  </Stage>
+</header>
+
+<main>
+  <!-- на компьютере три пакета на одной верёвке, на телефоне один под другим -->
+  <Stage d={930} m={2310} auto={0.2}>
+    <Thread d={desktop.offers} />
+    <div class="lines only-m">
+      {[{ part: phone.one, top: 0 }, { part: phone.two, top: 700 }, { part: phone.three, top: 1470 }].map(({ part, top }) => (
+        <div class="piece" style={`top:${u(top)};height:${u(part.height)}`}><Thread m={part} /></div>
+      ))}
+    </div>
+
+    <Sway d={[250, 92]} m={[195, 46]} turn={-1} swing={2.4}>
+      <Cord depth={72} />
+      {tags.map(({ w, h, only }) => (
+        <div class={`tag ${only}`} style={`left:${u(-w / 2)}`}>
+          <Cut id={`ready-${only}`} shape={tagShape(w, h, 44, 12)} w={w} h={h} color="#f7f2e7" style="padding:7.4rem 3rem 0">
+            <span class="hole" /><Offer offer={ready} href={href(lang, 'garden-collection')} />
+          </Cut>
+        </div>
+      ))}
+      <Cord depth={72} front />
+    </Sway>
+
+    <Sway d={[650, 104]} m={[195, 744]} turn={0.3} swing={1.4}>
+      <At d={[-200, -4]} m={[-173, -4]}>
+        <div class="page paper-texture" style={vars({ w: [400, 346] })}><Offer offer={custom} href={write} /></div>
+      </At>
+      <At d={[-10, -62]} m={[-10, -62]}><Pin size={1.25} edge={58} /></At>
+    </Sway>
+
+    <Sway d={[1050, 118]} m={[195, 1516]} turn={-0.4} swing={2}>
+      <At d={[-150, -4]} m={[-173, -4]}>
+        <div class="file">
+          {tabs.map(({ w, only }) => <div class={only}><Cut id={`file-${only}`} shape={fileTab(w, 74)} w={w} h={74} color="#7f241f" /></div>)}
+          <div class="label"><Text look="hand" size={21} turn={0} text={text.folder} /></div>
+          <div class="page red paper-texture" style={vars({ w: [300, 346] })}><Offer offer={full} href={write} light small /></div>
+        </div>
+      </At>
+      <At d={[-10, -62]} m={[-10, -62]}><Pin size={1.25} edge={58} /></At>
+    </Sway>
+  </Stage>
+
+  <Stage d={820} m={980}>
+    <Thread d={desktop.table} m={phone.table} />
+    <At d={[150, 110, 980]} m={[20, 30, 340]}>
+      <Text look="book" as="h2" size={36} msize={30} text={table.title} style="line-height:1.15;margin-bottom:2.2rem" />
+      <table>
+        <thead>
+          <tr>
+            <td></td>
+            {table.heads.map(([price, note]) => (
+              <th scope="col"><Text look="typed" as="span" size={26} msize={19} text={price} /><Text look="hand" as="span" size={20} msize={15} turn={0} text={note} style={red} /></th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map(({ name, cells }) => (
+            <tr>
+              <th scope="row"><Text look="typed" as="span" size={14} msize={13} text={name} style={muted} /></th>
+              {cells.map((cell, i) => (
+                <td class:list={{ none: !cell, same: i > 0 && cell && cell === cells[i - 1] }}>
+                  {cell ? <Text look="book" as="span" size={20} msize={17} text={cell} style="line-height:1.25" /> : <span class="dash"><span class="sr">{table.none}</span></span>}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </At>
+  </Stage>
+
+  <Stage d={600} m={770}>
+    <Thread d={desktop.paper} m={phone.paper} />
+    <At d={[170, 60]} m={[30, 40]} turn={-2}>
+      <div class="invitation size paper-texture" style={vars({ w: [250, 196], h: [350, 280] })}>
+        <At d={[0, 54, 250]} m={[0, 36, 196]}><Text look="part" size={54} msize={44} text={lang === 'en' ? 'A & D' : lang === 'ru' ? 'А & Д' : 'Ա & Դ'} style="color:#5b2a3c;text-align:center" /></At>
+        <At d={[0, 130, 250]} m={[0, 98, 196]}><Text look="typed" size={13} msize={12.5} text={paper.card} style="text-align:center" /></At>
+        <At d={[62, 186]} m={[49, 143]}><img class="peony" src={peony.src} width={peony.width} height={peony.height} alt="" loading="lazy" /></At>
+      </div>
+    </At>
+    <At d={[390, 116]} m={[206, 84]} turn={1}><Print name={`dusk-${lang}`} alt={paper.alt} d={[184, 380]} m={[142, 293]} /></At>
+    <At d={[394, 510]} m={[210, 392]}><Text look="typed" size={13} msize={12} text={paper.caption} style={muted} /></At>
+    <At d={[190, 452]} m={[40, 336]}><Text look="hand" size={23} msize={21} turn={-5} text={paper.note} style={red} /></At>
+    <At d={[330, 430]}><Arrow path="M4 36 C18 34 32 24 42 6 M30 14 L43 5 L47 20" w={52} h={42} red /></At>
+    <At d={[730, 150, 420]} m={[30, 444, 310]}>
+      <Text look="book" as="h2" size={36} msize={30} text={paper.title} style="line-height:1.15;margin-bottom:1.4rem" />
+      <Text look="book" size={21} msize={20} text={paper.text} />
+    </At>
+  </Stage>
+
+  <Stage d={440} m={640}>
+    <Thread d={desktop.questions} m={phone.questions} />
+    <At d={[250, 90, 780]} m={[30, 30, 300]}>
+      <div class="questions">
+        {text.questions.map(([question, answer]) => (
+          <div>
+            <Text look="typed" as="h3" size={15} msize={14} text={question} style="margin-bottom:.5rem" />
+            <Text look="book" size={20} msize={19} text={answer} style="line-height:1.4" />
+          </div>
+        ))}
+      </div>
+    </At>
+  </Stage>
+</main>
+
+<footer>
+  <Stage id="contact" d={640} m={lang === 'hy' ? 740 : 700}>
+    <Thread d={desktop.contact} m={phone.contact} />
+    <At d={[450, 130, 460]} m={[30, 140, 320]}>
+      <Text look="book" as="h2" size={36} msize={30} text={contact.title} style="line-height:1.15;margin-bottom:1.2rem" />
+      <Text look="book" size={21} msize={20} text={contact.text} style="margin-bottom:2.6rem" />
+      <a class="button" href={write}>{contact.cta}</a>
+      <div class="planners">
+        <Text look="typed" size={13} text={contact.planners} style={muted} />
+        <a href={href(lang, 'for-planners')}><Text look="typed" as="span" size={13} text={contact.plannersLink} style={muted} /></a>
+      </div>
+    </At>
+    <Footer lang={lang} d={524} m={480} />
+  </Stage>
+</footer>
+
+<style>
+  .piece { position: absolute; left: 0; width: 100%; }
+  .tag { position: absolute; top: 4rem; filter: drop-shadow(0 1px 1px rgba(60, 40, 20, 0.25)) drop-shadow(0 10px 12px rgba(60, 40, 20, 0.2)); }
+  .hole { position: absolute; left: 50%; top: 2.4rem; width: 1.6rem; height: 1.6rem; margin-left: -0.9rem; border-radius: 50%; background: #cdbfa9; border: 1px solid #9a8d7c; }
+  .page { box-sizing: border-box; width: var(--w); padding: 4.4rem 4rem 3.2rem; border-radius: 0.8rem; background-color: #faf6ec; box-shadow: 0 1px 2px rgba(60, 40, 20, 0.25), 0 1.6rem 3.6rem rgba(60, 40, 20, 0.16); }
+  .file { position: relative; }
+  .label { position: absolute; left: 2.8rem; top: 3.5rem; color: var(--cream); }
+  .red { margin-top: -1px; padding: 3.2rem 3rem; border-radius: 0 1.8rem 1.8rem 1.8rem; background-color: #7f241f; box-shadow: 0 1.2rem 2.6rem rgba(60, 20, 12, 0.26); }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+  thead td, tbody th { width: 21%; }
+  th { font-weight: 400; vertical-align: top; }
+  thead th { padding: 0 2rem 1.4rem 0; }
+  thead th > :global(span) { display: block; }
+  tbody tr { border-top: 1px solid rgba(38, 32, 27, 0.2); }
+  tbody th { padding: 1.5rem 2rem 1.4rem 0; }
+  td { padding: 1.3rem 2rem 1.3rem 0; vertical-align: top; line-height: 1.25; }
+  .same { color: var(--muted); }
+  .dash::before { content: ''; display: block; width: 1.8rem; margin-top: 1.2rem; border-top: 1px solid var(--muted); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .invitation { position: relative; border-radius: 0.8rem; background-color: #f7f2e7; box-shadow: 0 1px 2px rgba(60, 40, 20, 0.25), 0 1rem 2.2rem rgba(60, 40, 20, 0.16); }
+  .peony { display: block; width: 12.6rem; height: auto; }
+  .questions { display: grid; grid-template-columns: 1fr 1fr; gap: 4.4rem 6.4rem; }
+  .planners { margin-top: 3.4rem; padding-top: 1.4rem; border-top: 1px solid rgba(38, 32, 27, 0.2); }
+  .planners a { display: inline-block; padding: 0.6rem 0; text-decoration: underline; text-underline-offset: 0.4rem; text-decoration-thickness: 1px; color: var(--muted); }
+  @media (max-width: 899px) {
+    .page { width: var(--mw); padding: 4.4rem 3.4rem 3.2rem; }
+    .red { padding-top: 3.2rem; }
+    .peony { width: 9.8rem; }
+    .questions { grid-template-columns: 1fr; gap: 2.6rem; }
+    thead tr, tbody tr { display: grid; grid-template-columns: repeat(3, 1fr); }
+    thead td { display: none; }
+    thead th, td { width: auto; padding: 0 1rem 1.3rem 0; }
+    tbody th { grid-column: 1 / -1; width: auto; padding: 1rem 0 0.3rem; }
+  }
+</style>

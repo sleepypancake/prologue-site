@@ -9,6 +9,7 @@ import { home } from './home';
 import { lakeSevan } from './lake-sevan';
 import { normandyGallery } from './normandy-gallery';
 import { normandyGarden } from './normandy-garden';
+import { prices } from './prices';
 import { tsaghkadzorWinter } from './tsaghkadzor-winter';
 import { weddingWebsite } from './wedding-website';
 import { work } from './work';
@@ -16,6 +17,7 @@ import { work } from './work';
 export const en = {
   common,
   home,
+  prices,
   'wedding-website': weddingWebsite,
   'armenian-wedding': armenianWedding,
   'for-planners': forPlanners,

@@ -129,3 +129,13 @@ export function tagShape(w: number, h: number, corner: number, radius: number): 
 /** Вкладка папки с прорезями по бокам. */
 export const tabShape = (r: number, h: number): string =>
   `M0 ${h} C14 ${h} 16 ${h - 8} 20 ${h - 20} L30 16 C34 4 40 0 54 0 L${r - 54} 0 C${r - 40} 0 ${r - 34} 4 ${r - 30} 16 L${r - 20} ${h - 20} C${r - 16} ${h - 8} ${r - 14} ${h} ${r} ${h} Z`;
+
+/** Язычок красной папки с третьим пакетом. */
+export const fileTab = (w: number, h: number): string =>
+  `M0 ${h} L0 14 C0 4 6 0 16 0 L${w - 50} 0 C${w - 36} 0 ${w - 30} 4 ${w - 26} 14 L${w - 16} ${h - 14} C${w - 12} ${h - 4} ${w - 8} ${h} ${w} ${h} Z`;
+
+/** Именованные блоки страницы → их отрезки нити, в том же порядке. */
+export function threads<K extends string>(parts: Record<K, Segment>, seed: number): Record<K, DrawnSegment> {
+  const drawn = drawThread(Object.values(parts), seed);
+  return Object.fromEntries(Object.keys(parts).map((name, i) => [name, drawn[i]!])) as Record<K, DrawnSegment>;
+}

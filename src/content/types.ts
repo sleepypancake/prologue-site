@@ -12,7 +12,9 @@ export interface CommonText {
   languagesLabel: string;
   channels: { instagram: string; whatsapp: string; telegram: string };
   /** Подвал нового дизайна. */
-  footer: { service: string; armenian: string; planners: string; stories: string };
+  footer: { service: string; armenian: string; planners: string; stories: string; prices: string };
+  /** Шапка внутренних страниц нового дизайна. */
+  menu: { stories: string; ready: string; prices: string; write: string };
   store: string;
   videoToggle: string;
   notFound: { title: string; text: string; home: string };
@@ -99,6 +101,31 @@ export interface ReadyMood {
   alt: string;
 }
 
+export interface Offer {
+  name: string;
+  price: string;
+  lead: string;
+  items: string[];
+  link: string;
+}
+
+type Three<T> = [T, T, T];
+
+export interface PricesText {
+  meta: Meta;
+  crumb: string;
+  title: string;
+  lead: string;
+  offers: Three<Offer>;
+  /** Надпись на вкладке третьей папки. */
+  folder: string;
+  /** Сравнение пакетов. Пустая ячейка — «не входит». */
+  table: { title: string; heads: Three<[price: string, note: string]>; rows: { name: string; cells: Three<string> }[]; none: string };
+  paper: { title: string; text: string; note: string; card: string; caption: string; alt: string };
+  questions: [question: string, answer: string][];
+  contact: { title: string; text: string; cta: string; planners: string; plannersLink: string };
+}
+
 export type Screen =
   | 'sevan-1'
   | 'sevan-2'
@@ -177,6 +204,7 @@ export interface WorkText {
 export interface SiteText {
   common: CommonText;
   home: HomeText;
+  prices: PricesText;
   'wedding-website': ServiceText;
   'armenian-wedding': ServiceText;
   'for-planners': ServiceText;

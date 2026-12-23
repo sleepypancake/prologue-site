@@ -8,7 +8,7 @@
   const shown = (el) => el.checkVisibility({ contentVisibilityAuto: true });
   const text = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
   const check = (root, title) => {
-    const words = [...root.querySelectorAll('.t,.line-link,.button,.contents a,.more a')].filter((el) => shown(el) && !el.closest('summary') && !el.classList.contains('big'))
+    const words = [...root.querySelectorAll('.t,.line-link,.button,.contents a,.more a,.menu a')].filter((el) => shown(el) && !el.closest('summary') && !el.classList.contains('big'))
       .map((el) => ({ el, name: el.textContent.trim().slice(0, 34), box: text(el) })).filter(({ box }) => box.width);
     const pictures = [...root.querySelectorAll('.print,.strip,.replies')].filter(shown).map((el) => ({ el, name: el.querySelector('img').alt || 'снимок', box: el.getBoundingClientRect() }));
     for (const [i, a] of words.entries()) {
@@ -17,7 +17,7 @@
         const x = Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left), y = Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top);
         if (x > 3 && y > 3) found.push(`${title}наезд ${Math.round(x)}×${Math.round(y)}: ${a.name} / ${b.name}`);
       }
-      const box = a.el.closest('.inside,.note,.card')?.getBoundingClientRect();
+      const box = a.el.closest('.inside,.note,.card,.page,.tag')?.getBoundingClientRect();
       if (box && (a.box.bottom > box.bottom - 4 || a.box.right > box.right - 4)) found.push(`${title}не влезает: ${a.name}`);
     }
   };
@@ -28,7 +28,7 @@
   document.head.append(style);
   check(document, '');
   for (const fold of folds.slice(1)) { fold.open = true; await new Promise((done) => setTimeout(done, 150)); check(fold, `[${fold.querySelector('.name').textContent}] `); }
-  folds[0].open = true;
+  if (folds[0]) folds[0].open = true;
   style.remove();
   if (document.documentElement.scrollWidth > innerWidth) found.push(`страница шире экрана: ${document.documentElement.scrollWidth}`);
   return [...new Set(found)];
