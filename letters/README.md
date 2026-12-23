@@ -17,6 +17,8 @@
 
 ## Один раз: Railway
 1. New → GitHub Repo → этот репозиторий. В Settings → Root Directory напиши `letters`.
+   Пока новый дизайн не принят в `main`, в Settings → Source выбери ветку `feat/archive`, потом
+   верни `main`: до этого папки `letters` в `main` нет.
 2. Settings → Region: Европа (Амстердам).
 3. Variables:
    - `TELEGRAM_BOT_TOKEN` — ключ от @BotFather;
