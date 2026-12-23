@@ -128,7 +128,7 @@ const hung = [
 
   <Stage d={1010} m={1370}>
     <Thread d={desktop.questions} m={phone.questions} />
-    <At d={[150, 56, 460]} m={[30, 40, 320]}><Text look="book" as="h2" size={36} msize={30} text={questions.title} style="line-height:1.15" /></At>
+    <At d={[150, 56, 520]} m={[30, 40, 320]}><Text look="book" as="h2" size={36} msize={30} text={questions.title} style="line-height:1.15" /></At>
     <At d={[388, 108]}><Text look="hand" size={23} turn={-4} text={questions.note} style={red} /></At>
     <Pop d={[66, 240]} m={[9, 340]}>
       <At d={[118, 172]} m={[24, 150]}>
@@ -155,7 +155,7 @@ const hung = [
 </main>
 
 <footer>
-  <Contact lang={lang} d={desktop.contact} m={phone.contact} title={contact.title} paragraphs={contact.paragraphs} words={lang === 'hy' ? 240 : 220}>
+  <Contact lang={lang} d={desktop.contact} m={phone.contact} title={contact.title} paragraphs={contact.paragraphs} words={{ en: 246, ru: 220, hy: 240 }[lang]}>
     <a class="line-link" href={href(lang, 'prices')}>{website.hero.prices}</a>
   </Contact>
 </footer>

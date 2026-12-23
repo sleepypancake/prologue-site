@@ -139,10 +139,11 @@ const swatches = ['#d9deea', '#7c8cb4', '#2e3a55'];
       <div class="only-d"><Text look="book" as="h3" size={28} text={ready.title} style="line-height:1.15;margin-bottom:.8rem" /></div>
       <Text look="book" size={19} msize={17} text={ready.text} style="line-height:1.35" />
       <a class="line-link" style="margin-top:1rem" href={href(lang, 'garden-collection')}>{ready.link}</a>
+      <div class="only-m"><Text look="typed" size={13} text={ready.small} style={`${muted};margin-top:1.4rem`} /></div>
     </At>
     <At d={[en ? 470 : 448, 830]}><Text look="hand" size={23} turn={-4} text={ready.note} style={red} /></At>
     <At d={[588, 744]}><Arrow path="M54 92 C60 62 38 30 6 6 M3 21 L5 5 L21 10" w={60} h={100} red /></At>
-    <At d={[64, 838]} m={[232, { en: 1052, ru: 1046, hy: 1064 }[lang], 146]}><Text look="typed" size={13} text={ready.small} style={muted} /></At>
+    <At d={[64, 838]}><Text look="typed" size={13} text={ready.small} style={muted} /></At>
   </Stage>
 
   <Stage id="stories" d={410} m={370}>
