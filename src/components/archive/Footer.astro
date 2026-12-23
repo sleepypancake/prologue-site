@@ -9,6 +9,7 @@ interface Props { lang: Lang; d: number; m: number }
 const { lang, d, m } = Astro.props;
 const { footer, navLabel } = content[lang].common;
 const long = lang === 'hy';
+const documents = ['privacy', 'consent', 'terms'] as const;
 ---
 <At d={[56, d]} m={long ? [24, m + 66] : [220, m]}>
   <nav class="more typed" aria-label={navLabel}>
@@ -18,6 +19,11 @@ const long = lang === 'hy';
     <a href={href(lang, 'prologue-studio')}>{footer.studio}</a>
     <a href={href(lang, 'work')}>{footer.stories}</a>
     <a href={href(lang, 'prices')}>{footer.prices}</a>
+  </nav>
+</At>
+<At d={[330, d + 44]} m={long ? [236, m + 66] : [24, m + 96]}>
+  <nav class="more typed" aria-label={content[lang].documents.nav}>
+    {documents.map((id) => <a href={href(lang, id)}>{content[lang][id].crumb}</a>)}
   </nav>
 </At>
 <At d={[56, d + 52]} m={[24, m + 10]}><Text look="typed" size={13} text="Prologue Invites" /></At>

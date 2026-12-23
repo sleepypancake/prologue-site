@@ -6,41 +6,23 @@ export interface Meta {
 
 export interface CommonText {
   home: string;
-  nav: { work: string; service: string; armenian: string; planners: string; enquire: string };
+  /** Раздел в пути страницы для поиска. */
+  nav: { work: string };
   navLabel: string;
-  crumbsLabel: string;
   languagesLabel: string;
-  channels: { instagram: string; whatsapp: string; telegram: string };
-  /** Подвал нового дизайна. */
+  /** Подвал. */
   footer: { service: string; armenian: string; planners: string; studio: string; stories: string; prices: string };
-  /** Шапка внутренних страниц нового дизайна. */
+  /** Шапка внутренних страниц. */
   menu: { stories: string; ready: string; prices: string; write: string };
-  store: string;
   videoToggle: string;
   notFound: { title: string; text: string; home: string; note: string; folder: string };
-  demo: string;
-  concept: string;
-  readStory: string;
-  issue: string;
   names: { sevan: string; garden: string; gallery: string; mountain: string; dusk: string; mist: string; night: string };
-}
-
-export interface Issue {
-  issue: string;
-  title: string;
-  text: string;
-  link: string;
 }
 
 export interface Step {
   number: string;
   title: string;
   text: string;
-}
-
-export interface Question {
-  question: string;
-  answer: string;
 }
 
 export interface ContactText {
@@ -344,7 +326,7 @@ export interface DocumentText {
 
 /** Данные, согласие, условия. В `index.ts` каждый документ становится своей страницей. */
 export interface DocumentsText {
-  shared: { updated: string; plain: string };
+  shared: { updated: string; plain: string; nav: string };
   privacy: DocumentText;
   consent: DocumentText;
   terms: DocumentText;

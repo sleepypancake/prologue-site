@@ -197,7 +197,7 @@ const free = [{ d: [760, 90], m: [300, 64], turn: 1.2, text: next.free }, { d: [
 </main>
 
 <footer>
-  <Stage id="contact" d={tall + 240} m={mtall + (lang === 'hy' ? 400 : 340)}>
+  <Stage id="contact" d={tall + 240} m={mtall + (lang === 'hy' ? 450 : 386)}>
     <Thread d={desktop.contact} m={phone.contact} />
     <At d={[600, 60]} m={[24, 50]}><LetterForm lang={lang} kind="order" turn={0.4} /></At>
     <At d={[170, 170]}><Text look="hand" size={24} turn={-4} text={order.note} style={red} /></At>
@@ -240,8 +240,6 @@ const free = [{ d: [760, 90], m: [300, 64], turn: 1.2, text: next.free }, { d: [
   .steps li:nth-child(2) { margin-top: 3.6rem; }
   .steps li:nth-child(3) { margin-top: 1.6rem; }
   .letter { max-width: 35rem; }
-  :lang(hy) .out { font-size: calc(1.6rem * var(--fit, 1)); }
-  :lang(hy) input { font-size: 2.2rem; }
   @media (max-width: 899px) {
     .names { margin-bottom: 1.4rem; }
     input { height: 4.6rem; font-size: 2.4rem; }

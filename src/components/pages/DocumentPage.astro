@@ -28,7 +28,7 @@ const date = new Date(`${documentsUpdated}T00:00:00Z`).toLocaleDateString({ en: 
     <Thread d={desktop.top} m={phone.top} />
     <Head lang={lang} page={page} />
     <At d={[150, 150, 1000]} m={[18, 142, 354]}>
-      <nav class="tabs typed" aria-label={shared.plain}>
+      <nav class="tabs typed" aria-label={shared.nav}>
         {tabs.map((id) => <a class="paper-texture" href={href(lang, id)} aria-current={id === page ? 'page' : undefined}>{content[lang][id].crumb}</a>)}
       </nav>
       <article class="document paper-texture">

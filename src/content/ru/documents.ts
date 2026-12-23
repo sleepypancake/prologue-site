@@ -1,7 +1,7 @@
 import type { DocumentsText } from '../types';
 
 export const documents = {
-  shared: { updated: 'Обновлено', plain: 'простыми словами' },
+  shared: { updated: 'Обновлено', plain: 'простыми словами', nav: 'Документы' },
   privacy: {
     meta: {
       title: 'Обработка персональных данных — Prologue Invites',

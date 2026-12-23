@@ -11,9 +11,6 @@ importers:
       '@fontsource-variable/cormorant-garamond':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource-variable/manrope':
-        specifier: ^5.3.2
-        version: 5.3.2
       '@fontsource-variable/noto-sans-armenian':
         specifier: ^5.3.1
         version: 5.3.1
@@ -310,9 +307,6 @@ packages:
 
   '@fontsource-variable/cormorant-garamond@5.3.1':
     resolution: {integrity: sha512-mcwrbdrss8zp9pRnunmOWJfzKG5ePN2HCkpe+TWYXT5vGx036wfUskaZn/DNQbqzU/9JLWC2J/3xNSsZNGUFeQ==}
-
-  '@fontsource-variable/manrope@5.3.2':
-    resolution: {integrity: sha512-j5bkPIJfdCdwLbeqxTn+/eCWEA5MYDC47nQTQI55OaXT6JfjjeHZpSkFpVsEVHaZC9DU63RITWnw0UDoro6raw==}
 
   '@fontsource-variable/noto-sans-armenian@5.3.1':
     resolution: {integrity: sha512-M+d9gu0mYWzWd+S1MD70x94z4o3E8pavN1Mq/XLpwCfPeR6pQTuJfZSSsjNQG4e19ATk2NZ7DkpJ65mL2TOFlQ==}
@@ -1951,8 +1945,6 @@ snapshots:
       tslib: 2.9.1
 
   '@fontsource-variable/cormorant-garamond@5.3.1': {}
-
-  '@fontsource-variable/manrope@5.3.2': {}
 
   '@fontsource-variable/noto-sans-armenian@5.3.1': {}
 

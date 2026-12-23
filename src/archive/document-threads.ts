@@ -7,9 +7,9 @@ export type DocumentId = 'privacy' | 'consent' | 'terms';
 
 /** Высота листа вместе с вкладками: [компьютер, телефон]. Растёт с текстом, после правок измерить заново. */
 export const documentHeight: Record<DocumentId, Record<Lang, readonly [number, number]>> = {
-  privacy: { en: [2437, 3265], ru: [2349, 3380], hy: [2478, 3568] },
-  consent: { en: [1311, 1781], ru: [1445, 1913], hy: [1437, 1943] },
-  terms: { en: [2284, 3227], ru: [2196, 3043], hy: [2337, 3171] },
+  privacy: { en: [2437, 3265], ru: [2349, 3380], hy: [2478, 3646] },
+  consent: { en: [1311, 1781], ru: [1445, 1913], hy: [1437, 1997] },
+  terms: { en: [2284, 3227], ru: [2196, 3043], hy: [2337, 3255] },
 };
 
 export function documentThreads(id: DocumentId, lang: Lang) {

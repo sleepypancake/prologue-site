@@ -5,14 +5,10 @@ export const contacts: Record<'instagram' | 'whatsapp' | 'telegram', string | nu
   telegram: null, // нужно имя от владелицы
 };
 
-/**
- * Куда уходят письма с формы: адрес сервиса из `letters/`, например
- * 'https://….up.railway.app/letter'. Пока здесь `null`, выкладка останавливается.
- */
-export const lettersUrl: string | null = null;
+/** Куда уходят письма с формы: сервис из `letters/` на Railway. Без адреса выкладка останавливается. */
+export const lettersUrl: string | null = 'https://prologue-site-production.up.railway.app/letter';
 
 export const instagramHandle = '@prologue.invites';
-export const storeUrl = 'https://prologueinvites.store';
 
 /**
  * Прежние армянские тексты проверены носителем языка (2026-12-15). Тексты дизайна «Архив» новые

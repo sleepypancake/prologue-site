@@ -21,7 +21,6 @@
   },
   "dependencies": {
     "@fontsource-variable/cormorant-garamond": "^5.3.1",
-    "@fontsource-variable/manrope": "^5.3.2",
     "@fontsource-variable/noto-sans-armenian": "^5.3.1",
     "@fontsource-variable/noto-serif-armenian": "^5.3.1",
     "@fontsource/comforter": "^5.3.1",

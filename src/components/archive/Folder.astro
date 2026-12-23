@@ -2,6 +2,7 @@
 /**
  * Папка: вкладка с прорезью, сверху лежит на предыдущей. Открывается нажатием.
  * С `href` закрыта и ведёт на другую страницу, `fixed` всегда открыта.
+ * Надпись на вкладке можно заменить: `slot="tab"`.
  */
 import { tabShape, vars } from '../../archive/geometry';
 import Cut from './Cut.astro';
@@ -24,7 +25,7 @@ const Cover = href ? 'span' : fixed ? 'div' : 'summary';
     <span class="tab">
       {layouts.map(({ w, only }) => <span class={only}><Cut id={`${id}-${w}`} shape={tabShape(w, 62)} w={w} h={62} color={color} /></span>)}
     </span>
-    <span class="name"><Text as="span" look="hand" size={25} msize={22} turn={0} text={name} /></span>
+    <span class="name"><slot name="tab"><Text as="span" look="hand" size={25} msize={22} turn={0} text={name} /></slot></span>
     <span class="number typed">{number}</span><span class="count typed">{count}</span>
   </Cover>
   {!href && <div class="inside paper-texture"><div class="content"><slot /></div></div>}

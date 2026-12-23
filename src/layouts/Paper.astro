@@ -1,12 +1,12 @@
 ---
-/** Страница дизайна «Архив». Старый дизайн — `Base.astro`, их стили не встречаются. */
+/** Страница сайта. Без `page` это 404: своего адреса у неё нет, поиску она не нужна. */
 import '../styles/archive.css';
 import type { Lang, PageId } from '../i18n';
 import Head from './Head.astro';
 
 interface Props {
   lang: Lang;
-  page: PageId;
+  page?: PageId;
 }
 
 const { lang, page } = Astro.props;
@@ -15,7 +15,16 @@ const { lang, page } = Astro.props;
 <!doctype html>
 <html lang={lang}>
   <head>
-    <Head lang={lang} page={page} color="#ede6d9" />
+    {page ? <Head lang={lang} page={page} color="#ede6d9" /> : (
+      <>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex" />
+        <meta name="theme-color" content="#ede6d9" />
+        <title>404 — Prologue Invites</title>
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+      </>
+    )}
     <script is:inline>
       // нить ждёт свой скрипт спрятанной; если он не загрузился, через 4 секунды видно всё
       document.documentElement.classList.add('wait');

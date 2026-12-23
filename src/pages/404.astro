@@ -1,89 +1,58 @@
 ---
-/** Одна страница «не найдено» на все адреса: на ней все опубликованные языки. */
-import '../styles/global.css';
+/** Одна страница «не найдено» на все адреса. Все языки сразу; язык адреса встаёт первым. */
+import { desktop, phone } from '../archive/lost-threads';
+import At from '../components/archive/At.astro';
+import Folder from '../components/archive/Folder.astro';
+import Stage from '../components/archive/Stage.astro';
+import Text from '../components/archive/Text.astro';
+import Thread from '../components/archive/Thread.astro';
+import Wordmark from '../components/archive/Wordmark.astro';
 import { content } from '../content';
 import { builtLangs, href } from '../i18n';
+import Paper from '../layouts/Paper.astro';
+
+const texts = builtLangs.map((lang) => ({ lang, ...content[lang].common.notFound }));
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#622d36" />
-    <title>404 — Prologue Invites</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  </head>
-  <body>
-    <main>
-      <p class="wordmark">PROLOGUE</p>
-      <p class="code">404</p>
-      {
-        builtLangs.map((lang, index) => {
-          const { notFound } = content[lang].common;
-          const Title = index === 0 ? 'h1' : 'h2';
-          return (
-            <section lang={lang}>
-              <Title>{notFound.title}</Title>
-              <p>{notFound.text}</p>
-              <a href={href(lang, 'home')}>{notFound.home}</a>
-            </section>
-          );
-        })
-      }
-    </main>
-  </body>
-</html>
+<Paper lang="en">
+  <script is:inline data-langs={builtLangs.join()}>
+    document.documentElement.dataset.address = document.currentScript.dataset.langs.split(',').find((lang) => location.pathname.startsWith(`/${lang}/`)) ?? 'en';
+  </script>
+  <header>
+    <Stage d={560} m={470} auto={0.01}>
+      <Thread d={desktop.top} m={phone.top} />
+      <At d={[56, 36]} m={[20, 28]}><a class="home" href="/" title="Prologue"><Wordmark cell={38} step={29.6} mcell={30} mstep={23.5} typing /></a></At>
+      <At d={[112, 150]} m={[24, 120]}><Text look="typed" size={18} msize={16} text="404" style="color:var(--red)" /></At>
+      <At d={[920, 190]} m={[150, 112]}>{texts.map(({ lang, note }) => <div class="only" lang={lang}><Text look="hand" size={26} msize={24} turn={-5} text={note} /></div>)}</At>
+    </Stage>
+  </header>
+  <main>
+    <Folder id="lost" name="404" number="404" count="" left={430} mleft={150} h={290} mh={600} color="#e6dcc8" last fixed>
+      <span slot="tab">{texts.map(({ lang, folder }) => <span class="only" lang={lang}><Text look="hand" as="span" size={25} msize={22} turn={0} text={folder} /></span>)}</span>
+      <div class="answers">
+        {texts.map(({ lang, title, text, home }, i) => (
+          <section lang={lang}>
+            <Text look="book" as={i ? 'h2' : 'h1'} size={32} msize={30} text={title} style="line-height:1.2;margin-bottom:.8rem" />
+            <Text look="book" size={19} text={text} style="color:var(--muted)" />
+            <a class="line-link" href={href(lang, 'home')}>{home}</a>
+          </section>
+        ))}
+      </div>
+    </Folder>
+    <div class="air"></div>
+  </main>
+</Paper>
 
 <style>
-  body {
-    background: var(--bordo);
-    color: var(--cream);
-    text-align: center;
-  }
-
-  main {
-    min-height: 100vh;
-    padding: 32px 20px 64px;
-  }
-
-  .wordmark {
-    margin: 0;
-    font-family: var(--serif);
-    font-size: clamp(40px, 8vw, 72px);
-    line-height: 1.2;
-  }
-
-  .code {
-    margin: 0;
-    color: var(--champagne);
-    letter-spacing: 0.3em;
-    font-weight: 700;
-  }
-
-  section {
-    max-width: 520px;
-    margin: 48px auto 0;
-  }
-
-  h1,
-  h2 {
-    margin: 0 0 8px;
-    font-size: clamp(30px, 5vw, 44px);
-    line-height: 1.15;
-  }
-
-  section p {
-    margin: 0 0 16px;
-  }
-
-  a {
-    display: inline-block;
-    border: 1px solid var(--cream);
-    padding: 14px 28px;
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    font-weight: 600;
+  .answers { position: absolute; left: 10rem; top: 1rem; right: 8rem; display: flex; gap: 6rem; }
+  .answers section { flex: 1 1 0; }
+  .home { display: block; }
+  .only { display: none; }
+  :global([data-address='en']) :is(.only, .answers section):lang(en),
+  :global([data-address='ru']) :is(.only, .answers section):lang(ru),
+  :global([data-address='hy']) :is(.only, .answers section):lang(hy) { display: block; order: -1; }
+  .air { height: 6rem; }
+  @media (max-width: 899px) {
+    .answers { left: 2.4rem; right: 2rem; top: 0.6rem; flex-direction: column; gap: 3.2rem; }
   }
 </style>
