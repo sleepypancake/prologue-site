@@ -17,3 +17,5 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'Intersect
     observer.observe(element);
   }
 }
+
+export {};

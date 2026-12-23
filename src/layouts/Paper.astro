@@ -1,0 +1,31 @@
+---
+/** Страница дизайна «Архив». Старый дизайн — `Base.astro`, их стили не встречаются. */
+import '../styles/archive.css';
+import type { Lang, PageId } from '../i18n';
+import Head from './Head.astro';
+
+interface Props {
+  lang: Lang;
+  page: PageId;
+}
+
+const { lang, page } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <Head lang={lang} page={page} color="#ede6d9" />
+    <script is:inline>
+      // нить ждёт свой скрипт спрятанной; если он не загрузился, через 4 секунды видно всё
+      document.documentElement.classList.add('wait');
+      setTimeout(() => document.documentElement.classList.remove('wait'), 4000);
+    </script>
+  </head>
+  <body>
+    <div class="sheet"><slot /></div>
+    <script>
+      import '../scripts/thread';
+    </script>
+  </body>
+</html>

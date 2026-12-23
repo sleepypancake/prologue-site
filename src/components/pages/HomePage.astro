@@ -1,666 +1,265 @@
 ---
+/** Главная дизайна «Архив». Числа — точки макета: `d` компьютер (1280), `m` телефон (390). */
+import map from '../../assets/archive/bits/map.svg';
+import replies from '../../assets/archive/bits/stRep.webp';
 import { Image } from 'astro:assets';
-import studio from '../../assets/studio-replies.png';
+import { vars, type Spot } from '../../archive/geometry';
+import { desktop, phone } from '../../archive/home-threads';
+import { letterHeight } from '../../archive/letter';
 import { content } from '../../content';
 import { href, type Lang } from '../../i18n';
-import { project } from '../../projects';
-import Clip from '../Clip.astro';
-import Contact from '../Contact.astro';
-import Cover from '../Cover.astro';
-import Wide from '../Wide.astro';
+import Arrow from '../archive/Arrow.astro';
+import At from '../archive/At.astro';
+import Clip from '../archive/Clip.astro';
+import Footer from '../archive/Footer.astro';
+import Folder from '../archive/Folder.astro';
+import Hang from '../archive/Hang.astro';
+import Languages from '../archive/Languages.astro';
+import LetterForm from '../archive/LetterForm.astro';
+import Pop from '../archive/Pop.astro';
+import Print from '../archive/Print.astro';
+import Stage from '../archive/Stage.astro';
+import Story from '../archive/Story.astro';
+import Strip from '../archive/Strip.astro';
+import Tag from '../archive/Tag.astro';
+import Text from '../archive/Text.astro';
+import Thread from '../archive/Thread.astro';
+import Wordmark from '../archive/Wordmark.astro';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
-const { common } = content[lang];
-const text = content[lang].home;
-const winter = project('tsaghkadzor-winter');
-const dusk = project('garden-collection');
-const garden = project('normandy-garden');
-const gallery = project('normandy-gallery');
-const sevan = project('lake-sevan');
+const { common, home: text, letter: letterText } = content[lang];
+const { cover, letter, photos, ready, stories, process, prices } = text;
+/** Русский и армянский длиннее английского: где тесно, у них чуть другие места. */
+const en = lang === 'en';
+const muted = 'color:var(--muted)';
+const red = 'color:var(--red)';
+const CREAM = '#e6dcc8';
+const WINE = '#7f241f';
+const RED = '#982c25';
+
+const [tall, mtall] = letterHeight.last[lang];
+const anchors = ['#letter', '#ready-to-wear', '#stories', '#process', '#prices', '#contact'];
+
+const moods = [
+  { print: `dusk-${lang}`, turn: -1.2, d: [215, 318], m: [100, 286], mc: 146 },
+  { print: `mist-${lang}`, turn: 0.8, d: [485, 356], m: [285, 292], mc: 146 },
+  { print: `night-${lang}`, turn: -0.6, d: [755, 344], m: [125, 716], mc: 166 },
+] as const;
+
+const steps: { d: Spot; m: Spot }[] = [
+  { d: [250, 352, 230], m: [84, 230, 250] },
+  { d: [120, 730, 210], m: [120, 400, 250] },
+  { d: [760, 1140, 250], m: [64, 1010, 250] },
+  { d: [1050, 1334, 190], m: [112, 1170, 250] },
+  { d: [330, 1372, 250], m: [70, 1330, 250] },
+  { d: [430, 1680, 250], m: [104, 1490, 250] },
+];
+/** Полосы одного снимка: место, размер и сдвиг снимка внутри. */
+const strips = [
+  { d: [500, 560], ds: [104, 410], dp: [470, 120], m: [70, 640], ms: [80, 280], mp: [360, 130] },
+  { d: [614, 440], ds: [104, 370], dp: [584, 0], m: [158, 570], ms: [80, 270], mp: [448, 0] },
+  { d: [728, 610], ds: [104, 400], dp: [698, 170], m: [246, 680], ms: [80, 250], mp: [536, 170] },
+] as const;
+const swatches = ['#d9deea', '#7c8cb4', '#2e3a55'];
 ---
 
-<Cover lang={lang} />
+<header>
+  <Stage d={860} m={700} auto={0.01}>
+    <Thread d={desktop.cover} m={phone.cover} />
+    <At d={[56, 40]} m={[20, 28, 220]}><Text look="typed" size={13} text={cover.service} /></At>
+    <At d={[1080, 40]} m={[262, 28]}><Languages lang={lang} page="home" /></At>
+    <At d={[214, 286]} m={[24, 222]}><Wordmark as="h1" cell={82} step={64} mcell={50} mstep={39} typing service={cover.service} /></At>
+    <At d={[222, 436]} m={[30, 312, 250]}><Text look="book" size={30} msize={27} text={cover.tagline} style="font-style:italic;line-height:1.2" /></At>
+    <At d={[800, 250]} m={[172, 160]}><Text look="hand" size={27} msize={21} turn={-6} text={cover.note} style={red} /></At>
+    <At d={[742, 292]}><Arrow path="M70 4 C52 22 32 30 6 34 M18 24 L5 34 L20 42" w={80} h={50} red /></At>
+    <At m={[306, 196]}><Arrow path="M34 2 C32 16 22 24 6 28 M16 18 L5 28 L19 34" w={44} h={40} red /></At>
+    <At d={[820, 486, 290]} m={[30, 540, 250]}><Text look="book" size={21} msize={20} text={cover.lead} /></At>
+    <At d={[56, 682]}>
+      <nav class="contents typed" aria-label={common.navLabel}>
+        {cover.contents.map(([part, name], i) => <a href={anchors[i]}><span>{part}</span> <span>{name}</span></a>)}
+      </nav>
+    </At>
+  </Stage>
+</header>
 
-  <main>
-    <section class="manifesto">
-      <h2 data-reveal>
-        <span>{text.manifesto.first}</span>
-        <em>{text.manifesto.second}</em>
-        <span class="right">{text.manifesto.third}</span>
-      </h2>
-    </section>
+<main>
+  <Stage id="letter" d={430} m={340} auto={0.5}>
+    <Thread d={desktop.one} m={phone.one} />
+    <At d={[690, 140]} m={[66, 120]}><Text look="part" as="h2" size={46} msize={38} text={letter.part} /></At>
+  </Stage>
 
-    <section id="issues" class="glass">
-      <p class="rule kicker" data-reveal><span>{text.garden.issue}</span><span>{common.concept}</span></p>
-      <div class="spread" data-reveal>
-        <div class="desk"><Wide wide={dusk.wide![lang]} label={text.garden.wideAlt} toggle={common.videoToggle} /></div>
-        <div class="hand">
-          <Clip name={dusk.video[lang]} poster={dusk.cover[lang]} label={text.garden.alt} toggle={common.videoToggle} />
+  <Stage d={720} m={690} auto={0.35}>
+    <Thread d={desktop.letterIn} m={phone.letterIn} />
+    <Thread d={desktop.letterOut} m={phone.letterOut} />
+    <At d={[120, 20]} m={[24, 30]}><Text look="big" size={150} msize={118} text={letter.big} aria-hidden="true" /></At>
+    <At d={[470, 236, 430]} m={[48, 176, 300]}>
+      <Text look="typed" as="h3" size={19} msize={16} text={letter.lines} style="margin-bottom:2.4rem" />
+      <Text look="book" size={22} msize={20} text={letter.text} />
+    </At>
+    <At d={[690, 466]} m={[en ? 100 : 140, 470]}><Text look="big" size={150} msize={118} text={letter.end} aria-hidden="true" /></At>
+    <At d={[984, 272]} m={[30, 596]}><Text look="hand" size={23} msize={22} turn={-5} text={letter.note} /></At>
+    <At d={[922, 326]}><Arrow path="M56 2 C44 20 28 28 6 30 M17 20 L5 30 L19 38" w={70} h={46} /></At>
+  </Stage>
+
+  <Stage d={620} m={800} auto={0.4}>
+    <Thread d={desktop.photos} m={phone.photos} />
+    <Pop d={[330, 512]} m={[200, 390]}>
+      <At d={[104, 176]} m={[150, 340]} turn={-1.2}>
+        <div class="card size paper-texture" style={vars({ w: [300, 216], h: [208, 150] })}>
+          <At d={[34, 48]} m={[22, 34]}><Text look="hand" size={30} msize={25} turn={-5} text={photos.note} style="color:var(--blue-ink)" /></At>
+          <At d={[128, 176]} m={[92, 122]}><Text look="typed" size={13} text="No. 03" style="color:#4a4036" /></At>
         </div>
-      </div>
-      <div class="story" data-reveal>
-        <h2>{text.garden.title}</h2>
-        <div>
-          <p>{text.garden.text}</p>
-          <div class="dots" aria-hidden="true">{dusk.palette.map((color) => <span style={`background:${color}`} />)}</div>
-          <a class="more" href={href(lang, 'garden-collection')}>{text.garden.link}</a>
-        </div>
-      </div>
-    </section>
+      </At>
+      <At d={[112, 404]} m={[156, 504, 220]}><Text look="typed" size={13} text={photos.winter} style={muted} /></At>
+    </Pop>
+    <Pop d={[880, 340]} m={[345, 90]}>
+      <At d={[452, 60]} m={[20, 20]}><Print name="dance" alt={photos.coupleAlt} d={[400, 320]} m={[300, 240]} border={16} /></At>
+      <At d={[468, 390]} m={[30, 272]}><Text look="typed" size={13} text={photos.couple} style={muted} /></At>
+    </Pop>
+    <Pop d={[960, 190]} m={[30, 560]}>
+      <At d={[934, 232]} m={[176, 560]}><Print name="chateau" alt={photos.placeAlt} d={[270, 297]} m={[186, 205]} border={11} /></At>
+      <At d={[946, 538]}><Text look="typed" size={13} text={photos.place} style={muted} /></At>
+    </Pop>
+  </Stage>
 
-    <section class="winter">
-      <p class="rule kicker" data-reveal><span>{text.winter.issue}</span><span>{common.concept}</span></p>
-      <div class="spread" data-reveal>
-        <div class="desk"><Wide wide={winter.wide![lang]} label={text.winter.wideAlt} toggle={common.videoToggle} /></div>
-        <div class="hand">
-          <Clip name={winter.video[lang]} poster={winter.cover[lang]} label={text.winter.alt} toggle={common.videoToggle} />
-        </div>
-      </div>
-      <div class="story" data-reveal>
-        <h2>{text.winter.title}</h2>
-        <div>
-          <p>{text.winter.text}</p>
-          <div class="dots" aria-hidden="true">{winter.palette.map((color) => <span style={`background:${color}`} />)}</div>
-          <a class="more" href={href(lang, 'tsaghkadzor-winter')}>{text.winter.link}</a>
-        </div>
-      </div>
-    </section>
+  <Stage id="ready-to-wear" d={860} m={1100}>
+    <Thread d={desktop.ready} m={phone.ready} />
+    <At d={[520, 70]} m={[66, 70]}><Text look="part" as="h2" size={46} msize={38} text={ready.part} /></At>
+    <At d={[524, 146, 400]} m={[70, 132, 270]}><Text look="book" size={21} msize={19} text={ready.deck} style={muted} /></At>
+    {ready.moods.map((mood, i) => {
+      const { print, turn, d, m, mc } = moods[i]!;
+      return <Hang print={print} alt={mood.alt} name={mood.name} line={mood.line} turn={turn} d={{ at: d, size: [184, 380], caption: 196 }} m={{ at: m, size: [138, 284], caption: mc }} />;
+    })}
+    <Tag id="tag-names" text={ready.tag} turn={3} d={{ at: [1010, 292], w: 168, h: 92, size: 15 }} m={{ at: [290, 700], w: 130, h: 88, size: 13 }} />
+    <At d={[940, 476, 250]} m={[232, 850, 146]}>
+      <div class="only-d"><Text look="book" as="h3" size={28} text={ready.title} style="line-height:1.15;margin-bottom:.8rem" /></div>
+      <Text look="book" size={19} msize={17} text={ready.text} style="line-height:1.35" />
+      <a class="line-link" style="margin-top:1rem" href={href(lang, 'garden-collection')}>{ready.link}</a>
+    </At>
+    <At d={[en ? 470 : 448, 830]}><Text look="hand" size={23} turn={-4} text={ready.note} style={red} /></At>
+    <At d={[588, 744]}><Arrow path="M54 92 C60 62 38 30 6 6 M3 21 L5 5 L21 10" w={60} h={100} red /></At>
+    <At d={[64, 838]} m={[232, { en: 1052, ru: 1046, hy: 1064 }[lang], 146]}><Text look="typed" size={13} text={ready.small} style={muted} /></At>
+  </Stage>
 
-    <section class="issue normandy">
-      <div class="words" data-reveal>
-        <p class="rule kicker"><span>{text.normandy.issue}</span><span>{common.concept}</span></p>
-        <h2>{text.normandy.title}</h2>
-        <p class="about">{text.normandy.text}</p>
-        <a class="more" href={href(lang, 'work')}>{text.normandy.link}</a>
-      </div>
-      <div class="media pair" data-reveal>
-        <Clip name={garden.video[lang]} poster={garden.cover[lang]} label={text.normandy.gardenAlt} toggle={common.videoToggle} />
-        <Clip name={gallery.video[lang]} poster={gallery.cover[lang]} label={text.normandy.galleryAlt} toggle={common.videoToggle} />
-      </div>
-    </section>
+  <Stage id="stories" d={410} m={370}>
+    <Thread d={desktop.stories} m={phone.stories} />
+    <At d={[250, 110]} m={[40, 120]}><Text look="part" as="h2" size={46} msize={38} text={stories.part} /></At>
+    <At d={[254, 186, 390]} m={[44, 182, 250]}><Text look="book" size={21} msize={19} text={stories.deck} style={muted} /></At>
+  </Stage>
 
-    <section class="issue sevan">
-      <div class="words" data-reveal>
-        <p class="rule kicker"><span>{text.sevan.issue}</span><span>{common.demo}</span></p>
-        <h2>{text.sevan.title}</h2>
-        <p class="about">{text.sevan.text}</p>
-        <div class="dots" aria-hidden="true">
-          <span style="background:#6e8fc0"></span><span style="background:#e8cf6a"></span><span
-            style="background:#7f8b66"></span><span style="background:#f5f2ea"></span>
-        </div>
-        <a class="more" href={href(lang, 'lake-sevan')}>{text.sevan.link}</a>
-      </div>
-      <div class="media" data-reveal>
-        <Clip name={sevan.video[lang]} poster={sevan.cover[lang]} label={text.sevan.alt} toggle={common.videoToggle} />
-      </div>
-    </section>
+  <section aria-label={stories.part}>
+    <Folder id="winter" name={stories.winter.tab} number="No. 03" count={stories.labels.concept} left={56} mleft={12} h={620} mh={720} color={CREAM} open>
+      <At d={[64, 10]}><img class="map" src={map.src} alt={stories.winter.mapAlt} loading="lazy" /></At>
+      <Story {...stories.winter} href={href(lang, 'tsaghkadzor-winter')} d={[700, 16, 440]} m={[20, 2, 340]} head={{ en: 100, ru: 60, hy: 92 }[lang]} body={{ en: 354, ru: 394, hy: 362 }[lang]} width={en ? 410 : 480} />
+      <At d={[392, 24]} m={[20, 330]}><Print name={`winter-story-${lang}`} alt={stories.winter.storyAlt} d={[250, 500]} m={[180, 360]} /></At>
+      <At d={[940, en ? 196 : 208]} m={[214, 374]}><Print name={`winter-pass-${lang}`} alt={stories.winter.passAlt} d={[236, 400]} m={[156, 270]} /></At>
+      <At d={[1126, en ? 168 : 180]} m={[330, 346]}><Clip turn={10} /></At>
+      <At d={[676, 296]} m={[en ? 206 : 222, 302]}><Text look="hand" size={22} msize={en ? 17 : 21} turn={-5} text={stories.winter.note} style={red} /></At>
+      <At d={[820, 376]}><Arrow path="M4 6 C24 34 52 40 88 34 M76 24 L90 34 L78 46" w={96} h={50} red /></At>
+    </Folder>
 
-    <section class="yours">
-      <div data-reveal>
-        <p class="kicker">{text.yours.issue}</p>
-        <h2>{text.yours.title}</h2>
-        <a href="#contact">{text.yours.cta}</a>
-      </div>
-    </section>
+    <Folder id="normandy" name={stories.normandy.tab} number="No. 02" count={stories.labels.concepts} left={430} mleft={176} h={620} mh={740} color={WINE} under={CREAM} light>
+      <Story {...stories.normandy} href={`${href(lang, 'work')}#normandy`} d={[630, 16, 460]} m={[20, 2, 340]} head={60} body={224} width={330} />
+      <At d={[96, -8]} m={[20, 300]}><Print name="garden" alt={stories.normandy.gardenAlt} d={[212, 458]} m={[166, 360]} /></At>
+      <At d={[340, 30]} m={[204, 346]}><Print name="gallery" alt={stories.normandy.galleryAlt} d={[212, 458]} m={[166, 360]} /></At>
+      <At d={[98, 462]}><Text look="typed" size={13} text={stories.normandy.garden} /></At>
+      <At d={[342, 500]}><Text look="typed" size={13} text={stories.normandy.gallery} /></At>
+      <At d={[980, 170]} turn={2.5}><Print name="oval" alt={stories.normandy.photoAlt} d={[216, 252]} border={10} /></At>
+      <At d={[1000, 446]}><Text look="hand" size={24} turn={-4} text={stories.normandy.note} /></At>
+    </Folder>
 
-    <section id="process" class="process">
-      <div data-reveal>
-        <p class="kicker">{text.process.kicker}</p>
-        <h2>{text.process.title}</h2>
-      </div>
-      <ol>
-        {
-          text.process.steps.map((step) => (
-            <li data-reveal>
-              <span class="number" aria-hidden="true">{step.number}</span>
-              <div>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-      <a class="more" href={href(lang, 'wedding-website')}>{text.process.more}</a>
-    </section>
+    <Folder id="sevan" name={stories.sevan.tab} number="No. 01" count={stories.labels.demo} left={170} mleft={40} h={620} mh={750} color={CREAM} under={WINE}>
+      <Story {...stories.sevan} href={href(lang, 'lake-sevan')} d={[96, 16, 350]} m={[20, 2, 340]} head={104} body={230} width={330} />
+      <At d={[520, -6]} m={[20, 330]}><Print name="sevan-1" alt={stories.sevan.alts[0]} d={[212, 452]} m={[166, 354]} /></At>
+      <At d={[756, 110]} m={[204, 370]}><Print name="sevan-2" alt={stories.sevan.alts[1]} d={[212, 452]} m={[166, 354]} /></At>
+      <At d={[992, 30]}><Print name="sevan-4" alt={stories.sevan.alts[2]} d={[212, 452]} /></At>
+      <At d={[150, 480]}><Text look="hand" size={23} turn={-5} text={stories.sevan.note} style={red} /></At>
+      <At d={[428, 454]}><Arrow path="M4 40 C26 34 50 22 78 4 M62 4 L79 3 L74 20" w={84} h={46} red /></At>
+    </Folder>
 
-    <section id="planners" class="studio">
-      <div class="words" data-reveal>
-        <p class="kicker">{text.studio.kicker}</p>
-        <h2>{text.studio.title}</h2>
-        <p>{text.studio.text}</p>
-        <a class="more" href={href(lang, 'for-planners')}>{text.studio.more}</a>
-      </div>
-      <div class="shot" data-reveal>
-        <Image
-          src={studio}
-          alt={text.studio.alt}
-          widths={[640, 1280]}
-          sizes="(min-width: 960px) 60vw, 90vw"
-          format="webp"
-        />
-      </div>
-    </section>
+    <Folder id="yours" name={stories.yours.tab} number={stories.labels.next} count={stories.labels.empty} left={800} mleft={176} h={240} mh={220} color={RED} under={CREAM} light last>
+      <At d={[56, 0, 380]} m={[20, 0, 320]}>
+        <Text look="book" as="h3" size={30} msize={25} text={stories.yours.title} style="line-height:1.25;margin-bottom:1.6rem" />
+        <a class="line-link" href="#contact">{stories.yours.link}</a>
+      </At>
+    </Folder>
+  </section>
 
-    <section class="answers">
-      <div class="price" data-reveal>
-        <p class="kicker">{text.price.kicker}</p>
-        <p class="value">{text.price.value}</p>
-        <p class="note">{text.price.text}</p>
-      </div>
-      <div class="questions" data-reveal>
-        <h2 class="kicker">{text.questions.kicker}</h2>
-        {
-          text.questions.items.map((item) => (
-            <details>
-              <summary>{item.question}</summary>
-              <p>{item.answer}</p>
-            </details>
-          ))
-        }
-      </div>
-    </section>
-  </main>
+  <Stage id="process" d={1840} m={1720}>
+    <Thread d={desktop.process} m={phone.process} />
+    <At d={[640, 110]} m={[40, 64]}><Text look="part" as="h2" size={46} msize={38} text={process.part} /></At>
+    <At d={[644, 186]} m={[44, 124, 250]}><Text look="book" size={21} msize={19} text={process.deck} style={muted} /></At>
+    {process.steps.map((step, i) => (
+      <At {...steps[i]}>
+        <Text look="typed" size={14} text={step.number} style={red} />
+        <Text look="book" as="h3" size={28} text={step.title} style="line-height:1.2;margin:.2rem 0 .6rem" />
+        <Text look="book" size={19} text={step.text} />
+      </At>
+    ))}
+    {strips.map(({ d, ds, dp, m, ms, mp }) => (
+      <Strip d={d} ds={ds} dp={dp} m={m} ms={ms} mp={mp} />
+    ))}
+    <At d={[480, 452, 120]} m={[250, 590]} class="place"><Text look="typed" size={14} msize={13} text={process.place} /></At>
+    <At d={[728, 440, 290]}>
+      <Text look="book" as="h3" size={26} text={process.palette.title} style="line-height:1.2;margin-bottom:.8rem" />
+      <Text look="book" size={18} text={process.palette.text} />
+    </At>
+    <At d={[850, 900]} m={[250, 942]}>
+      <ul class="swatches">
+        {process.palette.colors.map((name, i) => <li><span style={`background:${swatches[i]}`} /><Text look="typed" as="span" size={13} text={name} /></li>)}
+      </ul>
+    </At>
+    <At d={[872, 640]}><Text look="typed" size={14} text="20.02.2027" style="writing-mode:vertical-rl" /></At>
+    <At d={[690, 1372]}>
+      <div class="replies"><Image src={replies} alt={process.replies.alt} width={900} quality={80} /></div>
+      <Text look="typed" size={13} text={process.replies.caption} style={`${muted};margin-top:1.2rem`} />
+    </At>
+    <At d={[1040, 1530]}><Text look="hand" size={23} turn={-5} text={process.replies.note} /></At>
+    <At d={[1026, 1600]}><Arrow path="M60 2 C48 16 30 22 6 18 M16 8 L5 18 L17 27" w={66} h={34} /></At>
+    <At d={[170, 968]}><Text look="hand" size={23} turn={-5} text={process.calm} /></At>
+    <At d={[236, 908]}><Arrow path="M10 54 C14 34 24 20 44 6 M28 6 L45 5 L42 22" w={50} h={60} /></At>
+  </Stage>
 
-  <Contact lang={lang} contact={text.contact} />
+  <Stage id="prices" d={260} m={290}>
+    <Thread d={desktop.prices} m={phone.prices} />
+    <At d={[150, 50, 460]} m={[30, 50, 290]}>
+      <Text look="book" as="h2" size={34} msize={30} text={prices.title} style="line-height:1.15;margin-bottom:1rem" />
+      <Text look="typed" size={14} text={prices.line} style={muted} />
+      <a class="line-link" href={href(lang, 'prices')}>{prices.link}</a>
+    </At>
+  </Stage>
+</main>
+
+<footer>
+  <Stage id="contact" d={tall + 280} m={mtall + (lang === 'hy' ? 400 : 340)}>
+    <Thread d={desktop.last} m={phone.last} />
+    <At d={[390, 100]} m={[24, 50]}><LetterForm lang={lang} kind="last" turn={-0.5} /></At>
+    <At d={[146, 232]}><Text look="hand" size={24} turn={-5} text={letterText.quick} style={red} /></At>
+    <At d={[246, 322]}><Arrow path="M4 2 C10 24 34 38 78 34 M64 22 L80 34 L66 46" w={84} h={48} red /></At>
+    <Footer lang={lang} d={tall + 164} m={mtall + 120} />
+  </Stage>
+</footer>
 
 <style>
-  section {
-    padding: var(--pad-y) var(--pad-x);
+  .contents { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0.2rem 2.2rem; font-size: 1.3rem; white-space: nowrap; }
+  .contents a { display: grid; grid-column: span 2; grid-template-columns: subgrid; }
+  .contents span:first-child { color: var(--muted); }
+  .card { position: relative; border-radius: 0.8rem; }
+  .card { background-color: #f1ead6; box-shadow: 0 1px 2px rgba(60, 40, 20, 0.25), 0 0.8rem 1.8rem rgba(60, 40, 20, 0.12); }
+  .map { display: block; width: 42rem; height: 38.2rem; opacity: 0.8; }
+  :global(.place) { text-align: right; }
+  .swatches { display: flex; flex-direction: column; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+  .swatches li { display: flex; align-items: center; gap: 1rem; }
+  .swatches li > span:first-child { width: 1.1rem; height: 1.1rem; border: 1px solid rgba(40, 30, 20, 0.35); }
+  .replies { width: 33rem; height: 23.6rem; overflow: hidden; border-radius: 0.6rem; box-shadow: 0 0.8rem 1.8rem rgba(60, 40, 20, 0.16); }
+  .replies :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; filter: sepia(0.22) saturate(0.8) contrast(0.88) brightness(1.03); transition: filter 0.9s ease; }
+  .replies:hover :global(img) { filter: none; }
+  @media (max-width: 899px) {
+    :global(.place) { text-align: left; }
   }
-
-  h2 {
-    margin: 0;
-    line-height: 1.06;
-  }
-
-  .manifesto h2 {
-    color: var(--bordo);
-    font-weight: 500;
-    font-size: clamp(52px, 9.4vw, 128px);
-    line-height: 1;
-  }
-
-  .manifesto span,
-  .manifesto em {
-    display: block;
-  }
-
-  .manifesto em {
-    color: var(--ink);
-  }
-
-  .manifesto .right {
-    text-align: right;
-  }
-
-  /* ---------- выпуски ---------- */
-  .issue {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .sevan {
-    background: var(--sky);
-  }
-
-  /* ---------- зимний выпуск ---------- */
-  .winter {
-    background: #1c2e47;
-    color: #eaf2f8;
-  }
-
-  .winter .rule {
-    border-color: #b6d6ea;
-    color: #b6d6ea;
-  }
-
-  .spread {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    margin: 32px 0;
-  }
-
-  .desk {
-    display: none;
-  }
-
-  .hand {
-    --clip-width: 260px;
-    --clip-border: 8px;
-    --clip-radius: 40px;
-  }
-
-  .story h2 {
-    margin: 0 0 20px;
-    font-size: clamp(42px, 6vw, 80px);
-    line-height: 1.04;
-  }
-
-  .winter .dots span {
-    border: 1px solid #b6d6ea;
-  }
-
-  /* ---------- Garden: сумерки ---------- */
-  .glass {
-    background: #301921;
-    color: #f3e7e5;
-  }
-
-  .glass .rule {
-    border-color: #d8a7b8;
-    color: #d8a7b8;
-  }
-
-  .glass .dots span {
-    border: 1px solid #d8a7b8;
-  }
-
-  .story p {
-    margin: 0 0 20px;
-  }
-
-  .normandy {
-    background: var(--olive);
-    color: var(--cream);
-  }
-
-  .rule {
-    display: flex;
-    justify-content: space-between;
-    margin: 0;
-    border-bottom: 1px solid var(--ink);
-    padding-bottom: 10px;
-  }
-
-  .normandy .rule {
-    border-color: var(--champagne);
-    color: var(--champagne);
-  }
-
-  .issue h2 {
-    margin: 24px 0;
-    font-size: clamp(42px, 6vw, 80px);
-    line-height: 1.04;
-  }
-
-  .about {
-    max-width: 440px;
-    margin: 0 0 20px;
-  }
-
-  .dots {
-    display: flex;
-    gap: 12px;
-    margin: 0 0 24px;
-  }
-
-  .dots span {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-  }
-
-  .more {
-    display: inline-block;
-    border-bottom: 1px solid currentColor;
-    padding: 8px 0;
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    font-weight: 600;
-  }
-
-  .media {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-  }
-
-  .sevan .media {
-    --clip-width: 250px;
-  }
-
-  .pair {
-    gap: 14px;
-    --clip-width: 150px;
-    --clip-border: 5px;
-    --clip-radius: 26px;
-  }
-
-  .pair > :global(:nth-child(2)) {
-    margin-top: 32px;
-  }
-
-  /* ---------- «это ваш» ---------- */
-  .yours {
-    background: var(--bordo);
-    color: var(--cream);
-    padding-block: 56px;
-    text-align: center;
-  }
-
-  .yours p {
-    margin: 0;
-  }
-
-  .yours h2 {
-    margin: 24px 0;
-    font-style: italic;
-    font-size: clamp(50px, 7vw, 96px);
-  }
-
-  .yours a {
-    display: inline-block;
-    border: 1px solid var(--cream);
-    padding: 16px 34px;
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    font-weight: 500;
-  }
-
-  /* ---------- шесть глав ---------- */
-  .process .kicker {
-    margin: 0;
-    color: var(--bordo);
-  }
-
-  .process h2 {
-    margin: 14px 0 28px;
-    color: var(--bordo);
-    font-size: clamp(40px, 5vw, 64px);
-    line-height: 1.1;
-  }
-
-  ol {
-    display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  li {
-    display: flex;
-    gap: 18px;
-    border-top: 1px solid var(--bordo);
-    padding: 14px 0;
-  }
-
-  .number {
-    flex: none;
-    width: 34px;
-    color: var(--bordo);
-    font-family: var(--serif);
-    font-size: 28px;
-  }
-
-  li h3 {
-    margin: 0;
-    font-family: var(--sans);
-    font-size: 15px;
-    font-weight: 700;
-  }
-
-  li p {
-    margin: 0;
-  }
-
-  /* ---------- кабинет ---------- */
-  .studio {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    background: var(--ink);
-    color: var(--cream);
-  }
-
-  .studio .kicker {
-    margin: 0;
-    color: var(--champagne);
-  }
-
-  .studio h2 {
-    margin: 18px 0;
-    font-size: clamp(40px, 5vw, 64px);
-  }
-
-  .shot {
-    border: 1px solid var(--champagne);
-    padding: 8px;
-  }
-
-  .shot img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  /* ---------- стоимость и вопросы ---------- */
-  .answers {
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-  }
-
-  .price {
-    border: 1px solid var(--bordo);
-    padding: 28px;
-    color: var(--bordo);
-    text-align: center;
-  }
-
-  .price p {
-    margin: 0;
-  }
-
-  .price .value {
-    margin: 12px 0;
-    font-family: var(--serif);
-    font-size: 40px;
-  }
-
-  .price .note {
-    color: var(--ink);
-  }
-
-  .questions h2 {
-    color: var(--bordo);
-    font-family: var(--sans);
-    line-height: 1.65;
-  }
-
-  details {
-    border-bottom: 1px solid var(--bordo);
-    padding: 18px 0;
-  }
-
-  summary {
-    cursor: pointer;
-    font-family: var(--serif);
-    font-size: 24px;
-    line-height: 1.25;
-  }
-
-  details p {
-    margin: 12px 0 0;
-  }
-
-  @media (min-width: 960px) {
-    .spread {
-      display: block;
-      margin: 48px 0 120px;
-    }
-
-    .desk {
-      display: block;
-      width: 88%;
-    }
-
-    .hand {
-      position: absolute;
-      right: 0;
-      bottom: -72px;
-      --clip-width: 250px;
-    }
-
-    /* Второй тёмный выпуск подряд зеркальный: компьютер справа, телефон слева. */
-    .glass .desk {
-      margin-left: auto;
-    }
-
-    .glass .hand {
-      right: auto;
-      left: 0;
-    }
-
-    .story {
-      display: flex;
-      gap: 64px;
-      align-items: flex-start;
-    }
-
-    .story > * {
-      flex: 1 1 0;
-      min-width: 0;
-    }
-
-    .manifesto {
-      padding-top: 184px;
-      padding-bottom: 112px;
-    }
-
-    .issue {
-      flex-direction: row;
-      align-items: center;
-      gap: 64px;
-    }
-
-    .words {
-      flex: 1 1 420px;
-      min-width: 0;
-    }
-
-    .sevan .media {
-      flex: 1 1 320px;
-    }
-
-    .normandy .media {
-      flex: 1 1 420px;
-    }
-
-    .sevan .media {
-      --clip-width: 300px;
-      --clip-border: 8px;
-      --clip-radius: 44px;
-    }
-
-    .normandy .media {
-      order: -1;
-    }
-
-    .pair {
-      gap: 24px;
-      --clip-width: 220px;
-      --clip-border: 7px;
-      --clip-radius: 34px;
-    }
-
-    .pair > :global(:nth-child(2)) {
-      margin-top: 56px;
-    }
-
-    .yours {
-      padding-block: 120px;
-    }
-
-    .process h2 {
-      margin: 16px 0 56px;
-    }
-
-    ol {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      column-gap: 48px;
-      row-gap: 40px;
-    }
-
-    li {
-      display: block;
-      padding: 16px 0 0;
-    }
-
-    .number {
-      display: block;
-      width: auto;
-      font-size: 40px;
-    }
-
-    li h3 {
-      margin: 8px 0;
-      font-size: 17px;
-      font-weight: 600;
-    }
-
-    .studio {
-      flex-direction: row;
-      align-items: center;
-      gap: 64px;
-    }
-
-    .studio .words {
-      flex: 1 1 340px;
-    }
-
-    .shot {
-      flex: 2 1 520px;
-      min-width: 0;
-      padding: 12px;
-    }
-
-    .answers {
-      flex-direction: row;
-      align-items: flex-start;
-      gap: 64px;
-    }
-
-    .price {
-      flex: 1 1 340px;
-      padding: 48px;
-      text-align: left;
-    }
-
-    .price .value {
-      margin: 20px 0;
-      font-size: 56px;
-    }
-
-    .questions {
-      flex: 1 1 440px;
-      min-width: 0;
-    }
-
-    summary {
-      font-size: 26px;
-    }
-  }
-  .process > .more {
-    margin-top: 24px;
-    color: var(--bordo);
-  }
-
-  :global(html:lang(hy)) .manifesto h2 {
-    font-size: clamp(36px, 7vw, 96px);
-  }
-
-  :global(html:lang(hy)) .issue h2,
-  :global(html:lang(hy)) .story h2,
-  :global(html:lang(hy)) .yours h2,
-  :global(html:lang(hy)) .process h2,
-  :global(html:lang(hy)) .studio h2 {
-    font-size: clamp(30px, 4vw, 54px);
-  }
+  @media (prefers-reduced-motion: reduce) { .replies :global(img) { transition: none; } }
 </style>

@@ -1,8 +1,8 @@
 /** Разметка schema.org для поиска. Всё берётся из тех же текстов, что видит посетитель. */
 import { content } from './content';
 import { href, type Lang, type PageId } from './i18n';
-import { isProject, project } from './projects';
-import { contacts, priceFrom, videosRecorded } from './site';
+import { isGarden, isProject, project } from './projects';
+import { contacts, priceFrom, prices, videosRecorded } from './site';
 
 /** «ARMENIAN WEDDING» в крошках на экране — «Armenian wedding» в результатах поиска. */
 const sentence = (text: string, lang: Lang): string =>
@@ -46,9 +46,50 @@ export function structuredData(lang: Lang, page: PageId, site: URL) {
     });
   }
 
+  if (page === 'prices') {
+    graph.push({
+      '@type': 'Service',
+      name,
+      description: meta.description,
+      url,
+      inLanguage: lang,
+      serviceType: 'Wedding invitation website design',
+      areaServed: 'Worldwide',
+      provider: organization,
+      offers: content[lang].prices.offers.map((offer, index) => ({
+        '@type': 'Offer',
+        name: offer.name,
+        description: offer.lead,
+        price: prices[index],
+        priceCurrency: 'USD',
+      })),
+    });
+  }
+
+  if (page === 'ready-to-wear') {
+    graph.push({
+      '@type': 'Service',
+      name,
+      description: meta.description,
+      url,
+      inLanguage: lang,
+      serviceType: 'Ready to wear wedding invitation website',
+      areaServed: 'Worldwide',
+      provider: organization,
+      offers: content[lang]['ready-to-wear'].goods.map(({ line }, index) => ({
+        '@type': 'Offer',
+        name: `Garden ${['Dusk', 'Mist', 'Night'][index]}`,
+        description: line,
+        price: prices[0],
+        priceCurrency: 'USD',
+      })),
+    });
+  }
+
   if (page !== 'home') {
     const trail: [string, PageId][] = [[sentence(common.home, lang), 'home']];
-    if (isProject(page)) trail.push([sentence(common.nav.work, lang), 'work'], [common.names[project(page).key], page]);
+    if (isGarden(page)) trail.push([content[lang]['ready-to-wear'].crumb, 'ready-to-wear'], [common.names[project(page).key], page]);
+    else if (isProject(page)) trail.push([sentence(common.nav.work, lang), 'work'], [common.names[project(page).key], page]);
     else if (page === 'work') trail.push([sentence(common.nav.work, lang), page]);
     else trail.push([sentence(content[lang][page].crumb, lang), page]);
     graph.push({

@@ -1,0 +1,81 @@
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource-variable/noto-serif-armenian/wght.css';
+@import '@fontsource-variable/noto-sans-armenian/wght.css';
+@import '@fontsource/special-elite/400.css';
+@import '@fontsource/pt-mono/400.css';
+@import '@fontsource/nothing-you-could-do/400.css';
+@import '@fontsource/marck-script/400.css';
+@import '@fontsource/pinyon-script/400.css';
+@import '@fontsource/great-vibes/400.css';
+@import '@fontsource/comforter/400.css';
+@import '@fontsource/windsong/400.css';
+
+/**
+ * Дизайн «Архив»: бумага, красная нить, печатная машинка.
+ * 1rem = 10 точек макета. Компьютер: полотно 1280, от 900 px. Телефон и планшет: полотно 390.
+ */
+:root{--paper:#ede6d9;--ink:#26201b;--red:#982c25;--muted:#645a4f;--cream:#f3ebdd;--blue-ink:#2f3a5a;
+  --book:'Cormorant Garamond Variable','Noto Serif Armenian Variable',serif;
+  --type:'Special Elite','PT Mono','Noto Sans Armenian Variable','Courier New',monospace;
+  --hand:'Nothing You Could Do','Marck Script','Noto Serif Armenian Variable',cursive;
+  --part:'Pinyon Script','Great Vibes','Noto Serif Armenian Variable',cursive;
+  --big:'WindSong','Comforter','Noto Serif Armenian Variable',cursive}
+:lang(ru){--type:'PT Mono','Courier New',monospace;--hand:'Marck Script',cursive;--part:'Great Vibes',cursive;--big:'Comforter',cursive}
+html{font-size:calc(min(100vw,1600px)/128);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:4rem}
+body{margin:0;background:var(--paper) url('../assets/archive/bits/paper.webp');color:var(--ink);font-family:var(--book);font-size:2rem;font-variant-numeric:lining-nums;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a:hover{opacity:.7}
+:is(a,button,summary):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.paper-texture{background-image:url('../assets/archive/bits/paper.webp')}
+.sheet{position:relative;width:128rem;margin:0 auto}
+.stage{position:relative;height:var(--h)}
+.at{position:absolute;left:var(--x);top:var(--y);width:var(--w);rotate:var(--turn,0deg)}
+.size{width:var(--w);height:var(--h)}
+.t{margin:0;font-size:var(--f);white-space:pre-line}
+.typed{font-family:var(--type);font-weight:400;line-height:1.55}
+.book{font-family:var(--book);font-weight:500;line-height:1.45}
+.hand{font-family:var(--hand);font-weight:400;line-height:1.35;rotate:var(--turn,-4deg);white-space:pre}
+.part{font-family:var(--part);font-weight:400;line-height:1.2}
+.big{font-family:var(--big);font-weight:400;line-height:1.2;color:var(--red);white-space:nowrap}
+/* рукописного и прописного армянского шрифта нет: до надписей владелицы берётся наклонный книжный */
+:lang(hy) :is(.hand,.part,.big){font-style:oblique 12deg}
+:lang(hy) .hand{font-size:calc(var(--f)*.78)}
+:lang(hy) .part{font-size:calc(var(--f)*.72)}
+:lang(hy) .big{font-size:calc(var(--f)*.62);line-height:1.9}
+:lang(hy) .book{font-size:calc(var(--f)*.9)}
+.line-link{display:inline-block;font:400 1.4rem/1.55 var(--type);padding:1.4rem 0 1.2rem;border-bottom:1px solid}
+.button{display:inline-block;font:400 1.5rem/1.55 var(--type);border-radius:.6rem;background:var(--red);color:var(--cream);padding:1.7rem 2.6rem 1.4rem}
+.thread{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.pop{transition:opacity .9s ease,translate 1.1s cubic-bezier(.2,.7,.2,1)}
+.pop.pre{opacity:0;translate:0 1.4rem;pointer-events:none}
+.dot{transform-box:fill-box;transform-origin:center;transition:scale .5s cubic-bezier(.3,1.6,.5,1)}
+.dot.pre{scale:0}
+.sway{position:absolute;left:var(--x);top:var(--y);width:0;height:0;transform-origin:0 0;transform:rotate(var(--r));will-change:transform}
+.wait :is(.th,.dot,.pop){visibility:hidden}
+.only-m{display:none}
+@media (max-width:899px){
+  html{font-size:calc(min(100vw,560px)/39)}
+  .sheet{width:39rem}
+  .stage,.size{height:var(--mh)}
+  .at{left:var(--mx);top:var(--my);width:var(--mw);rotate:var(--mturn,var(--turn,0deg))}
+  .size{width:var(--mw)}
+  .t{font-size:var(--mf)}
+  :lang(hy) .hand{font-size:calc(var(--mf)*.78)}
+  :lang(hy) .part{font-size:calc(var(--mf)*.72)}
+  :lang(hy) .big{font-size:calc(var(--mf)*.62)}
+  :lang(hy) .book{font-size:calc(var(--mf)*.9)}
+  .sway{left:var(--mx);top:var(--my)}
+  .only-d{display:none!important}
+  .only-m{display:revert}
+}
+@media (prefers-reduced-motion:reduce){.pop,.dot{transition:none}}
+.pale{box-sizing:border-box;border-radius:.8rem;background:#f6efe1;box-shadow:0 .8rem 1.8rem rgba(50,28,16,.24)}
+.pale :is(img,video){display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:.3rem;filter:saturate(.86) contrast(.82) brightness(1.1);transition:filter .9s ease}
+.pale:is(:hover,:focus-visible) :is(img,video){filter:none}
+.pale:focus{outline:none}
+.pale:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.plain{margin:0;padding:0;list-style:none}
+.lined > li{border-top:1px solid rgba(38,32,27,.2);padding:.9rem 0 .8rem;line-height:1.3}
+.lined > li:last-child{border-bottom:1px solid rgba(38,32,27,.2)}
+@media (prefers-reduced-motion:reduce){.pale :is(img,video){transition:none}}

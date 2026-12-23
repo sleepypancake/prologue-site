@@ -1,0 +1,30 @@
+---
+/** Заголовок, рассказ и ссылка внутри папки. `d` — свои отступы на компьютере, на телефоне всё подряд. */
+import { u, type Spot } from '../../archive/geometry';
+import At from './At.astro';
+import Text from './Text.astro';
+interface Props {
+  title: string; text: string; link: string; href: string;
+  d: Spot; m: Spot;
+  /** Высота заголовка и расстояние от рассказа до ссылки на компьютере. */
+  head: number; body: number;
+  /** Ширина рассказа на компьютере. */
+  width: number;
+}
+const { title, text, link, href, d, m, head, body, width } = Astro.props;
+---
+<At d={d} m={m}>
+  <div class="story" style={`--head:${u(head)};--body:${u(body)};--width:${u(width)}`}>
+    <Text look="book" as="h3" size={36} msize={30} text={title} style="line-height:1.15" />
+    <div class="body"><Text look="book" size={21} msize={19} text={text} /></div>
+    <a class="line-link" href={href}>{link}</a>
+  </div>
+</At>
+<style>
+  .story > :global(h3){min-height:var(--head);box-sizing:border-box;padding-bottom:1rem}
+  .body{min-height:var(--body);width:var(--width);box-sizing:border-box;padding-bottom:1rem}
+  @media (max-width:899px){
+    .story > :global(h3){min-height:0}
+    .body{min-height:0;width:auto;padding:0}
+  }
+</style>

@@ -1,0 +1,186 @@
+---
+/** Коллекция Garden и её настроения Mist и Night. Страница Dusk — сама коллекция. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import replies from '../../assets/archive/bits/stRep.webp';
+import { gardenThreads } from '../../archive/garden-threads';
+import { content } from '../../content';
+import type { GardenText } from '../../content/types';
+import { href, type Lang } from '../../i18n';
+import { project as projectOf, type GardenId } from '../../projects';
+import Arrow from '../archive/Arrow.astro';
+import At from '../archive/At.astro';
+import Contact from '../archive/Contact.astro';
+import Chips from '../archive/Chips.astro';
+import Contacts from '../archive/Contacts.astro';
+import Head from '../archive/Head.astro';
+import Mood from '../archive/Mood.astro';
+import Pale from '../archive/Pale.astro';
+import Pop from '../archive/Pop.astro';
+import Reel from '../archive/Reel.astro';
+import Stage from '../archive/Stage.astro';
+import Stamp from '../archive/Stamp.astro';
+import Text from '../archive/Text.astro';
+import Thread from '../archive/Thread.astro';
+import Wide from '../archive/Wide.astro';
+
+interface Props {
+  lang: Lang;
+  page: GardenId;
+}
+
+const { lang, page } = Astro.props;
+const { common, garden: shared } = content[lang];
+const text: GardenText = content[lang][page];
+const project = projectOf(page);
+const { photos: gallery } = project;
+const { moods } = shared;
+const whole = page === 'garden-collection';
+const { d, m } = gardenThreads[whole ? 'collection' : text.photos ? 'album' : 'plain'];
+const muted = 'color:var(--muted)';
+const red = 'color:var(--red)';
+const h2 = 'line-height:1.15;margin-bottom:1.4rem';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/screens/*.jpg', { eager: true });
+const screens = text.captions.map((_, i) => files[`../../assets/screens/${project.screens[lang]}-${i + 1}.jpg`]!.default);
+
+const kinds = [
+  { key: 'mist', id: 'garden-mist', time: '07:00' },
+  { key: 'dusk', id: 'garden-collection', time: '18:00' },
+  { key: 'night', id: 'garden-night', time: '23:00' },
+] as const;
+const rail = [
+  { d: [230, 440], m: [110, 300], mx: 204, turn: -1 },
+  { d: [600, 344], m: [290, 680], mx: 40, turn: 0.8 },
+  { d: [970, 450], m: [110, 1060], mx: 204, turn: -0.7 },
+] as const;
+const pair = [
+  { d: [700, 110], m: [110, 210], mx: 204, turn: -1 },
+  { d: [1000, 100], m: [290, 590], mx: 40, turn: 0.9 },
+] as const;
+const hung = whole
+  ? kinds.map((kind, i) => ({ ...kind, place: rail[i]! }))
+  : kinds.filter(({ id }) => id !== page).map((kind, i) => ({ ...kind, place: pair[i]! }));
+---
+
+<header>
+  <Stage d={800} m={1130} auto={0.01}>
+    <Thread d={d.top} m={m.top} />
+    <Head lang={lang} page={page} under="ready-to-wear" />
+    <At d={[112, 176, 370]} m={[24, 136, 330]}>
+      <Text look="typed" size={15} msize={14} text={shared.kicker} style={`${red};margin-bottom:1.2rem`} />
+      <Text look="book" as="h1" size={46} msize={36} text={text.title} style="line-height:1.12;margin-bottom:1.6rem" />
+      <Text look="book" size={21} msize={19} text={text.intro} style={`${muted};margin-bottom:1.6rem`} />
+      <Text look="typed" size={15} text={shared.price} />
+      <a class="line-link only-d" href={whole ? '#moods' : href(lang, 'garden-collection')}>{whole ? shared.choose : shared.back}</a>
+    </At>
+    <Wide video={project.wide![lang].video} poster={project.wide![lang].poster} alt={text.wideAlt} toggle={common.videoToggle} d={[850, 176]} ds={[660, 337]} m={[195, 488]} ms={[344, 179]} />
+    <Pop d={[1200, 560]} m={[376, 800]}>
+      <At d={[960, 410]} m={[208, 716]} turn={2.5}><Reel video={project.video[lang]} poster={project.cover[lang]} alt={text.phoneAlt} toggle={common.videoToggle} d={[164, 352]} m={[152, 326]} /></At>
+    </Pop>
+    <At d={[776, 560]} m={[30, 730]}><Stamp text={shared.concept} turn={-5} /></At>
+    <At d={[480, 566]} m={[22, 830]}><Text look="hand" size={25} msize={20} turn={-5} text={shared.wipe} style={red} /></At>
+    <At d={[676, 530]} m={[130, 880]}><Arrow path="M4 50 C10 30 30 14 58 6 M42 2 L59 5 L50 20" w={64} h={54} red /></At>
+  </Stage>
+</header>
+
+<main>
+  {whole && (
+    <Stage id="moods" d={1110} m={1440} auto={0.25}>
+      <Thread d={d.moods} m={m.moods} />
+      <At d={[700, 96, 440]} m={[60, 70, 300]}>
+        <Text look="book" as="h2" size={36} msize={30} text={moods.title} style={h2} />
+        <Text look="book" size={21} msize={19} text={moods.text} style={muted} />
+      </At>
+      <At d={[300, 250]}><Text look="hand" size={24} turn={-5} text={moods.note} /></At>
+      <At d={[476, 300]}><Arrow path="M4 8 C30 6 54 16 72 38 M55 34 L73 40 L75 22" w={80} h={44} /></At>
+      {hung.map(({ key, id, time, place }) => <Mood {...moods.items[key]} print={`${key}-${lang}`} time={time} place={place} href={id === page ? undefined : href(lang, id)} open={moods.open} here={moods.here} />)}
+    </Stage>
+  )}
+
+  <Stage d={640} m={960}>
+    <Thread d={d.idea} m={m.idea} />
+    <Chips colors={project.palette} names={text.palette.colors} d={[100, 90]} m={[26, 60]} />
+    <At d={[112, 330, 360]} m={[30, 246, 320]}><Text look="typed" size={13} msize={12.5} text={text.palette.title} style={muted} /></At>
+    <At d={[560, 70, 500]} m={[30, 300, 322]}>
+      <Text look="book" as="h2" size={36} msize={30} text={text.story.title} style={h2} />
+      {text.story.paragraphs.map((paragraph) => <Text look="book" size={20} msize={19} text={paragraph} style="line-height:1.42;margin-bottom:1.4rem" />)}
+      <Text look="typed" size={13} msize={12.5} text={shared.invented} style={muted} />
+    </At>
+  </Stage>
+
+  <Stage d={740} m={700}>
+    <Thread d={d.guests} m={m.guests} />
+    <At d={[110, 50, 640]} m={[30, 60, 320]}>
+      <Text look="book" as="h2" size={36} msize={30} text={shared.guests.title} style="line-height:1.15;margin-bottom:.8rem" />
+      <Text look="book" size={20} msize={19} text={shared.guests.text} style={`${muted};line-height:1.35`} />
+    </At>
+    <At d={[110, 176]} m={[0, 230]}><Contacts images={screens} captions={text.captions} label={shared.guests.title} /></At>
+    <At d={[306, 694]}><Text look="hand" size={23} turn={-2} text={shared.guests.note} style={red} /></At>
+  </Stage>
+
+  {text.photos && gallery && (
+    <Stage d={640} m={1040}>
+      <Thread d={d.photos} m={m.photos} />
+      <At d={[250, 40]} m={[34, 50]} turn={-2}>
+        {'video' in gallery
+          ? <Reel video={gallery.video} poster={gallery.poster} alt={text.photos.alt} toggle={common.videoToggle} d={[224, 480]} m={[176, 376]} />
+          : <Pale image={gallery.image[lang]} alt={text.photos.alt} d={[224, 480]} m={[176, 376]} />}
+      </At>
+      <At d={[262, 548, 260]} m={[34, 444, 200]}><Text look="typed" size={13} msize={12.5} text={shared.placeholders} style={muted} /></At>
+      <At d={[70, 250]} m={[232, 150]}><Text look="hand" size={26} msize={24} turn={-6} text={shared.theirs} /></At>
+      <At d={[170, 340]}><Arrow path="M4 6 C20 26 38 34 62 34 M48 24 L63 34 L50 44" w={70} h={48} /></At>
+      <At m={[226, 240]}><Arrow path="M60 4 C52 24 34 34 6 36 M20 26 L5 36 L20 46" w={66} h={50} /></At>
+      <At d={[590, 60, 480]} m={[30, 510, 322]}>
+        <Text look="book" as="h2" size={36} msize={30} text={text.photos.title} style="line-height:1.15;margin-bottom:.8rem" />
+        <a class="included" href={href(lang, 'prices')}><Text look="hand" as="span" size={21} msize={19} turn={0} text={shared.included} style={red} /></a>
+        <Text look="book" size={20} msize={19} text={text.photos.text} style="line-height:1.42;margin-bottom:1.6rem" />
+        <ul class="plain lined">{text.photos.points.map((point) => <li><Text look="book" as="span" size={19} msize={18.5} text={point} /></li>)}</ul>
+      </At>
+    </Stage>
+  )}
+
+  {text.studio && (
+    <Stage d={600} m={780}>
+      <Thread d={d.studio} m={m.studio} />
+      <At d={[112, 80, 390]} m={[30, 70, 322]}>
+        <Text look="book" as="h2" size={36} msize={30} text={text.studio.title} style="line-height:1.15;margin-bottom:.8rem" />
+        <a class="included" href={href(lang, 'prices')}><Text look="hand" as="span" size={21} msize={19} turn={0} text={shared.included} style={red} /></a>
+        <Text look="book" size={20} msize={19} text={text.studio.text} style="line-height:1.42" />
+      </At>
+      <At d={[620, 70]} m={[30, 410]}>
+        <div class="replies"><Image src={replies} alt={shared.replies.alt} width={1200} quality={80} /></div>
+        <Text look="typed" size={13} msize={12.5} text={shared.replies.caption} style={`${muted};margin-top:1.2rem`} />
+      </At>
+    </Stage>
+  )}
+
+  {!whole && (
+    <Stage d={800} m={990}>
+      <Thread d={d.others} m={m.others} />
+      <At d={[112, 170, 400]} m={[30, 40, 310]}>
+        <Text look="book" as="h2" size={36} msize={30} text={moods.others} style={h2} />
+        <Text look="book" size={21} msize={19} text={moods.text} style={muted} />
+        <a class="line-link only-d" href={href(lang, 'garden-collection')}>{shared.back}</a>
+      </At>
+      {hung.map(({ key, id, time, place }) => <Mood {...moods.items[key]} print={`${key}-${lang}`} time={time} place={place} href={id === page ? undefined : href(lang, id)} open={moods.open} here={moods.here} />)}
+    </Stage>
+  )}
+</main>
+
+<footer>
+  <Contact lang={lang} d={d.contact!} m={m.contact!} title={text.contact.title} paragraphs={text.contact.paragraphs} words={whole ? 286 : lang === 'ru' ? 338 : 418}>
+    <a class="line-link" href={href(lang, 'prices')}>{shared.prices}</a>
+  </Contact>
+</footer>
+
+<style>
+  .included { display: inline-block; margin-bottom: 1.2rem; }
+  .replies { width: 56rem; height: 40rem; overflow: hidden; border-radius: 0.8rem; box-shadow: 0 1rem 2.4rem rgba(60, 40, 20, 0.18); }
+  .replies :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; filter: sepia(0.22) saturate(0.8) contrast(0.88) brightness(1.03); transition: filter 0.9s ease; }
+  .replies:hover :global(img) { filter: none; }
+  @media (max-width: 899px) {
+        .replies { width: 33rem; height: 23.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .replies :global(img) { transition: none; } }
+</style>

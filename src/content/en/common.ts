@@ -7,6 +7,8 @@ export const common = {
   crumbsLabel: 'Breadcrumbs',
   languagesLabel: 'Language',
   channels: { instagram: 'WRITE ON INSTAGRAM', whatsapp: 'WRITE ON WHATSAPP', telegram: 'WRITE ON TELEGRAM' },
+  footer: { service: 'Wedding website', armenian: 'Armenian wedding', planners: 'For planners', stories: 'All stories', prices: 'Prices' },
+  menu: { stories: 'Stories', ready: 'Ready to wear', prices: 'Prices', write: 'Write to us' },
   store: 'TEMPLATES → PROLOGUEINVITES.STORE',
   notFound: { title: 'Page not found', text: 'This page is not in our issues. The address may have changed.', home: 'TO THE HOME PAGE' },
   videoToggle: 'Pause or play the recording',

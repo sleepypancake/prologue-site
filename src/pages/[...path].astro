@@ -1,15 +1,15 @@
 ---
-import HomePage from '../components/pages/HomePage.astro';
-import ProjectPage from '../components/pages/ProjectPage.astro';
 import ServicePage from '../components/pages/ServicePage.astro';
-import WorkPage from '../components/pages/WorkPage.astro';
 import { builtLangs, pageIds, routePath, type Lang, type PageId } from '../i18n';
 import Base from '../layouts/Base.astro';
 import { isProject } from '../projects';
 
+/** Страницы прежнего дизайна. Перенесённые лежат своими файлами рядом, чтобы стили двух дизайнов не встречались. */
 export function getStaticPaths() {
+  // Astro выносит эту функцию отдельно, поэтому список должен быть внутри
+  const moved: PageId[] = ['home', 'prices', 'ready-to-wear', 'work'];
   return builtLangs.flatMap((lang) =>
-    pageIds.map((page) => ({ params: { path: routePath(lang, page) || undefined }, props: { lang, page } })),
+    pageIds.filter((page) => !moved.includes(page) && !isProject(page)).map((page) => ({ params: { path: routePath(lang, page) }, props: { lang, page } })),
   );
 }
 
@@ -22,8 +22,5 @@ const { lang, page } = Astro.props;
 ---
 
 <Base lang={lang} page={page}>
-  {page === 'home' && <HomePage lang={lang} />}
-  {page === 'work' && <WorkPage lang={lang} />}
   {(page === 'wedding-website' || page === 'armenian-wedding' || page === 'for-planners') && <ServicePage lang={lang} page={page} />}
-  {isProject(page) && <ProjectPage lang={lang} page={page} />}
 </Base>

@@ -1,0 +1,29 @@
+---
+/** Подвал: разделы и имя. `d`, `m` — где начинается. */
+import { content } from '../../content';
+import { href, type Lang } from '../../i18n';
+import { contacts, instagramHandle } from '../../site';
+import At from './At.astro';
+import Text from './Text.astro';
+interface Props { lang: Lang; d: number; m: number }
+const { lang, d, m } = Astro.props;
+const { footer, navLabel } = content[lang].common;
+const long = lang === 'hy';
+---
+<At d={[56, d]} m={long ? [24, m + 66] : [220, m]}>
+  <nav class="more typed" aria-label={navLabel}>
+    <a href={href(lang, 'wedding-website')}>{footer.service}</a>
+    <a href={href(lang, 'armenian-wedding')}>{footer.armenian}</a>
+    <a href={href(lang, 'for-planners')}>{footer.planners}</a>
+    <a href={href(lang, 'work')}>{footer.stories}</a>
+    <a href={href(lang, 'prices')}>{footer.prices}</a>
+  </nav>
+</At>
+<At d={[56, d + 52]} m={[24, m + 10]}><Text look="typed" size={13} text="Prologue Invites" /></At>
+<At d={[1060, d + 52]} m={[24, m + 34]}><a class="handle" href={contacts.instagram!}><Text look="typed" as="span" size={13} text={instagramHandle} /></a></At>
+<style>
+  .more{display:flex;gap:3.4rem;font-size:1.3rem;color:var(--muted);white-space:nowrap}
+  .more a{padding:.8rem 0}
+  .handle{display:block;line-height:1}
+  @media (max-width:899px){.more{flex-direction:column;gap:0}.more a{padding:1rem 0}}
+</style>

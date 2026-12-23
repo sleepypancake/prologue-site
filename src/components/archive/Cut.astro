@@ -1,0 +1,8 @@
+---
+/** Бумага сложной формы: контур в точках макета растягивается вместе с листом. */
+import { u } from '../../archive/geometry';
+interface Props { id: string; shape: string; w: number; h: number; color: string; style?: string }
+const { id, shape, w, h, color, style = '' } = Astro.props;
+---
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><clipPath id={id} clipPathUnits="objectBoundingBox"><path d={shape} transform={`scale(${1 / w} ${1 / h})`} /></clipPath></svg>
+<div class="paper-texture" style={`position:relative;box-sizing:border-box;width:${u(w)};height:${u(h)};background-color:${color};clip-path:url(#${id});${style}`}><slot /></div>

@@ -7,6 +7,8 @@ export const common = {
   crumbsLabel: 'Էջի ուղին',
   languagesLabel: 'Լեզու',
   channels: { instagram: 'ԳՐԵԼ INSTAGRAM-ՈՒՄ', whatsapp: 'ԳՐԵԼ WHATSAPP-ՈՒՄ', telegram: 'ԳՐԵԼ TELEGRAM-ՈՒՄ' },
+  footer: { service: 'Հարսանեկան կայք', armenian: 'Հայկական հարսանիք', planners: 'Կազմակերպիչներին', stories: 'Բոլոր պատմությունները', prices: 'Գներ' },
+  menu: { stories: 'Պատմություններ', ready: 'Ready to wear', prices: 'Գներ', write: 'Գրել' },
   store: 'ՁԵՎԱՆՄՈՒՇՆԵՐ → PROLOGUEINVITES.STORE',
   notFound: { title: 'Էջը չի գտնվել', text: 'Այդպիսի էջ մեր թվերում չկա. հնարավոր է՝ հասցեն փոխվել է։', home: 'ԳԼԽԱՎՈՐ ԷՋ' },
   videoToggle: 'Կանգնեցնել կամ միացնել տեսագրությունը',

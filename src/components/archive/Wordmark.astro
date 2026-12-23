@@ -1,0 +1,34 @@
+---
+/** PROLOGUE старой лентой. `typing`: печатается при открытии и ещё раз по нажатию. */
+import { getImage } from 'astro:assets';
+import { letters } from '../../archive/images';
+import { vars } from '../../archive/geometry';
+interface Props { cell: number; step: number; mcell?: number; mstep?: number; typing?: boolean; as?: 'h1' | 'div'; service?: string; red?: boolean }
+const { cell, step, mcell = cell, mstep = step, typing = false, as: Tag = 'div', service, red = false } = Astro.props;
+const images = await Promise.all(
+  letters[red ? 'red' : 'black'].map((letter) => getImage({ src: letter, width: Math.min(330, Math.round(cell * 2.5)), format: 'webp', quality: 86 })),
+);
+const delay = [0.5, 0.74, 0.9, 1.18, 1.34, 1.62, 1.76, 2.02];
+const tall = 460 / 330;
+const box = vars({ w: [7 * step + cell, 7 * mstep + mcell], h: [cell * tall, mcell * tall], c: [cell, mcell], s: [step, mstep] });
+const Inner = typing ? 'button' : 'span';
+---
+<Tag class:list={['wordmark', typing && 'typing']} style={box}>
+  <Inner type={typing ? 'button' : undefined} class="size keys">
+    {images.map((letter, i) => <img src={letter.src} {...letter.attributes} alt="" style={`--i:${i};animation-delay:${delay[i]}s`} />)}
+    <span class="sr">PROLOGUE{service && <>. {service}</>}</span>
+  </Inner>
+</Tag>
+<style>
+  .wordmark{margin:0;font-size:1rem}
+  .keys{position:relative;display:block;border:0;background:none;padding:0}
+  button{cursor:pointer}
+  img{position:absolute;top:0;left:calc(var(--i)*var(--s));width:var(--c);height:100%}
+  @media (max-width:899px){img{left:calc(var(--i)*var(--ms));width:var(--mc)}}
+  .typing img{animation:strike .01s linear backwards}
+  .typing button:active img{animation:none;opacity:0}
+  :global(.asleep) .typing img{animation-play-state:paused}
+  @keyframes strike{from,to{opacity:0}}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  @media (prefers-reduced-motion:reduce){.typing img{animation:none}}
+</style>

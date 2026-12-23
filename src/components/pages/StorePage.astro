@@ -1,0 +1,261 @@
+---
+/** Магазин ready to wear: большая бирка, дизайны на верёвке, чек, вопросы, карточка заказа. */
+import clip from '../../assets/archive/bits/peony.webp';
+import foxglove from '../../assets/archive/bits/foxglove.webp';
+import { nameShape, vars } from '../../archive/geometry';
+import { letterHeight } from '../../archive/letter';
+import { desktop, phone } from '../../archive/store-threads';
+import { content } from '../../content';
+import { href, type Lang } from '../../i18n';
+import Airmail from '../archive/Airmail.astro';
+import Arrow from '../archive/Arrow.astro';
+import Ask from '../archive/Ask.astro';
+import At from '../archive/At.astro';
+import Calendar from '../archive/Calendar.astro';
+import Clip from '../archive/Clip.astro';
+import Cut from '../archive/Cut.astro';
+import Footer from '../archive/Footer.astro';
+import Head from '../archive/Head.astro';
+import Kraft from '../archive/Kraft.astro';
+import Leaf from '../archive/Leaf.astro';
+import LetterForm from '../archive/LetterForm.astro';
+import Pin from '../archive/Pin.astro';
+import Pop from '../archive/Pop.astro';
+import Postage from '../archive/Postage.astro';
+import Print from '../archive/Print.astro';
+import Stage from '../archive/Stage.astro';
+import Sway from '../archive/Sway.astro';
+import Tape from '../archive/Tape.astro';
+import Text from '../archive/Text.astro';
+import Thread from '../archive/Thread.astro';
+import Tick from '../archive/Tick.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = content[lang]['ready-to-wear'];
+const { tag, wear, rail, next, inside, steps, questions, order } = text;
+const included = content[lang].prices.offers[0].items;
+const muted = 'color:var(--muted)';
+const red = 'color:var(--red)';
+const h2 = 'line-height:1.15;margin-bottom:1.4rem';
+const [tall, mtall] = letterHeight.order[lang];
+
+const goods = [
+  { name: 'Dusk', key: 'dusk', page: 'garden-collection', time: '18:00', silk: ['#5c2c3c', '#af8888', '#5c4b42', '#d3c3a9'], d: [218, 298], m: [110, 222], turn: -0.8 },
+  { name: 'Mist', key: 'mist', page: 'garden-mist', time: '07:00', silk: ['#c7d4c0', '#819479', '#737b69', '#f0eee2'], d: [614, 284], m: [280, 684], turn: 0.7 },
+  { name: 'Night', key: 'night', page: 'garden-night', time: '23:00', silk: ['#2c381f', '#5a7454', '#7e8f75', '#c1c2b0'], d: [1010, 284], m: [110, 1146], turn: -0.6 },
+] as const;
+const nametags = [{ w: 196, h: 78, only: 'only-d' }, { w: 156, h: 66, only: 'only-m' }];
+const [one, two, three, four] = questions.items;
+const free = [{ d: [760, 90], m: [300, 64], turn: 1.2, text: next.free }, { d: [960, 110], turn: -1, text: '' }] as const;
+---
+
+<header>
+  <Stage d={780} m={1000} auto={0.01}>
+    <Thread d={desktop.top} m={phone.top} />
+    <Head lang={lang} page="ready-to-wear" />
+    <At d={[112, 176, 400]} m={[24, 136, 330]}>
+      <Text look="typed" size={15} msize={14} text={text.kicker} style={`${red};margin-bottom:1.2rem`} />
+      <Text look="book" as="h1" size={46} msize={36} text={text.title} style="line-height:1.12;margin-bottom:1.6rem" />
+      <Text look="book" size={21} msize={19} text={text.lead} style={`${muted};margin-bottom:1.6rem`} />
+      <Text look="typed" size={15} text={text.price} />
+      <a class="button only-d" style="margin-top:2.2rem" href="#rail">{text.see}</a>
+    </At>
+    <Kraft id="care" d={{ at: [900, 138], w: 430, h: 344 }} m={{ at: [195, 518], w: 322, h: 306 }} turn={0.8} swing={1.8} loop={48} color="#e4d3b4">
+      <label class="names">
+        <Text look="typed" as="span" size={15} msize={14} text={tag.label} style={red} />
+        <input data-names type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder={tag.placeholder} />
+      </label>
+      <dl class="care">
+        {tag.rows.map(([name, value]) => <div><dt><Text look="typed" as="span" size={13} text={name} style="color:#5a4a34" /></dt><dd><Text look="book" as="span" size={20} msize={18} text={value} style="line-height:1.25" /></dd></div>)}
+      </dl>
+    </Kraft>
+    <At d={[566, 590]} m={[60, 892]}><Text look="hand" size={24} msize={21} turn={-4} text={tag.note} style={red} /></At>
+    <At d={[630, 310]}><Arrow path="M16 262 C-14 176 -8 66 36 8 M16 14 L38 6 L42 28" w={50} h={270} red /></At>
+    <At m={[318, 878]}><Arrow path="M4 46 C24 40 36 24 38 4 M26 16 L39 3 L48 18" w={54} h={54} red /></At>
+    <At d={[1124, 506]} turn={16}><img class="flower" src={foxglove.src} width={foxglove.width} height={foxglove.height} alt="" /></At>
+    <At d={[1130, 620]}><Tape w={80} turn={8} color="rgba(226,214,184,.85)" /></At>
+  </Stage>
+</header>
+
+<main>
+  <Stage id="rail" d={1080} m={1640} auto={0.2}>
+    <Thread d={desktop.rail} m={phone.rail} />
+    <At d={[150, 60, 560]} m={[30, 40, 300]}>
+      <Text look="book" as="h2" size={36} msize={30} text={rail.title} style={h2} />
+      <Text look="book" size={21} msize={19} text={rail.text} style={muted} />
+    </At>
+    <At d={[900, 96, 270]}><Text look="typed" size={13} text={rail.caption} style={muted} /></At>
+    {goods.map(({ name, key, page, time, silk, d, m, turn }, i) => {
+      const right = m[0] > 195;
+      const { line, alt } = text.goods[i]!;
+      return (
+        <Pop d={d} m={m}>
+          <Sway d={d} m={m} turn={turn} swing={3}>
+            <At d={[-103, -3]} m={[-75, -3]}><Print name={`${key}-${lang}`} alt={alt} d={[206, 425]} m={[150, 310]} /></At>
+            <At d={[-8, -52]} m={[-8, -50]}><Pin edge={49} /></At>
+            <At d={[14, 322]} m={[right ? -80 : -40, 236]} turn={-5}>
+              <svg class="string" aria-hidden="true" viewBox="0 0 10 10"><path d="M0 0 C-20 -8 -34 -26 -30 -46 C-24 -60 -8 -34 0 0" fill="none" stroke="#982c25" stroke-width="1.6" /></svg>
+              {nametags.map(({ w, h, only }) => (
+                <div class={`nametag ${only}`}>
+                  <Cut id={`name-${key}-${only}`} shape={nameShape(w, h)} w={w} h={h} color="#fbf7ee" style={`padding:${h > 70 ? '1rem 1rem 0 3rem' : '.8rem .8rem 0 2.8rem'}`}>
+                    <span class="hole" />
+                    <span class="label typed" data-named={tag.label}>{wear.label}</span>
+                    <span class="hand out" data-nameout>{wear.when[i]}</span>
+                  </Cut>
+                </div>
+              ))}
+            </At>
+          </Sway>
+          <At d={[d[0] - 103, d[1] + 450, 290]} m={[right ? 24 : 206, m[1] + 18, 162]}>
+            <div class="light"><Text look="typed" size={22} msize={21} text={time} style="line-height:1.2" /><span class="silk" aria-hidden="true">{silk.map((color) => <span class="paper-texture" style={`background-color:${color}`} />)}</span></div>
+            <Text look="book" as="h3" size={28} msize={24} text={`Garden ${name}`} style="line-height:1.2;margin:.4rem 0 .6rem" />
+            <Text look="book" size={19} msize={17.5} text={line} style={`${muted};line-height:1.35`} />
+          </At>
+          <At d={[d[0] - 103, d[1] + 648, 290]} m={[24, m[1] + 330, 342]}>
+            <div class="buy"><a class="button" href="#contact" data-pick={key} aria-label={`${text.pick}: Garden ${name}`}>{text.pick}</a><a class="line-link" href={href(lang, page)} aria-label={`${text.open}: Garden ${name}`}>{text.open}</a><Text look="typed" as="span" size={17} text="$100" /></div>
+          </At>
+        </Pop>
+      );
+    })}
+    <At m={[190, 1572, 170]}><Text look="typed" size={12.5} text={rail.caption.split('. ')[0]!.replace(/[.։]?$/, lang === 'hy' ? '։' : '.')} style={muted} /></At>
+  </Stage>
+
+  <Stage d={540} m={640}>
+    <Thread d={desktop.next} m={phone.next} />
+    {free.map((item) => (
+      <Pop d={item.d} m={'m' in item ? item.m : undefined}>
+        <Sway d={item.d} m={'m' in item ? item.m : [0, 0]} turn={item.turn} swing={4.5}>
+          <At d={[-70, -3]} m={'m' in item ? [-62, -3] : undefined}>
+            <div class="blank size paper-texture" style={vars({ w: [140, 124], h: [280, 246] })}><div><Text look="typed" size={14} text={item.text} style={muted} /></div></div>
+          </At>
+          <At d={[-8, -50]} m={'m' in item ? [-8, -50] : undefined}><Pin /></At>
+        </Sway>
+      </Pop>
+    ))}
+    <At d={[150, 190, 430]} m={[30, 350, 322]}>
+      <Text look="book" as="h2" size={36} msize={30} text={next.title} style={h2} />
+      <Text look="book" size={21} msize={19.5} text={next.text} />
+      <a class="line-link" href="#contact">{next.link}</a>
+    </At>
+    <At d={[1064, 190]} m={[30, 110]}><Text look="hand" size={25} msize={23} turn={-5} text={next.note} style={red} /></At>
+  </Stage>
+
+  <Stage d={760} m={1130}>
+    <Thread d={desktop.inside} m={phone.inside} />
+    <At d={[130, 70]} m={[28, 44]}>
+      <Leaf w={[400, 328]} h={[420, 420]} seed={93} torn={9} turn={-1.2} color="#fdfaf3" pad="2.8rem 3rem 4rem" mpad="2.4rem 2.4rem 3.6rem">
+        <div class="total head"><Text look="typed" as="span" size={17} text="Prologue" style={red} /><Text look="typed" as="span" size={13} text="ready to wear" style={muted} /></div>
+        <ul class="plain receipt">{included.map((item) => <li><Tick /><Text look="book" as="span" size={19} msize={18.5} text={item} style="line-height:1.3" /></li>)}</ul>
+        <div class="total"><Text look="typed" as="span" size={16} text={inside.total} /><Text look="typed" as="span" size={27} text="$100" /></div>
+      </Leaf>
+    </At>
+    <At d={[272, 38]} m={[176, 14]}><Clip turn={8} /></At>
+    <At d={[640, 80, 470]} m={[30, 680, 322]}>
+      <Text look="book" as="h2" size={36} msize={30} text={inside.title} style={h2} />
+      <Text look="book" size={23} msize={20.5} text={inside.yours} style="line-height:1.35;margin-bottom:.6rem" />
+      <Text look="book" size={23} msize={20.5} text={inside.ours} style="line-height:1.35;margin-bottom:2rem" />
+      <Text look="book" size={20} msize={19} text={inside.more} style={muted} />
+      <a class="line-link" href={href(lang, 'prices')}>{inside.compare}</a>
+    </At>
+    <At d={[840, 480]}><Text look="hand" size={24} turn={-4} text={inside.note} /></At>
+  </Stage>
+
+  <Stage d={500} m={600}>
+    <Thread d={desktop.steps} m={phone.steps} />
+    <At d={[150, 50, 500]} m={[34, 60, 320]}><Text look="book" as="h2" size={36} msize={30} text={steps.title} style="line-height:1.15" /></At>
+    <At d={[150, 150]} m={[34, 116, 322]}>
+      <ol class="plain steps">
+        {steps.items.map(([title, words], i) => (
+          <li><Text look="typed" as="span" size={15} msize={13} text={['I', 'II', 'III'][i]!} style={red} /><div><Text look="book" as="h3" size={27} msize={23} text={title} style="line-height:1.2;margin:.2rem 0 .5rem" /><Text look="book" size={20} msize={18.5} text={words} style="line-height:1.38" /></div></li>
+        ))}
+      </ol>
+    </At>
+  </Stage>
+
+  <Stage d={880} m={1420}>
+    <Thread d={desktop.questions} m={phone.questions} />
+    <At d={[150, 30, 420]} m={[30, 36, 320]}><Text look="book" as="h2" size={36} msize={30} text={questions.title} style="line-height:1.15" /></At>
+    <At d={[120, 146]} m={[24, 112]}><Leaf w={[470, 342]} h={[250, 280]} seed={71} torn={11} turn={-1.2} ruled color="#faf7ef" pad="3.4rem 3rem 3.4rem 4.8rem" mpad="3rem 2rem 3.2rem 4.4rem"><Ask question={one[0]} answer={one[1]} /></Leaf></At>
+    <At d={[290, 130]} m={[140, 98]}><Tape w={118} turn={-3} striped /></At>
+    <At d={[690, 156]} m={[20, 466]}>
+      <Airmail w={[430, 350]} h={[214, 246]} turn={1}>
+        <div class="hello" aria-hidden="true"><span>hello</span><span>привет</span><span lang="hy">բարև</span></div>
+        <div class="letter"><Ask question={two[0]} answer={two[1]} /></div>
+      </Airmail>
+    </At>
+    <At d={[1072, 124]} m={[306, 440]}><Postage image={clip} turn={6} /></At>
+    <Kraft id="colours" d={{ at: [330, 486], w: 356, h: 214 }} m={{ at: [195, 800], w: 300, h: 214 }} turn={-1} loop={42}><Ask question={three[0]} answer={three[1]} /></Kraft>
+    <At d={[690, 520]} m={[24, 1160]}><Leaf w={[330, 226]} h={[176, 200]} seed={44} torn={8} turn={1.2} pad="3rem 3rem 3rem 3.4rem" mpad="3rem 2rem 3rem 2.4rem"><Ask question={four[0]} answer={four[1]} /></Leaf></At>
+    <At d={[730, 506]} m={[60, 1148]}><Tape w={84} turn={-5} /></At>
+    <At d={[1010, 480]} m={[246, 1160]}><Calendar top={questions.calendar[0]} number="14" bottom={questions.calendar[1]} turn={5} /></At>
+  </Stage>
+</main>
+
+<footer>
+  <Stage id="contact" d={tall + 240} m={mtall + (lang === 'hy' ? 400 : 340)}>
+    <Thread d={desktop.contact} m={phone.contact} />
+    <At d={[600, 60]} m={[24, 50]}><LetterForm lang={lang} kind="order" turn={0.4} /></At>
+    <At d={[170, 170]}><Text look="hand" size={24} turn={-4} text={order.note} style={red} /></At>
+    <At d={[470, 214]}><Arrow path="M2 12 C28 26 60 26 96 12 M82 2 L97 12 L86 26" w={104} h={40} red /></At>
+    <Footer lang={lang} d={tall + 124} m={mtall + 120} />
+  </Stage>
+</footer>
+
+<script>
+  import '../../scripts/names';
+</script>
+
+<style>
+  .names { display: block; text-align: center; margin-bottom: 1.8rem; }
+  input { display: block; box-sizing: border-box; width: 100%; height: 5rem; padding: 0.8rem 0.2rem 0; border: 0; border-bottom: 1.5px dotted rgba(38, 32, 27, 0.55); border-radius: 0; background: none; color: var(--blue-ink); font: 400 2.8rem/1.3 var(--hand); text-align: center; outline: none; }
+  input::placeholder { color: #75695a; opacity: 1; }
+  input:focus { border-bottom: 1.5px solid var(--red); }
+  input:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  dl, dd { margin: 0; }
+  .care div { display: grid; grid-template-columns: 9.6rem 1fr; align-items: baseline; padding: 1rem 0 0.7rem; border-top: 1px solid rgba(38, 32, 27, 0.28); line-height: 1.25; }
+  .flower { display: block; width: 10rem; height: auto; filter: saturate(0.8) drop-shadow(1px 3px 2px rgba(50, 28, 16, 0.25)); }
+  .string { position: absolute; left: 1.5rem; top: 3.9rem; width: 1rem; height: 1rem; overflow: visible; }
+  .nametag { filter: drop-shadow(0 1px 1px rgba(60, 40, 20, 0.3)) drop-shadow(0 7px 8px rgba(60, 40, 20, 0.24)); }
+  .hole { position: absolute; left: 1rem; top: 50%; width: 1rem; height: 1rem; margin-top: -0.6rem; border: 1px solid #9a8d7c; border-radius: 50%; background: #cdbfa9; }
+  .label { display: block; color: var(--red); font-size: 1.15rem; line-height: 1.3; }
+  .out { display: block; overflow: hidden; color: var(--blue-ink); font-size: calc(2.1rem * var(--fit, 1)); line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; rotate: none; }
+  .light { display: flex; justify-content: space-between; align-items: center; }
+  .silk { display: flex; padding-right: 0.6rem; }
+  .silk span { width: 2.6rem; height: 2.6rem; margin-right: -0.6rem; border-radius: 50%; background-blend-mode: multiply; box-shadow: 0 1px 2px rgba(60, 40, 20, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
+  .buy { display: flex; align-items: center; gap: 2.2rem; }
+  .buy .button { padding: 1.5rem 2rem 1.2rem; font-size: 1.4rem; }
+  .buy > :global(.t) { margin-left: auto; }
+  .blank { box-sizing: border-box; padding: 0.8rem; border-radius: 0.8rem; background-color: #f6efe1; box-shadow: 0 0.8rem 1.8rem rgba(50, 28, 16, 0.2); }
+  .blank > div { display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 100%; border: 1.5px dashed rgba(38, 32, 27, 0.28); border-radius: 0.4rem; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 1.6rem; }
+  .head { margin-bottom: 0.6rem; padding: 0 0 1rem; border-bottom: 1px dashed rgba(38, 32, 27, 0.3); }
+  .receipt li { display: grid; grid-template-columns: 2.6rem 1fr; align-items: baseline; padding: 0.9rem 0 0.6rem; border-bottom: 1px dashed rgba(38, 32, 27, 0.3); line-height: 1.3; }
+  .steps { display: flex; gap: 7.5rem; }
+  .steps li { width: 27rem; }
+  .steps li:nth-child(2) { margin-top: 3.6rem; }
+  .steps li:nth-child(3) { margin-top: 1.6rem; }
+  .hello { display: flex; gap: 1.8rem; align-items: baseline; margin-bottom: 1.4rem; color: var(--blue-ink); font: 400 2.5rem/1.35 'Marck Script', cursive; }
+  .hello span:first-child { font-family: 'Nothing You Could Do', cursive; }
+  .hello span:last-child { font: oblique 12deg 2rem/1.35 'Noto Serif Armenian Variable', serif; }
+  .letter { max-width: 35rem; }
+  :lang(hy) .out { font-size: calc(1.6rem * var(--fit, 1)); }
+  :lang(hy) input { font-size: 2.2rem; }
+  @media (max-width: 899px) {
+    .names { margin-bottom: 1.4rem; }
+    input { height: 4.6rem; font-size: 2.4rem; }
+    .care div { grid-template-columns: 7.4rem 1fr; padding: 0.8rem 0 0.5rem; }
+    .string { top: 3.3rem; }
+    .out { font-size: calc(1.7rem * var(--fit, 1)); }
+    .label { font-size: 1.1rem; }
+    .light { display: block; }
+    .silk { margin-top: 0.8rem; }
+    .silk span { width: 2.2rem; height: 2.2rem; }
+    .steps { display: block; }
+    .steps li { display: grid; grid-template-columns: 4rem 1fr; align-items: baseline; width: auto; margin: 0 !important; padding: 1.1rem 0 0.9rem; border-top: 1px solid rgba(38, 32, 27, 0.2); }
+    .hello { font-size: 2rem; }
+  }
+</style>

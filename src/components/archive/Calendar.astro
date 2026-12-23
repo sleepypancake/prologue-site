@@ -1,0 +1,21 @@
+---
+/** Листок отрывного календаря. */
+import { deckle } from '../../archive/geometry';
+import Text from './Text.astro';
+interface Props { top: string; number: string; bottom: string; turn?: number }
+const { top, number, bottom, turn = -3 } = Astro.props;
+---
+<div class="calendar" style={`rotate:${turn}deg`}>
+  <div class="paper-texture" style={`clip-path:${deckle(146, 172, 15, 0.6, 7)}`}>
+    <div class="top typed">{top}</div>
+    <div class="number">{number}</div>
+    <Text look="typed" size={13} text={bottom} style="color:var(--muted)" />
+  </div>
+</div>
+<style>
+  .calendar{filter:drop-shadow(0 1px 1px rgba(60,40,20,.28)) drop-shadow(0 8px 10px rgba(60,40,20,.22))}
+  .calendar > div{width:14.6rem;height:17.2rem;background-color:#fdfaf3;text-align:center}
+  .top{height:3.8rem;background:var(--red);color:var(--cream);font-size:1.3rem;line-height:4.2rem}
+  .number{font:500 8.6rem/1.08 var(--book)}
+  @media (max-width:899px){.calendar > div{width:12.2rem;height:15rem}.number{font-size:7.4rem}}
+</style>

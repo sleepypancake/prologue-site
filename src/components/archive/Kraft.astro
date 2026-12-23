@@ -1,0 +1,28 @@
+---
+/** Крафтовая бирка на красной петельке, висит прямо на нити. Растёт вместе с текстом. */
+import { tagShape, vars, type Point } from '../../archive/geometry';
+import Cord from './Cord.astro';
+import Pop from './Pop.astro';
+import Sway from './Sway.astro';
+interface Side { at: Point; w: number; h: number }
+interface Props { id: string; d: Side; m: Side; turn?: number; swing?: number; loop?: number; color?: string }
+const { id, d, m, turn = 0, swing = 2.4, loop = 44, color = '#dcc39c' } = Astro.props;
+---
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  {([['d', d], ['m', m]] as const).map(([key, { w, h }]) => <clipPath id={`${id}-${key}`} clipPathUnits="objectBoundingBox"><path d={tagShape(w, h, 34, 9)} transform={`scale(${1 / w} ${1 / h})`} /></clipPath>)}
+</svg>
+<Pop d={d.at} m={m.at}>
+  <Sway d={d.at} m={m.at} turn={turn} swing={swing}>
+    <Cord depth={loop + 24} />
+    <div class="kraft" style={`top:${loop / 10}rem;${vars({ w: [d.w, m.w], h: [d.h, m.h] })};--cut:url(#${id}-d);--mcut:url(#${id}-m)`}>
+      <div class="body paper-texture card" style={`background-color:${color}`}><span class="ring" /><slot /></div>
+    </div>
+    <Cord depth={loop + 24} front />
+  </Sway>
+</Pop>
+<style>
+  .kraft{position:absolute;width:var(--w);left:calc(var(--w)/-2);filter:drop-shadow(0 1px 1px rgba(60,40,20,.3)) drop-shadow(0 10px 11px rgba(60,40,20,.24))}
+  .body{position:relative;box-sizing:border-box;min-height:var(--h);padding:5.2rem 2.8rem 2.4rem;clip-path:var(--cut)}
+  .ring{position:absolute;left:50%;top:1.2rem;width:2.4rem;height:2.4rem;margin-left:-1.2rem;box-sizing:border-box;border:.5rem solid #b08a55;border-radius:50%;background:var(--paper)}
+  @media (max-width:899px){.kraft{width:var(--mw);left:calc(var(--mw)/-2)}.body{min-height:var(--mh);clip-path:var(--mcut);padding:5rem 2.4rem 2.2rem}}
+</style>

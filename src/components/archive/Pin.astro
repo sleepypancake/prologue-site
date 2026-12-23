@@ -1,0 +1,16 @@
+---
+/** Прищепка держит лист: над краем видна вся, ниже края спереди только одна планка. `edge` — от верха до края листа. */
+import back from '../../assets/archive/bits/pin.webp';
+import front from '../../assets/archive/bits/pinF.webp';
+import { u } from '../../archive/geometry';
+interface Props { size?: number; edge?: number }
+const { size = 1, edge = 47 } = Astro.props;
+const h = 76 * size;
+---
+<span class="pin" aria-hidden="true" style={`width:${u(17 * size)};height:${u(h)};--under:${u(h - edge)};--edge:${u(edge - 0.5)}`}><img class="back" src={back.src} alt="" /><img class="front" src={front.src} alt="" /></span>
+<style>
+  .pin{position:relative;display:block}
+  img{position:absolute;left:0;top:0;width:100%;height:100%}
+  .back{clip-path:inset(-.9rem -.9rem var(--under));filter:drop-shadow(1px 2px 1.5px rgba(50,28,16,.38))}
+  .front{clip-path:inset(var(--edge) -.9rem -.9rem);filter:drop-shadow(1.5px 1.5px 1.5px rgba(50,28,16,.5))}
+</style>

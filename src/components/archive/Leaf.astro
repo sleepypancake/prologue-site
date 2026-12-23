@@ -1,0 +1,16 @@
+---
+/** Лист с неровным краем, растёт вместе с текстом. `h` — наименьшая высота. */
+import { deckle, vars } from '../../archive/geometry';
+interface Props { w: readonly [number, number]; h?: readonly [number, number]; seed: number; color?: string; turn?: number; torn?: number; jag?: number; ruled?: boolean; pad?: string; mpad?: string }
+const { w, h = [160, 160], seed, color = '#fbf7ee', turn = 0, torn = 0, jag, ruled = false, pad = '2.8rem 3rem', mpad = pad } = Astro.props;
+---
+<div class="leaf" style={`rotate:${turn}deg`}>
+  <div class:list={['sheet-of-paper', 'paper-texture', { ruled }]} style={`${vars({ w, h })};--pad:${pad};--mpad:${mpad};background-color:${color};clip-path:${deckle(w[0], h[0], seed, jag, torn)}`}><slot /></div>
+</div>
+<style>
+  .leaf{filter:drop-shadow(0 1px 1px rgba(60,40,20,.28)) drop-shadow(0 9px 12px rgba(60,40,20,.2))}
+  .sheet-of-paper{position:relative;box-sizing:border-box;width:var(--w);min-height:var(--h);padding:var(--pad)}
+  .ruled::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 3rem,rgba(152,44,37,.42) 3rem 3.15rem,transparent 3.15rem),repeating-linear-gradient(transparent 0 2.7rem,rgba(70,96,130,.26) 2.7rem 2.8rem) 0 1.6rem;pointer-events:none}
+  .ruled > :global(*){position:relative}
+  @media (max-width:899px){.sheet-of-paper{width:var(--mw);min-height:var(--mh);padding:var(--mpad)}}
+</style>

@@ -7,11 +7,16 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 
 const files: Record<string, string> = {
   common: 'Общие подписи и кнопки',
+  letter: 'Письмо-форма',
   home: 'Главная',
+  prices: 'Цены',
+  'ready-to-wear': 'Магазин ready to wear',
+  garden: 'Garden, общие надписи',
   'wedding-website': 'Свадебный сайт',
   'armenian-wedding': 'Армянская свадьба',
   'for-planners': 'Организаторам',
-  work: 'Работы',
+  stories: 'Истории, общие надписи',
+  work: 'Все истории',
   'tsaghkadzor-winter': 'Проект «Цахкадзор, зима»',
   'garden-collection': 'Проект «Коллекция Garden»',
   'garden-mist': 'Проект «Garden Mist»',

@@ -38,3 +38,5 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('button.clip')
     }
   });
 }
+
+export {};

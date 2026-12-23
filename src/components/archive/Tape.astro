@@ -1,0 +1,14 @@
+---
+/** Полоска бумажного скотча. */
+import { u } from '../../archive/geometry';
+interface Props { w?: number; turn?: number; striped?: boolean; color?: string }
+const { w = 96, turn = -4, striped = false, color = 'rgba(214,190,140,.72)' } = Astro.props;
+const zig = Array.from({ length: 7 }, (_, i) => [i % 2 ? 0 : 0.3, (i * 100) / 6] as const);
+const shape = [...zig.map(([x, y]) => `calc(100% - ${x}rem) ${y.toFixed(1)}%`), ...zig.toReversed().map(([x, y]) => `${x}rem ${y.toFixed(1)}%`)].join(',');
+const stripes = striped ? 'repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 .5rem,transparent .5rem 1.2rem),' : '';
+---
+<span aria-hidden="true" class="tape"><span style={`width:${u(w)};rotate:${turn}deg;clip-path:polygon(${shape});background:${stripes}linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,0) 40%,rgba(90,60,20,.12)),${color}`} /></span>
+<style>
+  .tape{display:block;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(60,40,20,.2))}
+  .tape span{display:block;height:2.6rem}
+</style>

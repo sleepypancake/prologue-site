@@ -1,0 +1,19 @@
+---
+/** Скрепка на верхнем крае листа: ниже края спереди видна только внутренняя петля. */
+import back from '../../assets/archive/bits/clip.webp';
+import front from '../../assets/archive/bits/clipF.webp';
+interface Props { turn?: number }
+const { turn = 8 } = Astro.props;
+const tilt = Math.tan((-turn * Math.PI) / 180) * 19.6;
+const edge = 28 / 74;
+const line = `0 calc(${(edge * 100).toFixed(1)}% - ${(tilt / 20).toFixed(2)}rem),100% calc(${(edge * 100).toFixed(1)}% + ${(tilt / 20).toFixed(2)}rem)`;
+const [left, right] = line.split('),').map((part, i) => (i ? part : `${part})`));
+---
+<span class="clip" aria-hidden="true" style={`rotate:${turn}deg`}>
+  <img src={back.src} alt="" style={`clip-path:polygon(-50% -20%,150% -20%,${right},${left})`} />
+  <img src={front.src} alt="" style={`clip-path:polygon(${left},${right},150% 120%,-50% 120%)`} />
+</span>
+<style>
+  .clip{position:relative;display:block;width:1.96rem;height:7.4rem}
+  img{position:absolute;left:0;top:0;width:100%;height:100%;filter:drop-shadow(1px 2px 1px rgba(50,28,16,.38))}
+</style>

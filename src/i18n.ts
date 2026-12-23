@@ -6,6 +6,8 @@ export type Lang = (typeof langs)[number];
 /** Адрес страницы без языка. Одинаковый на всех языках (ADR-02). */
 export const slugs = {
   home: '',
+  prices: 'prices',
+  'ready-to-wear': 'ready-to-wear',
   'wedding-website': 'wedding-website',
   'armenian-wedding': 'armenian-wedding',
   'for-planners': 'for-planners',

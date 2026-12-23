@@ -20,6 +20,30 @@ importers:
       '@fontsource-variable/noto-serif-armenian':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/comforter':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/great-vibes':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/marck-script':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/nothing-you-could-do':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/pinyon-script':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/pt-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/special-elite':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/windsong':
+        specifier: ^5.3.1
+        version: 5.3.1
       astro:
         specifier: 7.5.1
         version: 7.5.1(@types/node@24.19.5)(yaml@2.9.1)
@@ -295,6 +319,30 @@ packages:
 
   '@fontsource-variable/noto-serif-armenian@5.3.1':
     resolution: {integrity: sha512-eIgNUoNNW4GyrAe1JxnoqKKMAoMB8q9WxUNRMA+SGblcZfP6GH6JpZ+JqbenBbKL+5n+vFIKb0xjcA22tdQDmA==}
+
+  '@fontsource/comforter@5.3.1':
+    resolution: {integrity: sha512-iCsFU7WARcP4WRd1voX0c6auuKBlAHyow4vSn3+t/t/xeUNos/F78xKlKvuF1BOlpw1lCdU+QrpQzK1P4VJerg==}
+
+  '@fontsource/great-vibes@5.3.1':
+    resolution: {integrity: sha512-5EebbH7ArbGPjQUjbrJso1LmLyVC/ONpDKc3+C3GT3mfgfWfMu94KbuoyEcnbRCx2ti/LkksmSCHnri3ZhE27A==}
+
+  '@fontsource/marck-script@5.3.1':
+    resolution: {integrity: sha512-SjfxAE6wYSLUpckaW4TL4Hlun2/otkETz/7ej6gfiNSK2jv4D6q2ZQoIQmfnZt4kZEfYFDEsLKSO+qxqYpDovg==}
+
+  '@fontsource/nothing-you-could-do@5.3.1':
+    resolution: {integrity: sha512-jaN/vy/F15SgAJoCnq0R+cnNu2zKIAm8NHUrLx2SMtoQA1By5w+Iq9CuumUhgaw92Nkr9rE1kcwgl6zeStWuaA==}
+
+  '@fontsource/pinyon-script@5.3.1':
+    resolution: {integrity: sha512-lvUyvf5/mXGIUbzA2qxtnXT2o8scyLDXfpP0Fa3mbLQE0/qwg13KZSW+A2rwMWjSXNOXGbfkfJmMcwpCXuWX1g==}
+
+  '@fontsource/pt-mono@5.3.1':
+    resolution: {integrity: sha512-z1NCY/2NsJGYKCge6xEdtez3GZOhQbxc+ermvVfvGCDkXsUw+c3tpMG1u49cl3FYLaQYhui+ffkhV2mVP+L4Fg==}
+
+  '@fontsource/special-elite@5.3.1':
+    resolution: {integrity: sha512-FhXVJhNc+h6NCekbrLItM74x7maX1qg0PxCYVjJ9E20a5O6qqXJcH9BMvzoZlt3Cha9+y0Yio7rTsGerK5eTQA==}
+
+  '@fontsource/windsong@5.3.1':
+    resolution: {integrity: sha512-MII/QkbqmQJmYJhVqu3hHNO3XSbZrPZZmjLuhDw7Ig1aXFwP2PkZNHNtOIW5aSNiM7zw0TTVn2nV4mxou/m1Wg==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1909,6 +1957,22 @@ snapshots:
   '@fontsource-variable/noto-sans-armenian@5.3.1': {}
 
   '@fontsource-variable/noto-serif-armenian@5.3.1': {}
+
+  '@fontsource/comforter@5.3.1': {}
+
+  '@fontsource/great-vibes@5.3.1': {}
+
+  '@fontsource/marck-script@5.3.1': {}
+
+  '@fontsource/nothing-you-could-do@5.3.1': {}
+
+  '@fontsource/pinyon-script@5.3.1': {}
+
+  '@fontsource/pt-mono@5.3.1': {}
+
+  '@fontsource/special-elite@5.3.1': {}
+
+  '@fontsource/windsong@5.3.1': {}
 
   '@img/colour@1.1.0':
     optional: true

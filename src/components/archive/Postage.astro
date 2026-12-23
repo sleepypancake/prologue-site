@@ -1,0 +1,13 @@
+---
+/** Почтовая марка с зубчиками. */
+import type { ImageMetadata } from 'astro';
+interface Props { image: ImageMetadata; turn?: number }
+const { image, turn = 0 } = Astro.props;
+---
+<div class="postage" style={`rotate:${turn}deg`}><div><img src={image.src} width={image.width} height={image.height} alt="" loading="lazy" /></div></div>
+<style>
+  .postage{filter:drop-shadow(0 2px 3px rgba(50,28,16,.3))}
+  .postage div{--holes:radial-gradient(circle at .5rem .5rem,transparent .3rem,#000 .34rem) -.5rem -.5rem/1rem 1rem,linear-gradient(#000 0 0) center/calc(100% - 1rem) calc(100% - 1rem) no-repeat;box-sizing:border-box;width:7.8rem;height:9.6rem;padding:.9rem;background:#f8f3e8;-webkit-mask:var(--holes);mask:var(--holes)}
+  img{display:block;width:100%;height:100%;object-fit:cover;border-radius:1px}
+  @media (max-width:899px){.postage div{width:6rem;height:7.6rem}}
+</style>

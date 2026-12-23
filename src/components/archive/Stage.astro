@@ -1,0 +1,7 @@
+---
+/** Кусок страницы. `auto`: доля блока на экране, с которой нить бежит по нему сама. */
+import { vars } from '../../archive/geometry';
+interface Props { d: number; m: number; auto?: number; id?: string; label?: string }
+const { d, m, auto, id, label } = Astro.props;
+---
+<section class="stage" id={id} aria-label={label} data-auto={auto} style={vars({ h: [d, m] })}><slot /></section>

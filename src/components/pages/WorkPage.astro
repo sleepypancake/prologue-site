@@ -1,319 +1,136 @@
 ---
-import '../../styles/inner.css';
+/** «Все истории» в дизайне «Архив»: опись папок и карточка на каждую. */
+import { desktop, phone } from '../../archive/work-threads';
 import { content } from '../../content';
 import { href, type Lang } from '../../i18n';
 import { project } from '../../projects';
-import Clip from '../Clip.astro';
-import Contact from '../Contact.astro';
-import Header from '../Header.astro';
-import Phone from '../Phone.astro';
-import Wide from '../Wide.astro';
+import Arrow from '../archive/Arrow.astro';
+import At from '../archive/At.astro';
+import Card from '../archive/Card.astro';
+import Clip from '../archive/Clip.astro';
+import Contact from '../archive/Contact.astro';
+import Head from '../archive/Head.astro';
+import Pop from '../archive/Pop.astro';
+import Print from '../archive/Print.astro';
+import Stage from '../archive/Stage.astro';
+import Text from '../archive/Text.astro';
+import Thread from '../archive/Thread.astro';
+import Wide from '../archive/Wide.astro';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
-const { common } = content[lang];
-const text = content[lang].work;
-const winter = project('tsaghkadzor-winter');
-const dusk = project('garden-collection');
-const sevan = project('lake-sevan');
-const concepts = [
-  { id: 'normandy-garden', card: text.normandy.garden },
-  { id: 'normandy-gallery', card: text.normandy.gallery },
-] as const;
+const { common, work: text, home: { stories, ready } } = content[lang];
+const { garden, winter, normandy, sevan, guide, contact } = text;
+const muted = 'color:var(--muted)';
+const red = 'color:var(--red)';
+const wide = project('garden-collection').wide![lang];
+const targets = [href(lang, 'garden-collection'), href(lang, 'tsaghkadzor-winter'), '#normandy', href(lang, 'lake-sevan'), '#contact'];
+const labels = text.rows.map(([number, , kind]) => ({ number, kind }));
 ---
 
-<div class="top">
-  <Header lang={lang} page="work" crumbs={[{ label: text.crumb }]} />
-  <h1>{text.title}</h1>
-  <div class="opening">
-    <p class="deck">{text.deck}</p>
-    <p class="lead">{text.lead}</p>
-  </div>
-</div>
+<header>
+  <Stage d={520} m={900} auto={0.01}>
+    <Thread d={desktop.top} m={phone.top} />
+    <Head lang={lang} page="work" />
+    <At d={[170, 170, 500]} m={[24, 140, 330]}>
+      <Text look="book" as="h1" size={46} msize={36} text={text.title} style="line-height:1.12;margin-bottom:1.6rem" />
+      <Text look="book" size={21} msize={19} text={text.lead} style={muted} />
+    </At>
+    <At d={[780, 170, 444]} m={[24, 420, 320]}>
+      <nav class="index" aria-label={text.title}>
+        {text.rows.map(([number, name, kind], i) => <a href={targets[i]} class:list={{ yours: i === 4 }}><span class="number">{number}</span><span>{name}</span><span class="kind">{kind}</span></a>)}
+      </nav>
+    </At>
+  </Stage>
+</header>
 
 <main>
-  <section class="band glass">
-    <p class="rule kicker"><span>{text.garden.issue}</span><span>{common.concept}</span></p>
-    <div class="spread" data-reveal>
-      <div class="desk"><Wide wide={dusk.wide![lang]} label={text.garden.wideAlt} toggle={common.videoToggle} /></div>
-      <div class="hand">
-        <Clip name={dusk.video[lang]} poster={dusk.cover[lang]} label={text.garden.alt} toggle={common.videoToggle} />
-      </div>
-    </div>
-    <div class="about" data-reveal>
-      <h2>{text.garden.title}</h2>
-      <p>{text.garden.text}</p>
-      <a class="under" href={href(lang, 'garden-collection')}>{common.readStory}</a>
-    </div>
-  </section>
+  <Stage d={700} m={1080} auto={0.3}>
+    <Thread d={desktop.garden} m={phone.garden} />
+    <Wide video={wide.video} poster={wide.poster} alt={garden.wideAlt} toggle={common.videoToggle} d={[380, 56]} ds={[580, 297]} m={[195, 64]} ms={[338, 176]} />
+    <Pop d={[380, 56]} m={[195, 64]}>
+      <At d={[500, 216]} m={[222, 186]} turn={2}><Print name={`mist-${lang}`} alt={ready.moods[1]!.alt} d={[184, 380]} m={[138, 284]} /></At>
+    </Pop>
+    <Pop d={[180, 40]} m={[14, 640]}>
+      <At d={[784, 90]} m={[24, 520]}>
+        <Card {...labels[0]!} title={garden.title} text={garden.text} w={[400, 342]} h={[390, 400]} turn={0.6}><a class="line-link" href={href(lang, 'garden-collection')}>{garden.link}</a></Card>
+      </At>
+    </Pop>
+    <At d={[160, 430]} m={[26, 300]}><Text look="hand" size={23} msize={lang === 'hy' ? 19 : 22} turn={-5} text={garden.note} style={red} /></At>
+    <At d={[318, 466]}><Arrow path="M4 30 C40 40 90 34 150 8 M134 6 L151 7 L144 23" w={160} h={46} red /></At>
+    <At m={[120, 376]}><Arrow path="M4 6 C20 30 44 40 82 40 M68 30 L83 40 L70 50" w={90} h={56} red /></At>
+  </Stage>
 
-  <section class="band winter">
-    <p class="rule kicker"><span>{text.winter.issue}</span><span>{common.concept}</span></p>
-    <div class="spread" data-reveal>
-      <div class="desk"><Wide wide={winter.wide![lang]} label={text.winter.wideAlt} toggle={common.videoToggle} /></div>
-      <div class="hand">
-        <Clip name={winter.video[lang]} poster={winter.cover[lang]} label={text.winter.alt} toggle={common.videoToggle} />
-      </div>
-    </div>
-    <div class="about" data-reveal>
-      <h2>{text.winter.title}</h2>
-      <p>{text.winter.text}</p>
-      <a class="under" href={href(lang, 'tsaghkadzor-winter')}>{common.readStory}</a>
-    </div>
-  </section>
+  <Stage d={700} m={1080}>
+    <Thread d={desktop.winter} m={phone.winter} />
+    <At d={[112, 110]} m={[24, 490]}>
+      <Card {...labels[1]!} title={winter.title} text={winter.text} w={[410, 342]} h={[380, 400]} turn={-0.6}><a class="line-link" href={href(lang, 'tsaghkadzor-winter')}>{winter.link}</a></Card>
+    </At>
+    <Pop d={[584, 180]} m={[376, 160]}>
+      <At d={[650, 50]} m={[24, 80]} turn={-1}><Print name={`winter-story-${lang}`} alt={stories.winter.storyAlt} d={[250, 500]} m={[180, 360]} /></At>
+      <At d={[944, 190]} m={[214, 170]} turn={1.4}><Print name={`winter-pass-${lang}`} alt={stories.winter.passAlt} d={[236, 400]} m={[156, 270]} /></At>
+      <At d={[1130, 162]} m={[330, 142]}><Clip turn={10} /></At>
+    </Pop>
+    <At d={[950, 70]} m={[lang === 'en' ? 208 : 222, 70]}><Text look="hand" size={22} msize={lang === 'en' ? 17 : 20} turn={-5} text={stories.winter.note} style={red} /></At>
+    <At d={[1010, 138]}><Arrow path="M30 2 C34 16 32 28 24 42 M14 32 L23 44 L35 34" w={50} h={50} red /></At>
+  </Stage>
 
-  <section class="band olive">
-    <p class="rule kicker"><span>{text.normandy.issue}</span><span>{common.concept}</span></p>
-    <h2>{text.normandy.title}</h2>
-    <div class="concepts">
-      {
-        concepts.map(({ id, card }) => (
-          <article data-reveal>
-            <a href={href(lang, id)}><Phone image={project(id).cover[lang]} alt={card.alt} width={230} /></a>
-            <div>
-              <h3>{card.title}</h3>
-              <p>{card.text}</p>
-              <a class="under" href={href(lang, id)}>{common.readStory}</a>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-  </section>
+  <Stage id="normandy" d={720} m={1160}>
+    <Thread d={desktop.normandy} m={phone.normandy} />
+    <Pop d={[1200, 200]} m={[10, 180]}>
+      <At d={[110, 70]} m={[24, 80]} turn={-1.2}><Print name="garden" alt={stories.normandy.gardenAlt} d={[212, 458]} m={[166, 360]} /></At>
+      <At d={[350, 130]} m={[204, 120]} turn={1}><Print name="gallery" alt={stories.normandy.galleryAlt} d={[212, 458]} m={[166, 360]} /></At>
+    </Pop>
+    <At d={[110, 566]} m={[34, 466]}><Text look="hand" size={22} msize={20} turn={-4} text={normandy.note} /></At>
+    <At d={[650, 90]} m={[24, 550]}>
+      <Card {...labels[2]!} title={normandy.title} text={normandy.text} w={[420, 342]} h={[430, 460]} turn={0.5}>
+        <a class="line-link" href={href(lang, 'normandy-garden')}>{normandy.garden}</a>
+        <a class="line-link" href={href(lang, 'normandy-gallery')}>{normandy.gallery}</a>
+      </Card>
+    </At>
+    <Pop d={[1190, 460]}>
+      <At d={[1044, 410]} turn={3}><Print name="oval" alt={stories.normandy.photoAlt} d={[206, 240]} border={10} /></At>
+    </Pop>
+  </Stage>
 
-  <section class="band sky split sevan">
-    <div class="media" data-reveal>
-      <a href={href(lang, 'lake-sevan')}><Phone image={sevan.cover[lang]} alt={text.sevan.alt} width={300} /></a>
-    </div>
-    <div class="words" data-reveal>
-      <p class="rule kicker"><span>{text.sevan.issue}</span><span>{common.demo}</span></p>
-      <h2>{text.sevan.title}</h2>
-      <p>{text.sevan.text}</p>
-      <div class="dots" aria-hidden="true">
-        {sevan.palette.map((color) => <span style={`background:${color}`} />)}
-      </div>
-      <a class="under" href={href(lang, 'lake-sevan')}>{common.readStory}</a>
-    </div>
-  </section>
+  <Stage d={660} m={1060}>
+    <Thread d={desktop.sevan} m={phone.sevan} />
+    <At d={[180, 80]} m={[24, 500]}>
+      <Card {...labels[3]!} title={sevan.title} text={sevan.text} w={[410, 342]} h={[380, 400]} turn={-0.6}><a class="line-link" href={href(lang, 'lake-sevan')}>{sevan.link}</a></Card>
+    </At>
+    <Pop d={[662, 280]} m={[378, 180]}>
+      <At d={[704, 40]} m={[24, 70]} turn={-0.8}><Print name="sevan-1" alt={stories.sevan.alts[0]} d={[212, 452]} m={[166, 354]} /></At>
+      <At d={[948, 110]} m={[204, 110]} turn={1.2}><Print name="sevan-2" alt={stories.sevan.alts[1]} d={[212, 452]} m={[166, 354]} /></At>
+    </Pop>
+  </Stage>
 
-  <section class="band guide">
-    <div data-reveal>
-      <h2 class="bordo-text">{text.guide.title}</h2>
-      {text.guide.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-    </div>
-  </section>
-
-  <section class="band yours">
-    <div data-reveal>
-      <p class="kicker">{text.yours.issue}</p>
-      <h2>{text.yours.title}</h2>
-      <p>{text.yours.text}</p>
-      <a class="outline" href={href(lang, 'wedding-website')}>{text.yours.cta}</a>
-    </div>
-  </section>
+  <Stage d={500} m={900}>
+    <Thread d={desktop.guide} m={phone.guide} />
+    <At d={[220, 50, 740]} m={[34, 70, 322]}>
+      <Text look="book" as="h2" size={36} msize={30} text={guide.title} style="line-height:1.15;margin-bottom:1.8rem" />
+      <div class="columns">{guide.paragraphs.map((paragraph) => <Text look="book" size={20} msize={19} text={paragraph} style="line-height:1.42;margin-bottom:1.4rem" />)}</div>
+    </At>
+    <At d={[1000, 190]} m={[100, { en: 786, ru: 750, hy: 786 }[lang]]}><Text look="hand" size={24} msize={22} turn={-5} text={guide.note} /></At>
+  </Stage>
 </main>
 
-<Contact lang={lang} contact={text.contact} />
+<footer>
+  <Contact lang={lang} d={desktop.contact} m={phone.contact} title={contact.title} paragraphs={[contact.text]} words={{ en: 168, ru: 142, hy: 212 }[lang]} />
+</footer>
 
 <style>
-  .winter {
-    background: #1c2e47;
-    color: #eaf2f8;
-  }
-
-  .winter .rule {
-    border-color: #b6d6ea;
-    color: #b6d6ea;
-  }
-
-  .spread {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    margin: 28px 0;
-  }
-
-  .desk {
-    display: none;
-  }
-
-  .hand {
-    --clip-width: 250px;
-    --clip-border: 8px;
-    --clip-radius: 40px;
-  }
-
-  .winter .about,
-  .glass .about {
-    max-width: 640px;
-  }
-
-  .glass {
-    background: #301921;
-    color: #f3e7e5;
-  }
-
-  .glass .rule {
-    border-color: #d8a7b8;
-    color: #d8a7b8;
-  }
-
-  @media (min-width: 960px) {
-    .spread {
-      display: block;
-      margin: 48px 0 110px;
-    }
-
-    .desk {
-      display: block;
-      width: 88%;
-    }
-
-    .hand {
-      position: absolute;
-      right: 0;
-      bottom: -72px;
-    }
-
-    .glass .desk {
-      margin-left: auto;
-    }
-
-    .glass .hand {
-      right: auto;
-      left: 0;
-    }
-  }
-
-  .lead {
-    max-width: 440px;
-    margin: 16px 0 0;
-  }
-
-  .opening .deck {
-    margin: 0;
-  }
-
-  .sevan h2 {
-    font-size: clamp(40px, 6vw, 80px);
-    line-height: 1.04;
-    margin: 24px 0;
-  }
-
-  .dots {
-    display: flex;
-    gap: 12px;
-    margin: 24px 0;
-  }
-
-  .dots span {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-  }
-
-  .olive .rule {
-    color: var(--champagne);
-  }
-
-  .olive h2 {
-    margin-top: 24px;
-  }
-
-  article {
-    text-align: center;
-  }
-
-  article + article {
-    margin-top: 48px;
-  }
-
-  h3 {
-    margin: 18px 0 8px;
-    font-style: italic;
-    font-size: clamp(32px, 3.4vw, 40px);
-    line-height: 1.1;
-  }
-
-  article p {
-    text-align: left;
-  }
-
-  .guide div {
-    max-width: 760px;
-    margin-inline: auto;
-  }
-
-  .yours {
-    text-align: center;
-    background: var(--sky);
-  }
-
-  .yours h2 {
-    color: var(--bordo);
-    font-style: italic;
-  }
-
-  .yours p:not(.kicker) {
-    max-width: 520px;
-    margin: 0 auto 28px;
-  }
-
-  @media (min-width: 960px) {
-    .opening {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 48px;
-    }
-
-    .sevan {
-      align-items: center;
-    }
-
-    .media {
-      flex: 1 1 320px;
-      transform: rotate(-4deg);
-    }
-
-    .words {
-      flex: 1 1 440px;
-      min-width: 0;
-    }
-
-    .concepts {
-      display: flex;
-      gap: 64px;
-    }
-
-    article {
-      flex: 1 1 0;
-      min-width: 0;
-    }
-
-    article + article {
-      margin-top: 72px;
-    }
-  }
-
-  /* Телефон рядом с текстом — только там, где тексту остаётся место. */
-  @media (min-width: 1200px) {
-    article {
-      display: flex;
-      align-items: flex-start;
-      gap: 32px;
-      text-align: left;
-    }
-
-    article h3 {
-      margin-top: 0;
-    }
-
-    article > a {
-      flex: none;
-    }
+  .index a { display: grid; grid-template-columns: 7.6rem 1fr auto; align-items: baseline; padding: 1.3rem 0 0.9rem; border-bottom: 1px solid rgba(38, 32, 27, 0.2); font: 400 1.6rem/1.4 var(--type); }
+  .number { color: var(--red); font-size: 1.4rem; }
+  .kind { color: var(--muted); font-size: 1.3rem; }
+  .yours { color: var(--red); }
+  .columns { columns: 2; column-gap: 5.6rem; }
+  @media (max-width: 899px) {
+    .index a { grid-template-columns: 6.2rem 1fr; font-size: 1.5rem; }
+    .number { font-size: 1.3rem; }
+    .kind { grid-column: 2; }
+    .columns { columns: auto; }
   }
 </style>
