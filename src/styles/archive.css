@@ -8,7 +8,7 @@
 /* почерк с листа владелицы; собран `review/ink/font.mjs` */
 @font-face{font-family:'Prologue Hand Armenian';src:url('../assets/fonts/PrologueHandArmenian.ttf') format('truetype');font-display:swap;size-adjust:122%}
 @font-face{font-family:'Prologue Hand';src:url('../assets/fonts/PrologueHand.ttf') format('truetype');font-display:swap;size-adjust:104%}
-@font-face{font-family:'Prologue Hand Latin';src:url('../assets/fonts/PrologueHandLatin.ttf') format('truetype');font-display:swap;size-adjust:104%}
+@font-face{font-family:'Prologue Hand Latin';src:url('../assets/fonts/PrologueHandLatin.ttf') format('truetype');font-display:swap;size-adjust:100%}
 
 /**
  * Дизайн «Архив»: бумага, красная нить, печатная машинка.

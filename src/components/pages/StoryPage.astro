@@ -120,7 +120,7 @@ const msuits = page === 'normandy-gallery' ? 364 : 420;
           <At d={[1010, 70]} m={[22, 372]} turn={1.6} mturn={-1.4}><Photo image={screens[sideways[0]]!} alt={text.captions[sideways[0]]} d={[196, 422]} m={[150, 323]} /></At>
           <At d={[812, 170]}><Photo image={screens[sideways[1]]!} alt={text.captions[sideways[1]]} d={[212, 456]} /></At>
           <At d={[546, 20]} m={[180, 310]} turn={-1.2} mturn={1}><Reel video={project.video[lang]} poster={project.cover[lang]} alt={text.alt} toggle={common.videoToggle} d={[250, 541]} m={[186, 402]} /></At>
-          <At d={[lang === 'ru' ? 520 : 574, 590]} m={[24, 234]}><Text look="hand" size={24} msize={21} turn={-4} text={text.note} style={normandy ? '' : red} /></At>
+          <At d={[{ en: 554, ru: 520, hy: 574 }[lang], 590]} m={[24, 234]}><Text look="hand" size={24} msize={21} turn={-4} text={text.note} style={normandy ? '' : red} /></At>
         </>
       )}
     </Folder>
