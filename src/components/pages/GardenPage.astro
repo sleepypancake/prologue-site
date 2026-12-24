@@ -79,7 +79,7 @@ const hung = whole
       <At d={[960, 410]} m={[208, 716]} turn={2.5}><Reel video={project.video[lang]} poster={project.cover[lang]} alt={text.phoneAlt} toggle={common.videoToggle} d={[164, 352]} m={[152, 326]} /></At>
     </Pop>
     <At d={[776, 560]} m={[30, 730]}><Stamp text={shared.concept} turn={-5} /></At>
-    <At d={[480, 566]} m={[22, 830]}><Text look="hand" size={25} msize={20} turn={-5} text={shared.wipe} style={red} /></At>
+    <At d={[lang === 'hy' ? 480 : 448, 566]} m={[22, 830]}><Text look="hand" size={25} msize={lang === 'ru' ? 18 : 20} turn={-5} text={shared.wipe} style={red} /></At>
     <At d={[676, 530]} m={[130, 880]}><Arrow path="M4 50 C10 30 30 14 58 6 M42 2 L59 5 L50 20" w={64} h={54} red /></At>
   </Stage>
 </header>

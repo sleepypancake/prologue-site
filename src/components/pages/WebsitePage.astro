@@ -113,7 +113,7 @@ const scarlet = 'rgba(152,44,37,.34)';
       <At d={[492, 846, 260]} m={[30, 1230, 160]}><Item number="4" title={dress[0]} text={dress[1]} /></At>
     </Pop>
     <Pop d={[430, 900]} m={[150, 1410]}>
-      <At d={[130, 960]} m={[30, 1440]}><Slip w={[256, 176]} h={[176, 130]} color="#f1ead6" turn={-2} pad="4rem 1rem 2rem 2.6rem" mpad="3.2rem 1rem 1rem 1.6rem"><Text look="hand" size={26} msize={21} turn={-4} text={guests.wish} style="color:var(--blue-ink)" /></Slip></At>
+      <At d={[130, 960]} m={[30, 1440]}><Slip w={[256, 176]} h={[176, 130]} color="#f1ead6" turn={-2} pad="4rem 1rem 2rem 2.6rem" mpad="3.2rem 1rem 1rem 1.6rem"><Text look="hand" size={lang === 'hy' ? 26 : 24} msize={lang === 'hy' ? 21 : 18.5} turn={-4} text={guests.wish} style="color:var(--blue-ink)" /></Slip></At>
       <At d={[140, 1160, 250]} m={[222, 1436, 146]}><Item number="5" title={wishes[0]} text={wishes[1]} /></At>
     </Pop>
     <Pop d={[700, 1230]} m={[300, 1660]}>
@@ -143,7 +143,7 @@ const scarlet = 'rgba(152,44,37,.34)';
       <Text look="book" size={21} msize={19.5} text={studio.text} />
       <a class="line-link" href={href(lang, 'prologue-studio')}>{studio.link}</a>
     </At>
-    <At d={[800, 506]} m={lang === 'hy' ? [22, 744] : [96, 694]}><Text look="hand" size={24} turn={-4} text={studio.note} /></At>
+    <At d={[800, 506]} m={lang === 'hy' ? [22, 744] : [154, 670]}><Text look="hand" size={24} msize={lang === 'hy' ? 24 : 20} turn={-4} text={studio.note} /></At>
   </Stage>
 
   <Stage d={720} m={880}>
@@ -174,7 +174,7 @@ const scarlet = 'rgba(152,44,37,.34)';
   <Stage d={1260} m={1800}>
     <Thread d={desktop.questions} m={phone.questions} />
     <At d={[150, 64, 420]} m={[30, 44, 300]}><Text look="book" as="h2" size={36} msize={30} text={questions.title} style="line-height:1.15" /></At>
-    <At d={lang === 'hy' ? [296, 120] : [392, 116]}><Text look="hand" size={23} turn={-4} text={questions.note} style={red} /></At>
+    <At d={lang === 'hy' ? [296, 120] : [386, 116]}><Text look="hand" size={lang === 'hy' ? 23 : 20} turn={-4} text={questions.note} style={red} /></At>
     <Pop d={[76, 240]} m={[9, 300]}>
       <At d={[130, 170]} m={[26, 146]}><Leaf w={[430, 338]} h={[226, 172]} seed={21} torn={11} turn={-1.6} ruled color="#faf7ef" pad="3.2rem 3rem 3rem 4.8rem" mpad="2.8rem 2.2rem 2.6rem 4.4rem"><Ask question={one[0]} answer={one[1]} /></Leaf></At>
       <At d={[270, 154]} m={[140, 132]}><Tape w={118} turn={-3} striped /></At>

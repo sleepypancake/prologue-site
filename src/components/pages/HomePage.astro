@@ -96,13 +96,13 @@ const swatches = ['#d9deea', '#7c8cb4', '#2e3a55'];
   <Stage d={720} m={690} auto={0.35}>
     <Thread d={desktop.letterIn} m={phone.letterIn} />
     <Thread d={desktop.letterOut} m={phone.letterOut} />
-    <At d={hy ? [154, 66] : [158, 20]} m={hy ? [34, 36] : [36, 30]}><Text look="big" size={150} msize={118} text={letter.big} aria-hidden="true" /></At>
+    <At d={hy ? [154, 66] : [158, 20]} m={hy ? [34, 36] : en ? [48, 12] : [36, 30]}><Text look="big" size={150} msize={en ? 96 : 118} text={letter.big} aria-hidden="true" /></At>
     <At d={[470, 236, 430]} m={[48, 176, 300]}>
       <Text look="typed" as="h3" size={19} msize={16} text={letter.lines} style="margin-bottom:2.4rem" />
       <Text look="book" size={22} msize={20} text={letter.text} />
     </At>
-    <At d={hy ? [772, 500] : [690, 466]} m={[hy ? 140 : 100, 470]}><Text look="big" size={150} msize={118} text={letter.end} aria-hidden="true" /></At>
-    <At d={[984, hy ? 262 : 272]} m={[30, hy ? 612 : 596]}><Text look="hand" size={23} msize={22} turn={-5} text={letter.note} /></At>
+    <At d={hy ? [772, 500] : [690, 466]} m={[hy ? 140 : 100, en ? 456 : 470]}><Text look="big" size={150} msize={118} text={letter.end} aria-hidden="true" /></At>
+    <At d={[984, hy ? 262 : 272]} m={[30, hy ? 612 : en ? 622 : 600]}><Text look="hand" size={23} msize={22} turn={-5} text={letter.note} /></At>
     <At d={[922, 326]}><Arrow path="M56 2 C44 20 28 28 6 30 M17 20 L5 30 L19 38" w={70} h={46} /></At>
   </Stage>
 
@@ -142,7 +142,7 @@ const swatches = ['#d9deea', '#7c8cb4', '#2e3a55'];
       <a class="line-link" style="margin-top:1rem" href={href(lang, 'garden-collection')}>{ready.link}</a>
       <div class="only-m"><Text look="typed" size={13} text={ready.small} style={`${muted};margin-top:1.4rem`} /></div>
     </At>
-    <At d={[en || hy ? 470 : 448, 830]}><Text look="hand" size={23} turn={-4} text={ready.note} style={red} /></At>
+    <At d={[hy ? 470 : en ? 456 : 434, 830]}><Text look="hand" size={23} turn={-4} text={ready.note} style={red} /></At>
     <At d={[588, 744]}><Arrow path="M54 92 C60 62 38 30 6 6 M3 21 L5 5 L21 10" w={60} h={100} red /></At>
     <At d={[64, 838]}><Text look="typed" size={13} text={ready.small} style={muted} /></At>
   </Stage>
@@ -240,7 +240,7 @@ const swatches = ['#d9deea', '#7c8cb4', '#2e3a55'];
   <Stage id="contact" d={tall + 280} m={mtall + (lang === 'hy' ? 450 : 386)}>
     <Thread d={desktop.last} m={phone.last} />
     <At d={[390, 100]} m={[24, 50]}><LetterForm lang={lang} kind="last" turn={-0.5} /></At>
-    <At d={[146, 232]}><Text look="hand" size={24} turn={-5} text={letterText.quick} style={red} /></At>
+    <At d={[hy ? 146 : 138, 232]}><Text look="hand" size={hy ? 24 : 21.5} turn={-5} text={letterText.quick} style={red} /></At>
     <At d={[246, 322]}><Arrow path="M4 2 C10 24 34 38 78 34 M64 22 L80 34 L66 46" w={84} h={48} red /></At>
     <Footer lang={lang} d={tall + 164} m={mtall + 120} />
   </Stage>

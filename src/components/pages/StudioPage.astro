@@ -123,7 +123,7 @@ const phones = [
       const [name, status] = links.families[i]!;
       const tag = (
         <Tag id={`family-${i}`} turn={turn} d={{ at: d, w: w[0], h: 104, size: 14 }} m={{ at: 'm' in family ? family.m : d, w: w[1], h: 98, size: 14 }}>
-          <Text look="hand" size={20} msize={18.5} turn={0} text={name} style="color:var(--blue-ink)" />
+          <Text look="hand" size={lang !== 'hy' && name.length > 13 ? 17.5 : 20} msize={lang !== 'hy' && name.length > 13 ? 15 : 18.5} turn={0} text={name} style="color:var(--blue-ink)" />
           <span class="status">{state === 'yes' ? <Tick /> : <i class={state} />}<Text look="typed" as="span" size={13} msize={12.5} text={status} style={muted} /></span>
         </Tag>
       );
@@ -171,7 +171,7 @@ const phones = [
       <Text look="book" as="h2" size={36} msize={30} text={numbers.title} style={h2} />
       <Text look="book" size={21} msize={19.5} text={numbers.text} style={body} />
     </At>
-    <At d={[690, 540]} m={[116, 456]}><Text look="hand" size={23} msize={21} turn={-3} text={numbers.note} style={red} /></At>
+    <At d={[690, 540]} m={[lang === 'hy' ? 116 : 70, 456]}><Text look="hand" size={23} msize={21} turn={-3} text={numbers.note} style={red} /></At>
   </Stage>
 
   <Stage d={700} m={745}>
@@ -240,7 +240,7 @@ const phones = [
         <Pop d={[1226, 700]} m={[12, 130]}>
           <At d={[640, 660]} m={[366, 338]}>
             <Leaf w={[410, 304]} h={[204, 190]} seed={34} torn={9} turn={-1.2} color="#f1ead6" pad="2.8rem 3rem 2.6rem" mpad="2.2rem 2rem 2.2rem">
-              <div class="called" aria-hidden="true"><Text look="hand" as="span" size={23} msize={19} turn={0} text={questions.called} style="color:var(--blue-ink)" /><Tick /></div>
+              <div class="called" aria-hidden="true"><Text look="hand" as="span" size={lang === 'hy' ? 23 : 21} msize={lang === 'hy' ? 19 : 15.5} turn={0} text={questions.called} style="color:var(--blue-ink)" /><Tick /></div>
               <Ask question={four[0]} answer={four[1]} />
             </Leaf>
           </At>

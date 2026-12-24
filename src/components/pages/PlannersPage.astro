@@ -62,7 +62,7 @@ const steps = [
         <Text look="typed" size={15} text={list.title} style={`${red};margin-bottom:1.4rem`} />
         <ul class="plain ledger">
           {list.rows.map(([name, count, note], i) => (
-            <li><Text look="typed" as="span" size={17} msize={14} text={name} style="line-height:1.2" /><Text look="typed" as="span" size={15} text={count} style={muted} /><span class="mark">{coming[i] === 'yes' ? <Tick /> : coming[i] === 'no' && <svg class="cross" aria-hidden="true" viewBox="0 0 18 18"><path d="M3 3 L15 15 M15 2 L3 16" fill="none" stroke="#982c25" stroke-width="2.4" stroke-linecap="round" /></svg>}</span><Text look="hand" as="span" size={20} msize={17} turn={-3} text={note} style={red} /></li>
+            <li><Text look="typed" as="span" size={17} msize={14} text={name} style="line-height:1.2" /><Text look="typed" as="span" size={15} text={count} style={muted} /><span class="mark">{coming[i] === 'yes' ? <Tick /> : coming[i] === 'no' && <svg class="cross" aria-hidden="true" viewBox="0 0 18 18"><path d="M3 3 L15 15 M15 2 L3 16" fill="none" stroke="#982c25" stroke-width="2.4" stroke-linecap="round" /></svg>}</span><Text look="hand" as="span" size={20} msize={lang === 'hy' ? 17 : 15} turn={-3} text={note} style={red} /></li>
           ))}
         </ul>
       </Slip>
@@ -77,7 +77,7 @@ const steps = [
     <Thread d={desktop.job} m={phone.job} />
     {notes.map(({ d, m, w, turn }, i) => (
       <Pop d={[540, 70]} m={[80, 40]}>
-        <At d={d} m={m}><Slip w={w} h={[112, 92]} color="#f1ead6" turn={turn} pad="3rem 2.6rem 2rem" mpad="2.6rem 2rem 1.6rem"><div class="struck"><Text look="hand" size={24} msize={21} turn={-3} text={job.notes[i]!} style={blue} /><Strike seed={i + 1} /></div></Slip></At>
+        <At d={d} m={m}><Slip w={w} h={[112, 92]} color="#f1ead6" turn={turn} pad="3rem 2.6rem 2rem" mpad="2.6rem 2rem 1.6rem"><div class="struck"><Text look="hand" size={lang === 'hy' ? 24 : 21} msize={lang === 'hy' ? 21 : 17.5} turn={-3} text={job.notes[i]!} style={blue} /><Strike seed={i + 1} /></div></Slip></At>
       </Pop>
     ))}
     <At d={[620, 110, 500]} m={[30, 420, 322]}>
@@ -100,7 +100,7 @@ const steps = [
       <Text look="book" size={20} msize={19.5} text={studio.text} />
       <a class="line-link" href={href(lang, 'prologue-studio')}>{studio.link}</a>
     </At>
-    <At d={[910, 460]} m={[196, 340]}><Text look="hand" size={24} msize={21} turn={-5} text={studio.note} style={`${red};line-height:1.15`} /></At>
+    <At d={[910, 460]} m={[196, lang === 'ru' ? 330 : 340]}><Text look="hand" size={24} msize={21} turn={-5} text={studio.note} style={`${red};line-height:1.15`} /></At>
   </Stage>
 
   <Stage d={730} m={1260}>

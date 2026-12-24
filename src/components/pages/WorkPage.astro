@@ -113,7 +113,7 @@ const labels = text.rows.map(([number, , kind]) => ({ number, kind }));
       <Text look="book" as="h2" size={36} msize={30} text={guide.title} style="line-height:1.15;margin-bottom:1.8rem" />
       <div class="columns">{guide.paragraphs.map((paragraph) => <Text look="book" size={20} msize={19} text={paragraph} style="line-height:1.42;margin-bottom:1.4rem" />)}</div>
     </At>
-    <At d={[1000, 190]} m={[100, { en: 786, ru: 750, hy: 786 }[lang]]}><Text look="hand" size={24} msize={22} turn={-5} text={guide.note} /></At>
+    <At d={[lang === 'ru' ? 968 : 1000, 190]} m={[100, { en: 786, ru: 750, hy: 786 }[lang]]}><Text look="hand" size={lang === 'ru' ? 22 : 24} msize={22} turn={-5} text={guide.note} /></At>
   </Stage>
 </main>
 
