@@ -14,7 +14,7 @@ interface Props {
   'aria-hidden'?: 'true';
 }
 const { text, look, size, msize = size, as: Tag = 'p', turn, style = '', id, 'aria-hidden': hidden } = Astro.props;
-const drawn = look === 'typed' || look === 'book' ? undefined : ink.get(text);
+const drawn = look === 'typed' || look === 'book' ? undefined : ink.get(`${look}:${text}`) ?? ink.get(text);
 const css = [vars({ f: [size, msize] }), drawn, turn === undefined ? '' : `--turn:${turn}deg`, style].filter(Boolean).join(';');
 ---
 <Tag id={id} class:list={['t', look, { inked: drawn }]} style={css} aria-hidden={hidden}>{drawn ? <span>{text}</span> : text}</Tag>

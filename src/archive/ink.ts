@@ -1,6 +1,7 @@
 /**
  * Надписи, написанные от руки: контуры с листа, снятые в `assets/archive/ink`.
  * Текст совпал со строкой — вместо шрифта рисуется контур, сам текст остаётся в странице.
+ * `big:` перед текстом — надпись только для крупных слов, она написана кистью.
  * Поля: текст, файл, ширина, высота и сдвиг вверх в долях кегля.
  */
 const files = import.meta.glob<string>('../assets/archive/ink/*.svg', { query: '?url&no-inline', import: 'default', eager: true });
@@ -26,5 +27,9 @@ const lines: [text: string, file: string, width: number, height: number, up?: nu
   ['Սևան', 'sevan', 2.37, 0.91],
   ['շարունակում ենք\nմիայն ձեր «այո»-ից հետո', 'go-on', 11.55, 3.17],
   ['Շնորհակալություն, նամակը մեզ մոտ է։', 'thanks', 10.39, 3.36],
+  ['big:Только', 'only-ru', 2.25, 0.766, 0.16],
+  ['big:ваша', 'yours-ru', 1.85, 0.755, 0.2],
+  ['big:Only', 'only-en', 1.9, 1.575, 0.1],
+  ['big:yours', 'yours-en', 1.95, 0.956, 0.42],
 ];
 export const ink = new Map(lines.map(([text, file, width, height, up = 0]) => [text, `--ink:url("${files[`../assets/archive/ink/${file}.svg`]}");--iw:${width}em;--ih:${height}em;--iy:${up}em`]));

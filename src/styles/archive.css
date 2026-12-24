@@ -11,9 +11,9 @@
 @import '@fontsource/comforter/400.css';
 @import '@fontsource/windsong/400.css';
 
-/* Почерк Ованеса Туманяна, Рубен Тарумян, 2005 (tarumian.am/?p=2243). Файл автора, без изменений; только армянские буквы. */
 /* почерк с листа владелицы; собран `review/ink/font.mjs` */
 @font-face{font-family:'Prologue Hand Armenian';src:url('../assets/fonts/PrologueHandArmenian.ttf') format('truetype');font-display:swap;size-adjust:122%}
+@font-face{font-family:'Prologue Hand';src:url('../assets/fonts/PrologueHand.ttf') format('truetype');font-display:swap;size-adjust:110%}
 
 /**
  * Дизайн «Архив»: бумага, красная нить, печатная машинка.
@@ -26,7 +26,7 @@
   --part:'Pinyon Script','Great Vibes','Prologue Hand Armenian','Noto Serif Armenian Variable',cursive;
   --big:'WindSong','Comforter','Prologue Hand Armenian','Noto Serif Armenian Variable',cursive}
 :lang(hy){--hand:'Prologue Hand Armenian','Nothing You Could Do','Noto Serif Armenian Variable',cursive;--part:'Prologue Hand Armenian','Pinyon Script','Noto Serif Armenian Variable',cursive;--big:'Prologue Hand Armenian','WindSong','Noto Serif Armenian Variable',cursive}
-:lang(ru){--type:'PT Mono','Courier New',monospace;--hand:'Marck Script',cursive;--part:'Great Vibes',cursive;--big:'Comforter',cursive}
+:lang(ru){--type:'PT Mono','Courier New',monospace;--hand:'Prologue Hand','Prologue Hand Armenian','Marck Script',cursive;--part:'Prologue Hand','Prologue Hand Armenian','Great Vibes',cursive;--big:'Prologue Hand','Comforter',cursive}
 html{font-size:calc(min(100vw,1600px)/128);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:4rem;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--paper) url('../assets/archive/bits/paper.webp');color:var(--ink);font-family:var(--book);font-size:2rem;font-variant-numeric:lining-nums;overflow-x:clip}
 a{color:inherit;text-decoration:none}
