@@ -25,8 +25,20 @@ function start(mail: HTMLElement, form: HTMLFormElement): void {
   undecided?.addEventListener('change', settle);
   // браузер сам восстанавливает галочку, когда на страницу возвращаются
   settle();
-  const blank = (): void => { date?.classList.toggle('blank', !date.value); };
+  // на телефоне дату показывает наша строка: в ней или подсказка, или выбранный день
+  const mask = date?.nextElementSibling;
+  const usual = mask?.textContent ?? '';
+  const blank = (): void => {
+    if (!date || !mask) return;
+    date.classList.toggle('blank', !date.value);
+    const shown = date.value ? date.value.split('-').reverse().join('.') : usual;
+    if (mask.textContent !== shown) mask.textContent = shown;
+  };
   for (const name of ['input', 'change', 'blur']) date?.addEventListener(name, blank);
+  // пока открыт календарь, сверяемся сами: не полагаемся на то, что телефон сообщит о каждом выборе
+  let watch = 0;
+  date?.addEventListener('focus', () => { clearInterval(watch); watch = window.setInterval(blank, 200); });
+  date?.addEventListener('blur', () => clearInterval(watch));
   addEventListener('pageshow', blank);
   blank();
 
@@ -62,12 +74,12 @@ function start(mail: HTMLElement, form: HTMLFormElement): void {
     data.set('lang', mail.dataset['lang'] ?? '');
     data.set('page', location.pathname);
 
-    const usual = button.textContent;
+    const label = button.textContent;
     button.disabled = true;
-    button.textContent = button.dataset['busy'] ?? usual;
+    button.textContent = button.dataset['busy'] ?? label;
     const arrived = await deliver(mail.dataset['letter'] ?? '', data);
     button.disabled = false;
-    button.textContent = usual;
+    button.textContent = label;
     if (!arrived) {
       failed.textContent = failed.dataset['text'] ?? '';
       button.focus({ preventScroll: true });
