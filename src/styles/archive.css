@@ -4,16 +4,11 @@
 @import '@fontsource-variable/noto-sans-armenian/wght.css';
 @import '@fontsource/special-elite/400.css';
 @import '@fontsource/pt-mono/400.css';
-@import '@fontsource/nothing-you-could-do/400.css';
-@import '@fontsource/marck-script/400.css';
-@import '@fontsource/pinyon-script/400.css';
-@import '@fontsource/great-vibes/400.css';
-@import '@fontsource/comforter/400.css';
-@import '@fontsource/windsong/400.css';
 
-/* Почерк Ованеса Туманяна, Рубен Тарумян, 2005 (tarumian.am/?p=2243). Файл автора, без изменений; только армянские буквы. */
 /* почерк с листа владелицы; собран `review/ink/font.mjs` */
 @font-face{font-family:'Prologue Hand Armenian';src:url('../assets/fonts/PrologueHandArmenian.ttf') format('truetype');font-display:swap;size-adjust:122%}
+@font-face{font-family:'Prologue Hand';src:url('../assets/fonts/PrologueHand.ttf') format('truetype');font-display:swap;size-adjust:104%}
+@font-face{font-family:'Prologue Hand Latin';src:url('../assets/fonts/PrologueHandLatin.ttf') format('truetype');font-display:swap;size-adjust:100%}
 
 /**
  * Дизайн «Архив»: бумага, красная нить, печатная машинка.
@@ -22,11 +17,11 @@
 :root{--paper:#ede6d9;--ink:#26201b;--red:#982c25;--muted:#645a4f;--cream:#f3ebdd;--blue-ink:#2f3a5a;
   --book:'Cormorant Garamond Variable','Noto Serif Armenian Variable',serif;
   --type:'Special Elite','PT Mono','Noto Sans Armenian Variable','Courier New',monospace;
-  --hand:'Nothing You Could Do','Marck Script','Prologue Hand Armenian','Noto Serif Armenian Variable',cursive;
-  --part:'Pinyon Script','Great Vibes','Prologue Hand Armenian','Noto Serif Armenian Variable',cursive;
-  --big:'WindSong','Comforter','Prologue Hand Armenian','Noto Serif Armenian Variable',cursive}
-:lang(hy){--hand:'Prologue Hand Armenian','Nothing You Could Do','Noto Serif Armenian Variable',cursive;--part:'Prologue Hand Armenian','Pinyon Script','Noto Serif Armenian Variable',cursive;--big:'Prologue Hand Armenian','WindSong','Noto Serif Armenian Variable',cursive}
-:lang(ru){--type:'PT Mono','Courier New',monospace;--hand:'Marck Script',cursive;--part:'Great Vibes',cursive;--big:'Comforter',cursive}
+  --hand:'Prologue Hand Latin','Prologue Hand','Prologue Hand Armenian',cursive;
+  --part:var(--hand);
+  --big:var(--hand)}
+:lang(hy){--hand:'Prologue Hand Armenian','Prologue Hand Latin','Prologue Hand',cursive;--part:var(--hand);--big:var(--hand)}
+:lang(ru){--type:'PT Mono','Courier New',monospace;--hand:'Prologue Hand','Prologue Hand Latin','Prologue Hand Armenian',cursive;--part:var(--hand);--big:var(--hand)}
 html{font-size:calc(min(100vw,1600px)/128);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:4rem;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--paper) url('../assets/archive/bits/paper.webp');color:var(--ink);font-family:var(--book);font-size:2rem;font-variant-numeric:lining-nums;overflow-x:clip}
 a{color:inherit;text-decoration:none}

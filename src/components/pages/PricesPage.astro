@@ -118,14 +118,14 @@ const tabs = [{ w: 230, only: 'only-d' }, { w: 250, only: 'only-m' }];
     <Thread d={desktop.paper} m={phone.paper} />
     <At d={[170, 60]} m={[30, 40]} turn={-2}>
       <div class="invitation size paper-texture" style={vars({ w: [250, 196], h: [350, 280] })}>
-        <At d={[0, 54, 250]} m={[0, 36, 196]}><Text look="part" size={54} msize={44} text={lang === 'en' ? 'A & D' : lang === 'ru' ? 'А & Д' : 'Ա & Դ'} style="color:#5b2a3c;text-align:center" /></At>
+        <At d={[0, 54, lang === 'hy' ? 250 : 226]} m={[0, 36, lang === 'hy' ? 196 : 180]}><Text look="part" size={lang === 'hy' ? 54 : 40} msize={lang === 'hy' ? 44 : 32} text={lang === 'en' ? 'A & D' : lang === 'ru' ? 'А & Д' : 'Ա & Դ'} style="color:#5b2a3c;text-align:center" /></At>
         <At d={[0, 130, 250]} m={[0, 98, 196]}><Text look="typed" size={13} msize={12.5} text={paper.card} style="text-align:center" /></At>
         <At d={[62, 186]} m={[49, 143]}><img class="peony" src={peony.src} width={peony.width} height={peony.height} alt="" loading="lazy" /></At>
       </div>
     </At>
     <At d={[390, 116]} m={[206, 84]} turn={1}><Print name={`dusk-${lang}`} alt={paper.alt} d={[184, 380]} m={[142, 293]} /></At>
     <At d={[394, 510]} m={[210, 392]}><Text look="typed" size={13} msize={12} text={paper.caption} style={muted} /></At>
-    <At d={[190, 452]} m={[40, 336]}><Text look="hand" size={23} msize={21} turn={-5} text={paper.note} style={red} /></At>
+    <At d={[lang === 'hy' ? 190 : 174, 452]} m={[40, 336]}><Text look="hand" size={23} msize={21} turn={-5} text={paper.note} style={red} /></At>
     <At d={[330, 430]}><Arrow path="M4 36 C18 34 32 24 42 6 M30 14 L43 5 L47 20" w={52} h={42} red /></At>
     <At d={[730, 150, 420]} m={[30, 444, 310]}>
       <Text look="book" as="h2" size={36} msize={30} text={paper.title} style="line-height:1.15;margin-bottom:1.4rem" />

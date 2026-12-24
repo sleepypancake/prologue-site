@@ -74,7 +74,7 @@ const free = [{ d: [760, 90], m: [300, 64], turn: 1.2, text: next.free }, { d: [
         {tag.rows.map(([name, value]) => <div><dt><Text look="typed" as="span" size={13} text={name} style="color:#5a4a34" /></dt><dd><Text look="book" as="span" size={20} msize={18} text={value} style="line-height:1.25" /></dd></div>)}
       </dl>
     </Kraft>
-    <At d={[566, 590]} m={lang === 'hy' ? [84, 924] : [60, 892]}><Text look="hand" size={24} msize={21} turn={-4} text={tag.note} style={red} /></At>
+    <At d={[566, 590]} m={lang === 'hy' ? [84, 924] : [46, 892]}><Text look="hand" size={24} msize={{ en: 17.6, ru: 18.5, hy: 21 }[lang]} turn={-4} text={tag.note} style={red} /></At>
     <At d={[630, 310]}><Arrow path="M16 262 C-14 176 -8 66 36 8 M16 14 L38 6 L42 28" w={50} h={270} red /></At>
     <At m={[318, 878]}><Arrow path="M4 46 C24 40 36 24 38 4 M26 16 L39 3 L48 18" w={54} h={54} red /></At>
     <At d={[1124, 506]} turn={16}><img class="flower" src={foxglove.src} width={foxglove.width} height={foxglove.height} alt="" /></At>

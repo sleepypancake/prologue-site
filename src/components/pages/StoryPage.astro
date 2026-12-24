@@ -120,7 +120,7 @@ const msuits = page === 'normandy-gallery' ? 364 : 420;
           <At d={[1010, 70]} m={[22, 372]} turn={1.6} mturn={-1.4}><Photo image={screens[sideways[0]]!} alt={text.captions[sideways[0]]} d={[196, 422]} m={[150, 323]} /></At>
           <At d={[812, 170]}><Photo image={screens[sideways[1]]!} alt={text.captions[sideways[1]]} d={[212, 456]} /></At>
           <At d={[546, 20]} m={[180, 310]} turn={-1.2} mturn={1}><Reel video={project.video[lang]} poster={project.cover[lang]} alt={text.alt} toggle={common.videoToggle} d={[250, 541]} m={[186, 402]} /></At>
-          <At d={[574, 590]} m={[24, 234]}><Text look="hand" size={24} msize={21} turn={-4} text={text.note} style={normandy ? '' : red} /></At>
+          <At d={[{ en: 554, ru: 520, hy: 574 }[lang], 590]} m={[24, 234]}><Text look="hand" size={24} msize={21} turn={-4} text={text.note} style={normandy ? '' : red} /></At>
         </>
       )}
     </Folder>
@@ -131,7 +131,7 @@ const msuits = page === 'normandy-gallery' ? 364 : 420;
     <Pop d={[1110, 90]} m={[350, 60]}>
       <At d={[120, 100]} m={[30, 50]} turn={-1.6}>
         <div class="card size paper-texture" style={vars({ w: [300, 232], h: [208, 156] })}>
-          <At d={[34, 40]} m={[24, 30]}><Text look="hand" size={30} msize={24} turn={-5} text={text.card.note} style="color:var(--blue-ink)" /></At>
+          <At d={[34, 40]} m={[24, 30]}><Text look="hand" size={{ en: 27, ru: 24, hy: 30 }[lang]} msize={{ en: 20, ru: 18, hy: 24 }[lang]} turn={-5} text={text.card.note} style="color:var(--blue-ink)" /></At>
           <At d={[128, 170]} m={[88, 126]}><Text look="typed" size={13} text={text.card.names} style="color:#4a4036" /></At>
         </div>
       </At>

@@ -25,7 +25,7 @@ const Cover = href ? 'span' : fixed ? 'div' : 'summary';
     <span class="tab">
       {layouts.map(({ w, only }) => <span class={only}><Cut id={`${id}-${w}`} shape={tabShape(w, 62)} w={w} h={62} color={color} /></span>)}
     </span>
-    <span class="name"><slot name="tab"><Text as="span" look="hand" size={25} msize={21} turn={0} text={name} /></slot></span>
+    <span class="name"><slot name="tab"><Text as="span" look="hand" size={25} msize={/^[A-Z].{9}/.test(name) ? 18.5 : 21} turn={0} text={name} /></slot></span>
     <span class="number typed">{number}</span><span class="count typed">{count}</span>
   </Cover>
   {!href && <div class="inside paper-texture"><div class="content"><slot /></div></div>}

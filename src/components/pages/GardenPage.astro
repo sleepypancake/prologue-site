@@ -79,7 +79,7 @@ const hung = whole
       <At d={[960, 410]} m={[208, 716]} turn={2.5}><Reel video={project.video[lang]} poster={project.cover[lang]} alt={text.phoneAlt} toggle={common.videoToggle} d={[164, 352]} m={[152, 326]} /></At>
     </Pop>
     <At d={[776, 560]} m={[30, 730]}><Stamp text={shared.concept} turn={-5} /></At>
-    <At d={[480, 566]} m={[22, 830]}><Text look="hand" size={25} msize={20} turn={-5} text={shared.wipe} style={red} /></At>
+    <At d={[lang === 'hy' ? 480 : 448, 566]} m={[22, 830]}><Text look="hand" size={25} msize={{ en: 17.5, ru: 18, hy: 20 }[lang]} turn={-5} text={shared.wipe} style={red} /></At>
     <At d={[676, 530]} m={[130, 880]}><Arrow path="M4 50 C10 30 30 14 58 6 M42 2 L59 5 L50 20" w={64} h={54} red /></At>
   </Stage>
 </header>
@@ -128,7 +128,7 @@ const hung = whole
           : <Photo image={gallery.image[lang]} alt={text.photos.alt} d={[224, 480]} m={[176, 376]} />}
       </At>
       <At d={[262, 548, 260]} m={[34, 444, 200]}><Text look="typed" size={13} msize={12.5} text={shared.placeholders} style={muted} /></At>
-      <At d={[70, 250]} m={[232, 150]}><Text look="hand" size={26} msize={24} turn={-6} text={shared.theirs} /></At>
+      <At d={[70, 250]} m={[lang === 'en' ? 226 : 232, 150]}><Text look="hand" size={26} msize={lang === 'en' ? 22 : 24} turn={-6} text={shared.theirs} /></At>
       <At d={[170, 340]}><Arrow path="M4 6 C20 26 38 34 62 34 M48 24 L63 34 L50 44" w={70} h={48} /></At>
       <At m={[226, 240]}><Arrow path="M60 4 C52 24 34 34 6 36 M20 26 L5 36 L20 46" w={66} h={50} /></At>
       <At d={[590, 60, 480]} m={[30, 510, 322]}>

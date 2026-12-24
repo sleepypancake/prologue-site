@@ -1,6 +1,7 @@
 /**
  * Надписи, написанные от руки: контуры с листа, снятые в `assets/archive/ink`.
  * Текст совпал со строкой — вместо шрифта рисуется контур, сам текст остаётся в странице.
+ * `big:` перед текстом — надпись только для крупных слов, она написана кистью.
  * Поля: текст, файл, ширина, высота и сдвиг вверх в долях кегля.
  */
 const files = import.meta.glob<string>('../assets/archive/ink/*.svg', { query: '?url&no-inline', import: 'default', eager: true });
@@ -26,5 +27,33 @@ const lines: [text: string, file: string, width: number, height: number, up?: nu
   ['Սևան', 'sevan', 2.37, 0.91],
   ['շարունակում ենք\nմիայն ձեր «այո»-ից հետո', 'go-on', 11.55, 3.17],
   ['Շնորհակալություն, նամակը մեզ մոտ է։', 'thanks', 10.39, 3.36],
+  ['Часть первая', 'part-one-ru', 6.51, 1.243],
+  ['Часть вторая', 'part-two-ru', 6.58, 1.431, -0.12],
+  ['Часть третья', 'part-three-ru', 7.19, 1.188, -0.06],
+  ['Часть четвёртая', 'part-four-ru', 7.46, 0.929, 0.2],
+  ['yours starts here', 'begins-en', 8.7, 1.685],
+  ['Part One', 'part-one-en', 4.9, 1.006],
+  ['Part Two', 'part-two-en', 5.5, 1.055],
+  ['Part Three', 'part-three-en', 5.6, 1.339, -0.16],
+  ['Part Four', 'part-four-en', 5.8, 1.191],
+  ['yours?', 'yours-too-en', 3.7, 1.836, -0.2],
+  ['Winter', 'winter-en', 3.8, 1.064],
+  ['how did you meet?\ntell us everything', 'how-en', 11.82, 3.589, -0.31],
+  ['it all began\non a slope', 'all-en', 7.11, 2.618, 0.24],
+  ['wipe the glass!', 'wipe-en', 9.44, 2.028, -0.07],
+  ['no more spreadsheets', 'no-tables-en', 10.95, 1.4, 0.2],
+  ['nothing moves on\nuntil you say yes', 'go-on-en', 9.54, 3.645, 0.06],
+  ['two minutes,\nno account needed', 'two-minutes-en', 10.69, 2.286, 0.11],
+  ['only the email\nis a must', 'must-en', 8.47, 2.605, -0.08],
+  ['three moods,\none garden', 'moods-en', 7.64, 3.713, -0.17],
+  ['a ski pass that\nsaves the date', 'pass-en', 8.37, 2.478, 0.03],
+  ['Normandy', 'normandy-en', 5.48, 2.274, -0.07],
+  ['Lake Sevan', 'sevan-en', 6.52, 1.113, -0.02],
+  ['Garden', 'garden-en', 4.61, 0.918, 0.16],
+  ['no more\nspreadsheets', 'no-tables-two-en', 6.01, 2.366, 0.54],
+  ['big:Только', 'only-ru', 2.25, 0.766, 0.16],
+  ['big:ваша', 'yours-ru', 1.85, 0.755, 0.2],
+  ['big:Only', 'only-en', 1.9, 1.575, 0.1],
+  ['big:yours', 'yours-en', 1.95, 0.956, 0.42],
 ];
 export const ink = new Map(lines.map(([text, file, width, height, up = 0]) => [text, `--ink:url("${files[`../assets/archive/ink/${file}.svg`]}");--iw:${width}em;--ih:${height}em;--iy:${up}em`]));

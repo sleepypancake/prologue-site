@@ -72,7 +72,7 @@ export const home = {
       title: 'A winter wedding in Tsaghkadzor',
       text: 'Snowy peaks on the first screen, the story told on chairlift tickets, the day drawn as a ski trail.',
       link: 'open Winter',
-      note: 'a ski pass\nthat saves the date',
+      note: 'a ski pass that\nsaves the date',
       mapAlt: 'Contour map of Tsaghkadzor from the winter concept',
       storyAlt: 'Winter invitation concept: how the couple met',
       passAlt: 'Ski pass that adds the date to the calendar',
